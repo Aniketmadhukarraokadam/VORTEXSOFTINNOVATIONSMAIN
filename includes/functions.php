@@ -201,7 +201,8 @@ function vortex_send_smtp(array $account, string $to, string $subject, string $h
         $data = $headers . chunk_split(base64_encode($html), 76, "\r\n");
         $data = preg_replace('/(?m)^\./', '..', $data);
         if (fwrite($socket, $data . "\r\n.\r\n") === false) throw new RuntimeException('SMTP message transmission failed.');
-        vortex_smtp_cmd($socket, '.', [250]);
+        $finalResponse = vortex_smtp_read($socket);
+        if ((int)substr($finalResponse, 0, 3) !== 250) throw new RuntimeException('SMTP message rejected: ' . trim($finalResponse));
         @fwrite($socket, "QUIT\r\n");
         return true;
     } finally {
