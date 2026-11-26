@@ -135,57 +135,107 @@ function get_careers_email(): string {
     return $cached = defined('EMAIL_CAREERS') ? EMAIL_CAREERS : 'careers@vortexsoftinnovations.com';
 }
 
-// ── Email Sending (PHP mail + Email Logging + Security Rules) ──
-function send_notification_email(string $to, string $subject, string $html_body, string $from_name = SITE_NAME, string $reply_to = '', ?string $from_email_override = null, ?string $cc = null): bool {
-    // If reply_to is empty, default to contact email
-    if (empty($reply_to)) {
-        $reply_to = get_contact_email();
+// ── Email Sending (Authenticated Hostinger SMTP) ─────────────────
+function vortex_smtp_read($socket): string {
+    $response = '';
+    do {
+        $line = fgets($socket, 515);
+        if ($line === false) throw new RuntimeException('SMTP server closed the connection.');
+        $response .= $line;
+    } while (isset($line[3]) && $line[3] === '-');
+    return $response;
+}
+
+function vortex_smtp_cmd($socket, string $command, array $codes): string {
+    if (fwrite($socket, $command . "\r\n") === false) throw new RuntimeException('SMTP command write failed.');
+    $response = vortex_smtp_read($socket);
+    if (!in_array((int)substr($response, 0, 3), $codes, true)) {
+        throw new RuntimeException('SMTP error: ' . trim($response));
     }
+    return $response;
+}
 
-    // If a specific from_email_override is provided, honor it directly (e.g. no-reply@vortexsoftinnovations.com)
-    if (!empty($from_email_override)) {
-        $from_email = $from_email_override;
-    } else {
-        // SECURITY RULE #6: Always send from company approved mailbox
-        $from_email = get_contact_email();
-        
-        // Check if custom active email account is configured in email_accounts
-        try {
-            $db = getDB();
-            if ($db) {
-                $acc = $db->query("SELECT email_address, display_name FROM email_accounts WHERE is_active=1 ORDER BY is_default DESC LIMIT 1")->fetch(PDO::FETCH_ASSOC);
-                if ($acc && !empty($acc['email_address'])) {
-                    $from_email = $acc['email_address'];
-                    if (!empty($acc['display_name']) && $from_name === SITE_NAME) {
-                        $from_name = $acc['display_name'];
-                    }
-                }
-            }
-        } catch (Throwable $e) {}
+function vortex_send_smtp(array $account, string $to, string $subject, string $html, string $fromName, string $replyTo, ?string $cc): bool {
+    $host = trim((string)($account['smtp_host'] ?? ''));
+    $port = (int)($account['smtp_port'] ?? 465);
+    $encryption = strtolower((string)($account['smtp_encryption'] ?? 'ssl'));
+    $username = trim((string)($account['smtp_username'] ?? ''));
+    $password = decrypt_secret((string)($account['smtp_password_enc'] ?? ''));
+    $from = trim((string)($account['email_address'] ?? ''));
+    foreach ([$to, $from, $replyTo] as $address) {
+        if (!filter_var($address, FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Invalid email address in SMTP message settings.');
     }
-
-    $headers  = "MIME-Version: 1.0\r\n";
-    $headers .= "Content-type: text/html; charset=UTF-8\r\n";
-    $headers .= "From: {$from_name} <{$from_email}>\r\n";
-    $headers .= "Reply-To: {$reply_to}\r\n";
-    if (!empty($cc)) {
-        $headers .= "Cc: {$cc}\r\n";
-    }
-    $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
-
-    $sent = @mail($to, $subject, $html_body, $headers);
-    $status = $sent ? 'sent' : 'failed';
-    $err_msg = $sent ? null : 'Native mail() returned false. Verify server SMTP / Sendmail config.';
-
-    // Log to email_logs table
+    if ($cc !== null && $cc !== '' && !filter_var($cc, FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Invalid CC email address.');
+    if ($host === '' || $username === '' || $password === '') throw new RuntimeException('SMTP account is incomplete. Enter Host, Username and Password in Admin > Mail Accounts.');
+    if ($encryption === 'ssl') $remote = 'ssl://' . $host . ':' . $port;
+    else $remote = 'tcp://' . $host . ':' . $port;
+    $context = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
+    $socket = @stream_socket_client($remote, $errno, $errstr, 20, STREAM_CLIENT_CONNECT, $context);
+    if (!$socket) throw new RuntimeException('SMTP connection failed: ' . $errstr . ' (' . $errno . ').');
+    stream_set_timeout($socket, 20);
     try {
-        if (isset($db) && $db) {
-            $recipient_log = !empty($cc) ? "{$to} (CC: {$cc})" : $to;
-            $stmtLog = $db->prepare("INSERT INTO email_logs (type, sender, recipient, subject, body_html, status, error_message, created_at) VALUES ('outgoing', ?, ?, ?, ?, ?, ?, NOW())");
-            $stmtLog->execute([$from_email, $recipient_log, $subject, $html_body, $status, $err_msg]);
+        vortex_smtp_read($socket);
+        $helo = preg_replace('/[^a-zA-Z0-9.-]/', '', gethostname() ?: 'localhost');
+        vortex_smtp_cmd($socket, 'EHLO ' . $helo, [250]);
+        if ($encryption === 'tls') {
+            vortex_smtp_cmd($socket, 'STARTTLS', [220]);
+            if (!stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) throw new RuntimeException('SMTP TLS negotiation failed.');
+            vortex_smtp_cmd($socket, 'EHLO ' . $helo, [250]);
+        } elseif ($encryption !== 'ssl') {
+            throw new RuntimeException('Unsupported SMTP encryption. Use ssl or tls.');
         }
-    } catch (Throwable $e) {}
+        vortex_smtp_cmd($socket, 'AUTH LOGIN', [334]);
+        vortex_smtp_cmd($socket, base64_encode($username), [334]);
+        vortex_smtp_cmd($socket, base64_encode($password), [235]);
+        vortex_smtp_cmd($socket, 'MAIL FROM:<' . $from . '>', [250]);
+        vortex_smtp_cmd($socket, 'RCPT TO:<' . $to . '>', [250, 251]);
+        if ($cc) vortex_smtp_cmd($socket, 'RCPT TO:<' . $cc . '>', [250, 251]);
+        vortex_smtp_cmd($socket, 'DATA', [354]);
+        $safeName = '=?UTF-8?B?' . base64_encode($fromName) . '?=';
+        $safeSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+        $headers = "From: {$safeName} <{$from}>\r\n";
+        $headers .= "To: <{$to}>\r\n";
+        if ($cc) $headers .= "Cc: <{$cc}>\r\n";
+        $headers .= "Reply-To: <{$replyTo}>\r\n";
+        $headers .= "Subject: {$safeSubject}\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\nDate: " . date(DATE_RFC2822) . "\r\n\r\n";
+        $data = $headers . chunk_split(base64_encode($html), 76, "\r\n");
+        $data = preg_replace('/(?m)^\./', '..', $data);
+        if (fwrite($socket, $data . "\r\n.\r\n") === false) throw new RuntimeException('SMTP message transmission failed.');
+        vortex_smtp_cmd($socket, '.', [250]);
+        @fwrite($socket, "QUIT\r\n");
+        return true;
+    } finally {
+        if (is_resource($socket)) fclose($socket);
+    }
+}
 
+function send_notification_email(string $to, string $subject, string $html_body, string $from_name = SITE_NAME, string $reply_to = '', ?string $from_email_override = null, ?string $cc = null): bool {
+    $reply_to = $reply_to ?: get_contact_email();
+    $db = null;
+    $sent = false;
+    $sender = '';
+    $error = null;
+    try {
+        $db = getDB();
+        $account = $db ? $db->query("SELECT * FROM email_accounts WHERE is_active=1 ORDER BY is_default DESC, id ASC LIMIT 1")->fetch(PDO::FETCH_ASSOC) : false;
+        if (!$account) throw new RuntimeException('No active SMTP mailbox configured. Add careers@vortexsoftinnovations.in under Admin > Mail Accounts and set it as Default.');
+        $sender = (string)$account['email_address'];
+        if (!empty($account['display_name']) && $from_name === SITE_NAME) $from_name = (string)$account['display_name'];
+        // The authenticated mailbox is always the From address. Overrides for uncreated mailboxes are ignored.
+        $sent = vortex_send_smtp($account, $to, $subject, $html_body, $from_name, $reply_to, $cc);
+    } catch (Throwable $e) {
+        $error = $e->getMessage();
+        error_log('Vortexsoft SMTP delivery failed: ' . $error);
+    }
+    try {
+        if ($db) {
+            $recipient = $cc ? $to . ' (CC: ' . $cc . ')' : $to;
+            $stmt = $db->prepare("INSERT INTO email_logs (type, sender, recipient, subject, body_html, status, error_message, created_at) VALUES ('outgoing', ?, ?, ?, ?, ?, ?, NOW())");
+            $stmt->execute([$sender, $recipient, $subject, $html_body, $sent ? 'sent' : 'failed', $error]);
+        }
+    } catch (Throwable $e) {
+        error_log('Vortexsoft email log failed: ' . $e->getMessage());
+    }
     return $sent;
 }
 
