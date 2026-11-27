@@ -594,7 +594,6 @@ if ($db) {
                     $candidate_name = htmlspecialchars($current_app['applicant_name']);
                     $job_title      = htmlspecialchars($current_app['job_title']);
                     $status_label   = ucfirst($new_status);
-                    $formatted_msg  = nl2br(htmlspecialchars($email_message));
 
                     // Status pill styling
                     $status_colors = [
@@ -608,52 +607,79 @@ if ($db) {
                     ];
                     $badge_style = $status_colors[$new_status] ?? ['bg' => '#e2e8f0', 'text' => '#1e293b'];
 
-                    // Structured Interview Details Card inside the email
-                    $interview_card_html = '';
-                    if ($new_status === 'interview' && (!empty($interview_datetime) || !empty($interview_link) || !empty($cc_recipients))) {
-                        $formatted_dt_display = !empty($interview_datetime) ? date('l, F j, Y \a\t g:i A \I\S\T', strtotime($interview_datetime)) : 'To be coordinated';
-                        $round_display        = !empty($interview_round) ? htmlspecialchars($interview_round) : 'Technical &amp; Role Discussion';
-                        
-                        $interview_card_html = "
-      <div style='background:#f0f5ff;border:1.5px solid #93c5fd;border-radius:10px;padding:22px;margin:22px 0;'>
-        <div style='font-size:13px;font-weight:700;color:#1C2280;text-transform:uppercase;margin-bottom:14px;letter-spacing:0.5px;'>
-          📅 Scheduled Interview Details
-        </div>
-        <table style='width:100%;font-size:13.5px;color:#334155;border-collapse:collapse;'>
-          <tr>
-            <td style='padding:5px 0;width:140px;color:#64748b;font-weight:600;'>Round:</td>
-            <td style='padding:5px 0;font-weight:700;color:#1e293b;'>{$round_display}</td>
-          </tr>
-          <tr>
-            <td style='padding:5px 0;color:#64748b;font-weight:600;'>Date &amp; Time:</td>
-            <td style='padding:5px 0;font-weight:700;color:#1C2280;'>{$formatted_dt_display}</td>
-          </tr>";
-                        if (!empty($cc_recipients)) {
-                            $interview_card_html .= "
-          <tr>
-            <td style='padding:5px 0;color:#64748b;font-weight:600;'>Interview Panel:</td>
-            <td style='padding:5px 0;color:#1e40af;font-weight:600;'>" . htmlspecialchars($cc_recipients) . " <span style='font-size:11.5px;color:#64748b;font-weight:normal;'>(CC'd on this invitation)</span></td>
-          </tr>";
-                        }
-                        if (!empty($interview_link)) {
-                            $escaped_link = htmlspecialchars($interview_link);
-                            $interview_card_html .= "
-          <tr>
-            <td style='padding:10px 0 0;color:#64748b;font-weight:600;vertical-align:middle;'>Meeting Access:</td>
-            <td style='padding:10px 0 0;'>
-              <a href='{$escaped_link}' target='_blank' style='display:inline-block;background:#1C2280;color:#ffffff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 20px;border-radius:6px;margin-bottom:6px;'>
-                🎥 Join Interview Meeting &rarr;
-              </a>
-              <div style='font-size:11.5px;color:#64748b;word-break:break-all;'>{$escaped_link}</div>
-            </td>
-          </tr>";
-                        }
-                        $interview_card_html .= "
-        </table>
-      </div>";
-                    }
+                    if ($new_status === 'interview') {
+                        if (empty($email_message)) {
+                            $round_val    = !empty($interview_round) ? $interview_round : 'Technical Round 1';
+                            $platform_val = !empty($_POST['interview_platform']) ? sanitize($_POST['interview_platform']) : 'Google Meet';
+                            $dt_val       = !empty($interview_datetime) ? date('l, F j, Y \a\t g:i A \I\S\T', strtotime($interview_datetime)) : '[Date & Time to be coordinated]';
+                            $link_val     = !empty($interview_link) ? $interview_link : '[Meeting Access Link]';
+                            $panel_val    = !empty($cc_recipients) ? $cc_recipients : (!empty($panelist_emails) ? $panelist_emails : '[Panelist Email]');
 
-                    $html_body = "
+                            $email_message = "Dear {$candidate_name},\n\n" .
+                                "We are pleased to invite you for the {$round_val} interview for the {$job_title} position at Vortexsoft Innovations Private Limited.\n\n" .
+                                "Interview Details:\n" .
+                                "• Position: {$job_title}\n" .
+                                "• Interview Round: {$round_val}\n" .
+                                "• Date & Time: {$dt_val}\n" .
+                                "• Platform / Location: {$platform_val}\n" .
+                                "• Meeting Access Link: {$link_val}\n" .
+                                "• Interview Panel: {$panel_val} (CC'd on this invitation)\n\n" .
+                                "Interview Guidelines:\n" .
+                                "1. Please join the meeting 5 minutes prior to the scheduled start time.\n" .
+                                "2. Ensure you have a quiet setting, stable high-speed internet, working webcam, and microphone.\n" .
+                                "3. Keep an updated copy of your resume and any relevant project portfolios ready for discussion.\n\n\n" .
+                                "Best regards,\n" .
+                                "Talent Acquisition Team\n" .
+                                "Vortexsoft Innovations Private Limited\n" .
+                                "8308906690";
+                        }
+
+                        $clean_formatted_msg = nl2br(htmlspecialchars($email_message));
+                        // Auto-link any URL in the message
+                        $clean_formatted_msg = preg_replace(
+                            '/(https?:\/\/[^\s<]+)/i',
+                            '<a href="$1" target="_blank" style="color:#1C2280;font-weight:700;text-decoration:underline;">$1</a>',
+                            $clean_formatted_msg
+                        );
+
+                        $html_body = "
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='UTF-8'>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6fb; margin: 0; padding: 20px; color: #1e293b; }
+  .email-container { max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 18px rgba(0,0,0,0.06); border: 1px solid #e8ecff; }
+  .email-header { background: #080B1A; padding: 26px 30px; text-align: center; border-bottom: 3px solid #CC2228; }
+  .email-header h1 { color: #ffffff; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
+  .email-body { padding: 32px 30px; font-size: 15px; line-height: 1.75; color: #1e293b; }
+  .email-footer { background: #f8fafc; padding: 22px 30px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; line-height: 1.6; }
+  .email-footer a { color: #1C2280; text-decoration: none; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class='email-container'>
+    <div class='email-header'>
+      <h1>" . htmlspecialchars(SITE_NAME) . " — Interview Invitation</h1>
+    </div>
+    <div class='email-body'>
+      {$clean_formatted_msg}
+    </div>
+    <div class='email-footer'>
+      <p style='margin:0 0 4px;'><strong>" . htmlspecialchars(SITE_NAME) . "</strong></p>
+      <p style='margin:0 0 4px;'>Corporate HQ: Pune, Maharashtra &bull; Delivery Center: Bengaluru, Karnataka</p>
+      <p style='margin:0;'><a href='" . SITE_URL . "'>" . htmlspecialchars(SITE_DOMAIN) . "</a> &bull; Recruitment Desk: 8308906690</p>
+    </div>
+  </div>
+</body>
+</html>";
+                    } else {
+                        if (empty($email_message)) {
+                            $email_message = "Your application status has been updated to: " . ucfirst($new_status) . ".";
+                        }
+                        $formatted_msg = nl2br(htmlspecialchars($email_message));
+
+                        $html_body = "
 <!DOCTYPE html>
 <html>
 <head>
@@ -688,7 +714,6 @@ if ($db) {
           <span class='badge' style='background:{$badge_style['bg']};color:{$badge_style['text']};'>{$status_label}</span>
         </div>
       </div>
-      {$interview_card_html}
       <div class='message-box'>
         {$formatted_msg}
       </div>
@@ -708,6 +733,7 @@ if ($db) {
   </div>
 </body>
 </html>";
+                    }
 
                     $from_name = SITE_NAME . ' Careers';
                     $careers_addr = function_exists('get_careers_email') ? get_careers_email() : EMAIL_CAREERS;
@@ -1581,7 +1607,7 @@ tr.selected-row td{background-color:#eef2ff !important}
 
                       <div class="col-md-4">
                         <label class="form-label" style="font-size:12px;font-weight:700;text-transform:uppercase;color:#1e293b;margin-bottom:4px;">Meeting Platform</label>
-                        <select id="interviewPlatformSelect" class="form-select" style="border-radius:8px;font-size:13px;">
+                        <select id="interviewPlatformSelect" name="interview_platform" class="form-select" style="border-radius:8px;font-size:13px;">
                           <option value="Google Meet">Google Meet</option>
                           <option value="Zoom">Zoom</option>
                           <option value="Microsoft Teams">Microsoft Teams</option>
@@ -2286,8 +2312,8 @@ document.getElementById('sidebarCloseBtn')?.addEventListener('click', function()
       message: `Dear ${candidateName},\n\nWe are pleased to inform you that your profile has been shortlisted for the ${jobTitle} position at ${companyName}.\n\nOur recruitment team reviewed your qualifications and experience, and we would like to proceed with the next round of our hiring process. Our team will contact you shortly to coordinate your schedule.\n\nPlease keep your phone and email accessible. If you have any questions in the meantime, feel free to reply directly to this message.\n\nBest regards,\n${companyName} Recruitment Team`
     },
     interview: {
-      subject: `Interview Invitation: ${jobTitle} — ${companyName}`,
-      message: `Dear ${candidateName},\n\nWe would like to invite you for an interview for the ${jobTitle} role at ${companyName}.\n\nInterview Details:\n• Format: Online Video Call / Google Meet\n• Date & Time: [Please specify Date & Time, e.g. Tuesday at 3:00 PM IST]\n• Meeting Link: [Add Google Meet / Zoom link here]\n• Agenda: Technical discussion & role overview\n\nPlease reply to this email to confirm your availability or propose an alternative time slot if needed.\n\nBest regards,\n${companyName} Recruitment Team`
+      subject: `Interview Invitation: ${jobTitle} — Technical Round 1 — ${companyName}`,
+      message: `Dear ${candidateName},\n\nWe are pleased to invite you for the Technical Round 1 interview for the ${jobTitle} position at Vortexsoft Innovations Private Limited.\n\nInterview Details:\n• Position: ${jobTitle}\n• Interview Round: Technical Round 1\n• Date & Time: [Please specify Date & Time]\n• Platform / Location: Google Meet\n• Meeting Access Link: [Add Meeting Link]\n• Interview Panel: [Panelist Email] (CC'd on this invitation)\n\nInterview Guidelines:\n1. Please join the meeting 5 minutes prior to the scheduled start time.\n2. Ensure you have a quiet setting, stable high-speed internet, working webcam, and microphone.\n3. Keep an updated copy of your resume and any relevant project portfolios ready for discussion.\n\n\nBest regards,\nTalent Acquisition Team\nVortexsoft Innovations Private Limited\n8308906690`
     },
     offered: {
       subject: `Job Offer: ${jobTitle} — ${companyName}`,
@@ -2321,25 +2347,21 @@ document.getElementById('sidebarCloseBtn')?.addEventListener('click', function()
   const btnSyncInvite       = document.getElementById('btnSyncInterviewInvite');
 
   function buildInterviewInviteMessage() {
-    const round    = interviewRoundInput ? interviewRoundInput.value : 'Technical Round';
+    const round    = interviewRoundInput && interviewRoundInput.value.trim() ? interviewRoundInput.value.trim() : 'Technical Round 1';
     const panel    = panelistEmailsInput ? panelistEmailsInput.value.trim() : '';
     const link     = interviewLinkInput ? interviewLinkInput.value.trim() : '';
     const rawDt    = interviewDateInput ? interviewDateInput.value : '';
     const platform = interviewPlatform ? interviewPlatform.value : 'Google Meet';
 
-    let formattedDate = 'Date & Time to be coordinated';
+    let formattedDate = '[Please specify Date & Time]';
     if (rawDt) {
       try {
         const d = new Date(rawDt);
-        formattedDate = d.toLocaleString('en-US', {
-          weekday: 'long',
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: true
-        }) + ' IST';
+        const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        const optionsTime = { hour: 'numeric', minute: '2-digit', hour12: true };
+        const dateStr = d.toLocaleDateString('en-US', optionsDate);
+        const timeStr = d.toLocaleTimeString('en-US', optionsTime);
+        formattedDate = `${dateStr} at ${timeStr} IST`;
       } catch (e) {
         formattedDate = rawDt;
       }
@@ -2349,28 +2371,26 @@ document.getElementById('sidebarCloseBtn')?.addEventListener('click', function()
       subjectInput.value = `Interview Invitation: ${jobTitle} — ${round} — ${companyName}`;
     }
 
-    let msg = `Dear ${candidateName},\n\nWe are pleased to invite you for the ${round} interview for the ${jobTitle} position at ${companyName}.\n\n`;
-    msg += `Interview Details:\n`;
-    msg += `• Position: ${jobTitle}\n`;
-    msg += `• Interview Round: ${round}\n`;
-    msg += `• Date & Time: ${formattedDate}\n`;
-    msg += `• Platform / Location: ${platform}\n`;
-    if (link) {
-      msg += `• Meeting Access Link: ${link}\n`;
-    }
-    if (panel) {
-      msg += `• Interview Panel: ${panel} (CC'd on this invitation)\n`;
-    }
-    msg += `\nInterview Guidelines:\n`;
-    msg += `1. Please join the meeting 5 minutes prior to the scheduled start time.\n`;
-    msg += `2. Ensure you have a quiet setting, stable high-speed internet, working webcam, and microphone.\n`;
-    msg += `3. Keep an updated copy of your resume and any relevant project portfolios ready for discussion.\n\n`;
-    if (panel) {
-      msg += `The interview panel is included in CC on this email thread. Please reply to all to confirm your attendance or propose an alternate time slot if needed.\n\n`;
-    } else {
-      msg += `Please reply to confirm your attendance or propose an alternate time slot if needed.\n\n`;
-    }
-    msg += `Best regards,\n${companyName} Talent Acquisition Team`;
+    const linkStr = link ? link : '[Meeting Access Link]';
+    const panelStr = panel ? `${panel} (CC'd on this invitation)` : `[Panelist Email] (CC'd on this invitation)`;
+
+    let msg = `Dear ${candidateName},\n\n` +
+      `We are pleased to invite you for the ${round} interview for the ${jobTitle} position at Vortexsoft Innovations Private Limited.\n\n` +
+      `Interview Details:\n` +
+      `• Position: ${jobTitle}\n` +
+      `• Interview Round: ${round}\n` +
+      `• Date & Time: ${formattedDate}\n` +
+      `• Platform / Location: ${platform}\n` +
+      `• Meeting Access Link: ${linkStr}\n` +
+      `• Interview Panel: ${panelStr}\n\n` +
+      `Interview Guidelines:\n` +
+      `1. Please join the meeting 5 minutes prior to the scheduled start time.\n` +
+      `2. Ensure you have a quiet setting, stable high-speed internet, working webcam, and microphone.\n` +
+      `3. Keep an updated copy of your resume and any relevant project portfolios ready for discussion.\n\n\n` +
+      `Best regards,\n` +
+      `Talent Acquisition Team\n` +
+      `Vortexsoft Innovations Private Limited\n` +
+      `8308906690`;
 
     if (messageInput) {
       messageInput.value = msg;
@@ -2425,6 +2445,11 @@ document.getElementById('sidebarCloseBtn')?.addEventListener('click', function()
   [panelistEmailsInput, interviewRoundInput, interviewDateInput, interviewLinkInput, interviewPlatform].forEach(el => {
     if (el) {
       el.addEventListener('change', function() {
+        if (statusSelect && statusSelect.value === 'interview') {
+          buildInterviewInviteMessage();
+        }
+      });
+      el.addEventListener('input', function() {
         if (statusSelect && statusSelect.value === 'interview') {
           buildInterviewInviteMessage();
         }
@@ -2645,8 +2670,8 @@ document.getElementById('sidebarCloseBtn')?.addEventListener('click', function()
       message: `Dear [Candidate Name],\n\nWe are pleased to inform you that your profile has been shortlisted for the [Position] role at <?= addslashes(SITE_NAME) ?>.\n\nOur recruitment team reviewed your qualifications and experience, and we would like to proceed with the next round of our hiring process. Our team will contact you shortly to coordinate your schedule.\n\nPlease keep your phone and email accessible.\n\nBest regards,\n<?= addslashes(SITE_NAME) ?> Recruitment Team`
     },
     interview: {
-      subject: `Interview Invitation: [Position] — <?= addslashes(SITE_NAME) ?>`,
-      message: `Dear [Candidate Name],\n\nWe would like to invite you for an interview for the [Position] role at <?= addslashes(SITE_NAME) ?>.\n\nOur team will share the schedule and meeting details shortly. Please reply to this email if you have specific availability constraints.\n\nBest regards,\n<?= addslashes(SITE_NAME) ?> Recruitment Team`
+      subject: `Interview Invitation: [Position] — Technical Round 1 — <?= addslashes(SITE_NAME) ?>`,
+      message: `Dear [Candidate Name],\n\nWe are pleased to invite you for the Technical Round 1 interview for the [Position] position at <?= addslashes(SITE_NAME) ?>.\n\nInterview Details:\n• Position: [Position]\n• Interview Round: Technical Round 1\n• Date & Time: [Date & Time]\n• Platform / Location: Google Meet\n• Meeting Access Link: [Meeting Access Link]\n• Interview Panel: [Panelist Email] (CC'd on this invitation)\n\nInterview Guidelines:\n1. Please join the meeting 5 minutes prior to the scheduled start time.\n2. Ensure you have a quiet setting, stable high-speed internet, working webcam, and microphone.\n3. Keep an updated copy of your resume and any relevant project portfolios ready for discussion.\n\n\nBest regards,\nTalent Acquisition Team\n<?= addslashes(SITE_NAME) ?>\n8308906690`
     },
     reviewed: {
       subject: `Application Under Review: [Position] — <?= addslashes(SITE_NAME) ?>`,
