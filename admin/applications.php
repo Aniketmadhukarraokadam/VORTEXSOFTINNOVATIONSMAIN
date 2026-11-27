@@ -407,7 +407,8 @@ if ($db) {
 
                 $from_name = SITE_NAME . ' Careers';
                 $careers_addr = function_exists('get_careers_email') ? get_careers_email() : EMAIL_CAREERS;
-                return @send_notification_email($candidate['email'], $subj, $html_body, $from_name, $careers_addr, $careers_addr, $careers_addr);
+                // Never CC careers_addr on bulk notifications to prevent duplicate inbox flooding
+                return @send_notification_email($candidate['email'], $subj, $html_body, $from_name, $careers_addr, EMAIL_NO_REPLY, null);
             };
 
             if ($status_scope === 'selected') {
@@ -545,17 +546,45 @@ if ($db) {
             $current_app = $stmtApp->fetch(PDO::FETCH_ASSOC);
 
             if ($current_app) {
-                $new_status    = sanitize($_POST['status'] ?? 'new');
-                $admin_note    = sanitize($_POST['admin_notes'] ?? '');
-                $send_email    = !empty($_POST['send_email']);
-                $email_subject = sanitize($_POST['email_subject'] ?? '');
-                $email_message = trim($_POST['email_message'] ?? '');
+                $new_status         = sanitize($_POST['status'] ?? 'new');
+                $admin_note         = sanitize($_POST['admin_notes'] ?? '');
+                $send_email         = !empty($_POST['send_email']);
+                $email_subject      = sanitize($_POST['email_subject'] ?? '');
+                $email_message      = trim($_POST['email_message'] ?? '');
+                $panelist_emails    = trim($_POST['panelist_emails'] ?? '');
+                $interview_round    = sanitize($_POST['interview_round'] ?? '');
+                $interview_datetime = sanitize($_POST['interview_datetime'] ?? '');
+                $interview_link     = trim($_POST['interview_link'] ?? '');
 
                 $email_status_param = '';
 
+                // Validate and format panelist CC addresses
+                $cc_recipients = null;
+                $valid_panel_list = [];
+                if (!empty($panelist_emails)) {
+                    $raw_panels = preg_split('/[,;\s]+/', $panelist_emails);
+                    foreach ($raw_panels as $p_raw) {
+                        $p_clean = trim($p_raw, " \t\n\r\0\x0B<>\"'");
+                        if (!empty($p_clean) && filter_var($p_clean, FILTER_VALIDATE_EMAIL)) {
+                            // Do not CC candidate's own email
+                            if (strtolower($p_clean) !== strtolower($current_app['email'])) {
+                                $valid_panel_list[strtolower($p_clean)] = $p_clean;
+                            }
+                        }
+                    }
+                    if (!empty($valid_panel_list)) {
+                        $cc_recipients = implode(', ', array_values($valid_panel_list));
+                    }
+                }
+
                 if ($send_email && !empty($current_app['email'])) {
                     if (empty($email_subject)) {
-                        $email_subject = "Update regarding your application for {$current_app['job_title']} — " . SITE_NAME;
+                        if ($new_status === 'interview') {
+                            $round_label = !empty($interview_round) ? " — {$interview_round}" : "";
+                            $email_subject = "Interview Invitation: {$current_app['job_title']}{$round_label} — " . SITE_NAME;
+                        } else {
+                            $email_subject = "Update regarding your application for {$current_app['job_title']} — " . SITE_NAME;
+                        }
                     }
                     if (empty($email_message)) {
                         $email_message = "Your application status has been updated to: " . ucfirst($new_status) . ".";
@@ -579,21 +608,66 @@ if ($db) {
                     ];
                     $badge_style = $status_colors[$new_status] ?? ['bg' => '#e2e8f0', 'text' => '#1e293b'];
 
+                    // Structured Interview Details Card inside the email
+                    $interview_card_html = '';
+                    if ($new_status === 'interview' && (!empty($interview_datetime) || !empty($interview_link) || !empty($cc_recipients))) {
+                        $formatted_dt_display = !empty($interview_datetime) ? date('l, F j, Y \a\t g:i A \I\S\T', strtotime($interview_datetime)) : 'To be coordinated';
+                        $round_display        = !empty($interview_round) ? htmlspecialchars($interview_round) : 'Technical &amp; Role Discussion';
+                        
+                        $interview_card_html = "
+      <div style='background:#f0f5ff;border:1.5px solid #93c5fd;border-radius:10px;padding:22px;margin:22px 0;'>
+        <div style='font-size:13px;font-weight:700;color:#1C2280;text-transform:uppercase;margin-bottom:14px;letter-spacing:0.5px;'>
+          📅 Scheduled Interview Details
+        </div>
+        <table style='width:100%;font-size:13.5px;color:#334155;border-collapse:collapse;'>
+          <tr>
+            <td style='padding:5px 0;width:140px;color:#64748b;font-weight:600;'>Round:</td>
+            <td style='padding:5px 0;font-weight:700;color:#1e293b;'>{$round_display}</td>
+          </tr>
+          <tr>
+            <td style='padding:5px 0;color:#64748b;font-weight:600;'>Date &amp; Time:</td>
+            <td style='padding:5px 0;font-weight:700;color:#1C2280;'>{$formatted_dt_display}</td>
+          </tr>";
+                        if (!empty($cc_recipients)) {
+                            $interview_card_html .= "
+          <tr>
+            <td style='padding:5px 0;color:#64748b;font-weight:600;'>Interview Panel:</td>
+            <td style='padding:5px 0;color:#1e40af;font-weight:600;'>" . htmlspecialchars($cc_recipients) . " <span style='font-size:11.5px;color:#64748b;font-weight:normal;'>(CC'd on this invitation)</span></td>
+          </tr>";
+                        }
+                        if (!empty($interview_link)) {
+                            $escaped_link = htmlspecialchars($interview_link);
+                            $interview_card_html .= "
+          <tr>
+            <td style='padding:10px 0 0;color:#64748b;font-weight:600;vertical-align:middle;'>Meeting Access:</td>
+            <td style='padding:10px 0 0;'>
+              <a href='{$escaped_link}' target='_blank' style='display:inline-block;background:#1C2280;color:#ffffff;text-decoration:none;font-weight:700;font-size:13.5px;padding:9px 20px;border-radius:6px;margin-bottom:6px;'>
+                🎥 Join Interview Meeting &rarr;
+              </a>
+              <div style='font-size:11.5px;color:#64748b;word-break:break-all;'>{$escaped_link}</div>
+            </td>
+          </tr>";
+                        }
+                        $interview_card_html .= "
+        </table>
+      </div>";
+                    }
+
                     $html_body = "
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset='UTF-8'>
 <style>
-  body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #f4f6fb; margin: 0; padding: 20px; color: #1e293b; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f4f6fb; margin: 0; padding: 20px; color: #1e293b; }
   .email-container { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid #e8ecff; }
   .email-header { background: #080B1A; padding: 28px 30px; text-align: center; border-bottom: 3px solid #CC2228; }
   .email-header h1 { color: #ffffff; margin: 0; font-size: 20px; font-weight: 700; letter-spacing: 0.5px; }
   .email-body { padding: 32px 30px; }
   .status-card { background: #f8faff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 18px 20px; margin: 20px 0; }
   .badge { display: inline-block; padding: 4px 14px; border-radius: 50px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .message-box { background: #ffffff; border-left: 4px solid #1C2280; padding: 16px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; font-size: 14.5px; line-height: 1.7; color: #334155; }
-  .email-footer { background: #f8fafc; padding: 20px 30px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; }
+  .message-box { background: #ffffff; border-left: 4px solid #1C2280; padding: 18px 20px; margin: 20px 0; border-radius: 0 8px 8px 0; font-size: 14.5px; line-height: 1.7; color: #334155; }
+  .email-footer { background: #f8fafc; padding: 22px 30px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; line-height: 1.6; }
   .email-footer a { color: #1C2280; text-decoration: none; font-weight: 600; }
 </style>
 </head>
@@ -614,6 +688,7 @@ if ($db) {
           <span class='badge' style='background:{$badge_style['bg']};color:{$badge_style['text']};'>{$status_label}</span>
         </div>
       </div>
+      {$interview_card_html}
       <div class='message-box'>
         {$formatted_msg}
       </div>
@@ -626,8 +701,9 @@ if ($db) {
       </p>
     </div>
     <div class='email-footer'>
-      <p style='margin:0 0 6px;'>&copy; " . date('Y') . " " . htmlspecialchars(SITE_NAME) . ". All rights reserved.</p>
-      <p style='margin:0;'><a href='" . SITE_URL . "'>" . htmlspecialchars(SITE_DOMAIN) . "</a> &nbsp;|&nbsp; <a href='mailto:" . EMAIL_HR . "'>" . EMAIL_HR . "</a></p>
+      <p style='margin:0 0 4px;'><strong>" . htmlspecialchars(SITE_NAME) . "</strong></p>
+      <p style='margin:0 0 4px;'>Corporate HQ: Pune, Maharashtra &bull; Delivery Center: Bengaluru, Karnataka</p>
+      <p style='margin:0;'><a href='" . SITE_URL . "'>" . htmlspecialchars(SITE_DOMAIN) . "</a> &bull; Recruitment: <a href='mailto:" . EMAIL_HR . "'>" . EMAIL_HR . "</a></p>
     </div>
   </div>
 </body>
@@ -635,21 +711,36 @@ if ($db) {
 
                     $from_name = SITE_NAME . ' Careers';
                     $careers_addr = function_exists('get_careers_email') ? get_careers_email() : EMAIL_CAREERS;
-                    $sent = send_notification_email($current_app['email'], $email_subject, $html_body, $from_name, $careers_addr, $careers_addr, $careers_addr);
+                    // Panelists in CC (if provided) and no duplicate CC of careers_addr
+                    $sent = send_notification_email($current_app['email'], $email_subject, $html_body, $from_name, $careers_addr, EMAIL_NO_REPLY, $cc_recipients);
 
+                    $note_entries = [];
                     if ($sent) {
                         $email_status_param = '&mail=sent';
-                        $timestamp_note = "[" . date('d M Y, h:i A') . "] Sent email to candidate (Status: {$status_label})";
-                        $admin_note = $admin_note ? ($admin_note . "\n" . $timestamp_note) : $timestamp_note;
+                        $note_entries[] = "[" . date('d M Y, h:i A') . "] Sent status email ({$status_label}) to {$current_app['email']}";
                     } else {
                         $email_status_param = '&mail=failed';
                     }
 
+                    if (!empty($interview_datetime) || !empty($interview_link) || !empty($cc_recipients)) {
+                        $formatted_dt = !empty($interview_datetime) ? date('d M Y, h:i A', strtotime($interview_datetime)) : 'TBD';
+                        $round_str    = !empty($interview_round) ? $interview_round : 'Interview';
+                        $panel_str    = !empty($cc_recipients) ? " | Panel CC: {$cc_recipients}" : "";
+                        $link_str     = !empty($interview_link) ? " | Link: {$interview_link}" : "";
+                        $note_entries[] = "[" . date('d M Y, h:i A') . "] Scheduled {$round_str} on {$formatted_dt} IST{$link_str}{$panel_str}";
+                    }
+
+                    if (!empty($note_entries)) {
+                        $history_block = implode("\n", $note_entries);
+                        $admin_note = $admin_note ? ($admin_note . "\n" . $history_block) : $history_block;
+                    }
+
                     if (function_exists('log_admin_activity')) {
-                        log_admin_activity(
-                            'CANDIDATE_EMAIL_REPLY',
-                            "Sent status email ({$status_label}) to {$current_app['email']} for Application #{$view_id}"
-                        );
+                        $activity_detail = "Sent status email ({$status_label}) to {$current_app['email']} for Application #{$view_id}";
+                        if (!empty($cc_recipients)) {
+                            $activity_detail .= " (Panel CC: {$cc_recipients})";
+                        }
+                        log_admin_activity('CANDIDATE_EMAIL_REPLY', $activity_detail);
                     }
                 }
 
@@ -1442,6 +1533,78 @@ tr.selected-row td{background-color:#eef2ff !important}
                     <input type="text" name="email_subject" id="emailSubject" class="form-control" style="border-radius:8px;font-size:13.5px;" value="Update regarding your application for <?= htmlspecialchars($view['job_title']) ?> — <?= htmlspecialchars(SITE_NAME) ?>">
                   </div>
 
+                  <!-- Interview Scheduling & Panelist Hub (Shown when Status is Interview or when Scheduling an Interview) -->
+                  <div id="interviewHubCard" class="p-3 my-3" style="background:#f0f5ff;border:1.5px solid #93c5fd;border-radius:12px;<?= $view['status'] === 'interview' ? 'display:block;' : 'display:none;' ?>">
+                    <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                      <div class="d-flex align-items-center gap-2">
+                        <span style="background:#1C2280;color:#fff;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px;">
+                          <i class="fas fa-video"></i>
+                        </span>
+                        <h6 class="m-0 fw-bold" style="color:#1C2280;font-size:14px;">Interview Scheduling &amp; Panelist Hub</h6>
+                      </div>
+                      <span class="badge" style="background:#dbeafe;color:#1e40af;font-size:11.5px;padding:6px 12px;border-radius:6px;font-weight:600;">
+                        <i class="fas fa-users me-1"></i> Panelists kept in CC automatically
+                      </span>
+                    </div>
+
+                    <div class="row g-3">
+                      <div class="col-md-12">
+                        <label class="form-label" style="font-size:12px;font-weight:700;text-transform:uppercase;color:#1e293b;margin-bottom:4px;">
+                          👥 Panelist Email ID(s) <span style="font-size:11px;font-weight:normal;color:#64748b;">(Kept in CC on invitation)</span>
+                        </label>
+                        <div class="input-group">
+                          <span class="input-group-text bg-white" style="border-color:#cbd5e1;color:#1C2280;"><i class="fas fa-user-friends"></i></span>
+                          <input type="text" name="panelist_emails" id="panelistEmails" class="form-control" style="border-radius:0 8px 8px 0;font-size:13.5px;" placeholder="e.g. interviewer@vortexsoftinnovations.com, techlead@vortexsoftinnovations.com">
+                        </div>
+                        <div style="font-size:11.5px;color:#475569;margin-top:4px;">
+                          <i class="fas fa-check-circle me-1" style="color:#10b981;"></i> <strong>Zero Duplicate Effort:</strong> Panelists typed here will be kept in <strong>CC</strong>. Both candidate and panel receive the exact same schedule and meeting link.
+                        </div>
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label" style="font-size:12px;font-weight:700;text-transform:uppercase;color:#1e293b;margin-bottom:4px;">Interview Round</label>
+                        <select name="interview_round" id="interviewRound" class="form-select" style="border-radius:8px;font-size:13px;">
+                          <option value="Technical Round 1">Technical Round 1</option>
+                          <option value="Technical Round 2">Technical Round 2</option>
+                          <option value="System Architecture Round">System Architecture Round</option>
+                          <option value="Managerial &amp; Team Fit Discussion">Managerial Discussion</option>
+                          <option value="HR Discussion &amp; Culture Fit">HR Discussion</option>
+                          <option value="Executive Final Round">Executive Final Round</option>
+                          <option value="Client Interview Round">Client Interview Round</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label" style="font-size:12px;font-weight:700;text-transform:uppercase;color:#1e293b;margin-bottom:4px;">Interview Date &amp; Time (IST)</label>
+                        <input type="datetime-local" name="interview_datetime" id="interviewDateTime" class="form-control" style="border-radius:8px;font-size:13px;">
+                      </div>
+
+                      <div class="col-md-4">
+                        <label class="form-label" style="font-size:12px;font-weight:700;text-transform:uppercase;color:#1e293b;margin-bottom:4px;">Meeting Platform</label>
+                        <select id="interviewPlatformSelect" class="form-select" style="border-radius:8px;font-size:13px;">
+                          <option value="Google Meet">Google Meet</option>
+                          <option value="Zoom">Zoom</option>
+                          <option value="Microsoft Teams">Microsoft Teams</option>
+                          <option value="In-Person (Office HQ)">In-Person (Office HQ)</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-8">
+                        <label class="form-label" style="font-size:12px;font-weight:700;text-transform:uppercase;color:#1e293b;margin-bottom:4px;">Meeting URL / Access Link</label>
+                        <div class="input-group">
+                          <span class="input-group-text bg-white" style="border-color:#cbd5e1;color:#1C2280;"><i class="fas fa-video"></i></span>
+                          <input type="url" name="interview_link" id="interviewLink" class="form-control" style="border-radius:0 8px 8px 0;font-size:13px;" placeholder="https://meet.google.com/xxx-xxxx-xxx or Zoom Link">
+                        </div>
+                      </div>
+
+                      <div class="col-md-4 d-flex align-items-end">
+                        <button type="button" class="btn w-100" id="btnSyncInterviewInvite" style="background:#1C2280;color:#fff;border-radius:8px;font-size:12.5px;font-weight:600;padding:8.5px 12px;">
+                          <i class="fas fa-magic me-1"></i> Sync Details to Email
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
                   <div class="mb-2">
                     <label style="font-size:12px;font-weight:700;text-transform:uppercase;color:#64748b;display:block;margin-bottom:4px;">Email Message / Reply Body</label>
                     <textarea name="email_message" id="emailMessage" rows="5" class="form-control" style="border-radius:8px;font-size:13.5px;line-height:1.6;" placeholder="Type your message to the candidate..."></textarea>
@@ -2144,35 +2307,130 @@ document.getElementById('sidebarCloseBtn')?.addEventListener('click', function()
     }
   };
 
-  const statusSelect    = document.getElementById('statusSelect');
-  const subjectInput    = document.getElementById('emailSubject');
-  const messageInput    = document.getElementById('emailMessage');
-  const sendEmailToggle = document.getElementById('sendEmailToggle');
-  const emailSection    = document.getElementById('emailComposerSection');
+  const statusSelect        = document.getElementById('statusSelect');
+  const subjectInput        = document.getElementById('emailSubject');
+  const messageInput        = document.getElementById('emailMessage');
+  const sendEmailToggle     = document.getElementById('sendEmailToggle');
+  const emailSection        = document.getElementById('emailComposerSection');
+  const interviewCard       = document.getElementById('interviewHubCard');
+  const panelistEmailsInput = document.getElementById('panelistEmails');
+  const interviewRoundInput = document.getElementById('interviewRound');
+  const interviewDateInput  = document.getElementById('interviewDateTime');
+  const interviewLinkInput  = document.getElementById('interviewLink');
+  const interviewPlatform   = document.getElementById('interviewPlatformSelect');
+  const btnSyncInvite       = document.getElementById('btnSyncInterviewInvite');
+
+  function buildInterviewInviteMessage() {
+    const round    = interviewRoundInput ? interviewRoundInput.value : 'Technical Round';
+    const panel    = panelistEmailsInput ? panelistEmailsInput.value.trim() : '';
+    const link     = interviewLinkInput ? interviewLinkInput.value.trim() : '';
+    const rawDt    = interviewDateInput ? interviewDateInput.value : '';
+    const platform = interviewPlatform ? interviewPlatform.value : 'Google Meet';
+
+    let formattedDate = 'Date & Time to be coordinated';
+    if (rawDt) {
+      try {
+        const d = new Date(rawDt);
+        formattedDate = d.toLocaleString('en-US', {
+          weekday: 'long',
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }) + ' IST';
+      } catch (e) {
+        formattedDate = rawDt;
+      }
+    }
+
+    if (subjectInput) {
+      subjectInput.value = `Interview Invitation: ${jobTitle} — ${round} — ${companyName}`;
+    }
+
+    let msg = `Dear ${candidateName},\n\nWe are pleased to invite you for the ${round} interview for the ${jobTitle} position at ${companyName}.\n\n`;
+    msg += `Interview Details:\n`;
+    msg += `• Position: ${jobTitle}\n`;
+    msg += `• Interview Round: ${round}\n`;
+    msg += `• Date & Time: ${formattedDate}\n`;
+    msg += `• Platform / Location: ${platform}\n`;
+    if (link) {
+      msg += `• Meeting Access Link: ${link}\n`;
+    }
+    if (panel) {
+      msg += `• Interview Panel: ${panel} (CC'd on this invitation)\n`;
+    }
+    msg += `\nInterview Guidelines:\n`;
+    msg += `1. Please join the meeting 5 minutes prior to the scheduled start time.\n`;
+    msg += `2. Ensure you have a quiet setting, stable high-speed internet, working webcam, and microphone.\n`;
+    msg += `3. Keep an updated copy of your resume and any relevant project portfolios ready for discussion.\n\n`;
+    if (panel) {
+      msg += `The interview panel is included in CC on this email thread. Please reply to all to confirm your attendance or propose an alternate time slot if needed.\n\n`;
+    } else {
+      msg += `Please reply to confirm your attendance or propose an alternate time slot if needed.\n\n`;
+    }
+    msg += `Best regards,\n${companyName} Talent Acquisition Team`;
+
+    if (messageInput) {
+      messageInput.value = msg;
+    }
+  }
 
   window.loadTemplate = function(key) {
-    if (templates[key]) {
-      subjectInput.value = templates[key].subject;
-      messageInput.value = templates[key].message;
-      if (statusSelect && statusSelect.value !== key && Array.from(statusSelect.options).some(o => o.value === key)) {
-        statusSelect.value = key;
+    if (key === 'interview') {
+      if (statusSelect) statusSelect.value = 'interview';
+      if (interviewCard) interviewCard.style.display = 'block';
+      buildInterviewInviteMessage();
+    } else {
+      if (templates[key]) {
+        if (subjectInput) subjectInput.value = templates[key].subject;
+        if (messageInput) messageInput.value = templates[key].message;
+        if (statusSelect && statusSelect.value !== key && Array.from(statusSelect.options).some(o => o.value === key)) {
+          statusSelect.value = key;
+        }
       }
-      if (sendEmailToggle && !sendEmailToggle.checked) {
-        sendEmailToggle.checked = true;
-        if (emailSection) emailSection.style.display = 'block';
+      if (interviewCard && (!panelistEmailsInput || !panelistEmailsInput.value.trim())) {
+        interviewCard.style.display = 'none';
       }
+    }
+    if (sendEmailToggle && !sendEmailToggle.checked) {
+      sendEmailToggle.checked = true;
+      if (emailSection) emailSection.style.display = 'block';
     }
   };
 
   if (statusSelect) {
     statusSelect.addEventListener('change', function() {
       const selected = this.value;
-      if (templates[selected]) {
-        subjectInput.value = templates[selected].subject;
-        messageInput.value = templates[selected].message;
+      if (selected === 'interview') {
+        if (interviewCard) interviewCard.style.display = 'block';
+        buildInterviewInviteMessage();
+      } else {
+        if (templates[selected]) {
+          if (subjectInput) subjectInput.value = templates[selected].subject;
+          if (messageInput) messageInput.value = templates[selected].message;
+        }
+        if (interviewCard && (!panelistEmailsInput || !panelistEmailsInput.value.trim())) {
+          interviewCard.style.display = 'none';
+        }
       }
     });
   }
+
+  if (btnSyncInvite) {
+    btnSyncInvite.addEventListener('click', buildInterviewInviteMessage);
+  }
+
+  [panelistEmailsInput, interviewRoundInput, interviewDateInput, interviewLinkInput, interviewPlatform].forEach(el => {
+    if (el) {
+      el.addEventListener('change', function() {
+        if (statusSelect && statusSelect.value === 'interview') {
+          buildInterviewInviteMessage();
+        }
+      });
+    }
+  });
 
   if (sendEmailToggle && emailSection) {
     sendEmailToggle.addEventListener('change', function() {
@@ -2182,9 +2440,13 @@ document.getElementById('sidebarCloseBtn')?.addEventListener('click', function()
 
   // Set initial default template based on current status if message is empty
   const initialStatus = statusSelect ? statusSelect.value : 'reviewed';
-  if (messageInput && !messageInput.value.trim() && templates[initialStatus]) {
-    messageInput.value = templates[initialStatus].message;
-    subjectInput.value = templates[initialStatus].subject;
+  if (messageInput && !messageInput.value.trim()) {
+    if (initialStatus === 'interview') {
+      buildInterviewInviteMessage();
+    } else if (templates[initialStatus]) {
+      messageInput.value = templates[initialStatus].message;
+      if (subjectInput) subjectInput.value = templates[initialStatus].subject;
+    }
   }
 })();
 <?php endif; ?>

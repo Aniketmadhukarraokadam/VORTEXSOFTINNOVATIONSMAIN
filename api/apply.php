@@ -332,28 +332,54 @@ try {
     ];
     send_application_notification($email_data);
 
-    // Auto-reply to applicant
+    // Anti-Spam & Clean Candidate Confirmation Template
     $body = "
-    <html><body style='font-family:Arial,sans-serif;background:#f5f5f5;padding:20px;'>
-    <div style='max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1);'>
-        <div style='background:linear-gradient(135deg,#1C2280,#CC2228);padding:30px;text-align:center;'>
-            <h2 style='color:#fff;margin:0;font-size:22px;'>Application Received!</h2>
-            <p style='color:rgba(255,255,255,0.8);margin:8px 0 0;'>Role: " . htmlspecialchars($job_title) . "</p>
+    <!DOCTYPE html>
+    <html lang='en'>
+    <head>
+      <meta charset='UTF-8'>
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: #f1f5f9; margin: 0; padding: 24px; color: #1e293b; }
+        .wrapper { max-width: 620px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 18px rgba(0,0,0,0.06); }
+        .header { background: linear-gradient(135deg, #1C2280 0%, #10144f 100%); padding: 32px 30px; text-align: center; color: #ffffff; }
+        .header h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.3px; }
+        .header p { color: rgba(255,255,255,0.85); margin: 6px 0 0; font-size: 13.5px; }
+        .content { padding: 32px 30px; line-height: 1.7; font-size: 14.5px; color: #334155; }
+        .info-card { background: #f8faff; border-left: 4px solid #1C2280; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 22px 0; }
+        .footer { background: #f8fafc; padding: 22px 30px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; line-height: 1.6; }
+      </style>
+    </head>
+    <body>
+      <div class='wrapper'>
+        <div class='header'>
+          <h1>Application Received</h1>
+          <p>Role: " . htmlspecialchars($job_title) . "</p>
         </div>
-        <div style='padding:30px;'>
-            <p style='color:#333;'>Dear <strong>" . htmlspecialchars($applicant_name) . "</strong>,</p>
-            <p style='color:#555;'>Thank you for applying to Vortexsoft Innovations Private Limited. We have received your application for <strong>" . htmlspecialchars($job_title) . "</strong>.</p>
-            <p style='color:#555;'>Our HR and Talent Acquisition teams will review your profile and get back to you within <strong>48 business hours</strong>.</p>
-            <p style='color:#555;'>For any questions regarding your application (Reference ID: #" . $inserted_id . "), please contact our recruitment desk: <a href='mailto:" . EMAIL_HR . "' style='color:#1C2280;'>" . EMAIL_HR . "</a></p>
+        <div class='content'>
+          <p>Dear <strong>" . htmlspecialchars($applicant_name) . "</strong>,</p>
+          <p>Thank you for your interest in joining <strong>Vortexsoft Innovations Private Limited</strong>. We have successfully received your application for the position of <strong>" . htmlspecialchars($job_title) . "</strong>.</p>
+          <div class='info-card'>
+            <p style='margin:0 0 6px;font-weight:700;color:#1C2280;'>Application Summary:</p>
+            <p style='margin:0;font-size:13.5px;'><strong>Application Reference:</strong> #APP-" . str_pad((string)$inserted_id, 5, '0', STR_PAD_LEFT) . "</p>
+            <p style='margin:4px 0 0;font-size:13.5px;'><strong>Position:</strong> " . htmlspecialchars($job_title) . " (" . htmlspecialchars($department) . ")</p>
+            <p style='margin:4px 0 0;font-size:13.5px;'><strong>Submission Date:</strong> " . date('F j, Y, g:i A T') . "</p>
+          </div>
+          <p>Our Talent Acquisition and Technical Evaluation team will review your credentials against the role profile. If your profile matches our requirements, our HR team will reach out within <strong>48 business hours</strong> to schedule an initial discussion.</p>
+          <p>If you have any questions or need to provide updated information regarding your application, please reach out to our recruitment desk at <a href='mailto:" . EMAIL_HR . "' style='color:#1C2280;font-weight:600;text-decoration:none;'>" . EMAIL_HR . "</a> referencing your application ID.</p>
+          <p style='margin-top:28px;'>Warm regards,<br><strong>Talent Acquisition & Global HR Team</strong><br><span style='color:#CC2228;font-weight:600;'>Vortexsoft Innovations Private Limited</span></p>
         </div>
-        <div style='background:#f8f9ff;padding:20px;text-align:center;'>
-            <p style='color:#999;font-size:12px;margin:0;'>Vortexsoft Innovations Private Limited | " . SITE_URL . "</p>
+        <div class='footer'>
+          <p style='margin:0 0 4px;'><strong>Vortexsoft Innovations Private Limited</strong></p>
+          <p style='margin:0 0 4px;'>Corporate HQ: Pune, Maharashtra, India &bull; Delivery Center: Bengaluru, Karnataka, India</p>
+          <p style='margin:0;'><a href='" . SITE_URL . "' style='color:#1C2280;text-decoration:none;font-weight:600;'>" . SITE_DOMAIN . "</a> &bull; Direct: " . PHONE_INDIA . "</p>
         </div>
-    </div>
-    </body></html>";
+      </div>
+    </body>
+    </html>";
 
     $careers_email_addr = function_exists('get_careers_email') ? get_careers_email() : EMAIL_CAREERS;
-    send_notification_email($email, 'Application Received — Vortexsoft Innovations Private Limited', $body, SITE_NAME . ' Careers', $careers_email_addr, EMAIL_NO_REPLY, $careers_email_addr);
+    // Set $cc to null so careers inbox does NOT receive duplicate auto-reply copy
+    send_notification_email($email, 'Application Received: ' . $job_title . ' — Vortexsoft Innovations', $body, SITE_NAME . ' Careers', $careers_email_addr, EMAIL_NO_REPLY, null);
 } catch (Throwable $e) {
     error_log('Application email notification error: ' . $e->getMessage());
     if ($db && $inserted_id > 0) {

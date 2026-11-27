@@ -276,15 +276,31 @@ function smtp_socket_send(string $to, string $subject, string $html_body, array 
         return ['success' => false, 'error' => 'MAIL FROM rejected: ' . $mailFrom['raw']];
     }
 
-    // 6. RCPT TO
-    $rcpt = $sendCommand("RCPT TO:<{$to}>", 250);
+    // 6. RCPT TO (with strict recipient deduplication against $to)
+    $cleanTo = trim($to);
+    $rcpt = $sendCommand("RCPT TO:<{$cleanTo}>", 250);
     if (!$rcpt['ok']) {
         fclose($socket);
-        return ['success' => false, 'error' => "RCPT TO <{$to}> rejected: " . $rcpt['raw']];
+        return ['success' => false, 'error' => "RCPT TO <{$cleanTo}> rejected: " . $rcpt['raw']];
     }
 
-    if (!empty($cc) && filter_var($cc, FILTER_VALIDATE_EMAIL)) {
-        $sendCommand("RCPT TO:<{$cc}>", 250);
+    // Track all delivered recipients so no address ever receives duplicate emails
+    $deliveredRecipients = [strtolower($cleanTo) => true];
+    $cleanCcList = [];
+
+    if (!empty($cc)) {
+        $rawCcList = is_array($cc) ? $cc : preg_split('/[,;\s]+/', (string)$cc);
+        foreach ($rawCcList as $singleCc) {
+            $singleCc = trim($singleCc, " \t\n\r\0\x0B<>\"'");
+            if (!empty($singleCc) && filter_var($singleCc, FILTER_VALIDATE_EMAIL)) {
+                $lowerCc = strtolower($singleCc);
+                if (!isset($deliveredRecipients[$lowerCc])) {
+                    $deliveredRecipients[$lowerCc] = true;
+                    $cleanCcList[] = $singleCc;
+                    $sendCommand("RCPT TO:<{$singleCc}>", 250);
+                }
+            }
+        }
     }
 
     // 7. DATA
@@ -294,28 +310,47 @@ function smtp_socket_send(string $to, string $subject, string $html_body, array 
         return ['success' => false, 'error' => 'DATA command rejected: ' . $dataCmd['raw']];
     }
 
-    // Build MIME Headers and Body
-    $encSubj = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-    $encFrom = '=?UTF-8?B?' . base64_encode($fromName) . '?=';
-    $msgId   = '<' . bin2hex(random_bytes(16)) . '@vortexsoftinnovations.com>';
+    // Anti-Spam: Build clean plain-text alternative (RFC 2046 Multipart/Alternative)
+    $plainText = strip_tags(preg_replace('/<br\s*\/?>/i', "\n", preg_replace('/<\/p>/i', "\n\n", $html_body)));
+    $plainText = html_entity_decode(trim(preg_replace("/\n{3,}/", "\n\n", $plainText)), ENT_QUOTES, 'UTF-8');
+
+    $boundary  = "=_vortex_" . md5(uniqid((string)mt_rand(), true));
+    $encSubj   = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $encFrom   = '=?UTF-8?B?' . base64_encode($fromName) . '?=';
+    $domainHost = parse_url(SITE_URL, PHP_URL_HOST) ?: 'vortexsoftinnovations.com';
+    $msgId     = '<' . bin2hex(random_bytes(16)) . '@' . $domainHost . '>';
     
     $headers = [
         "Date: " . date('r'),
-        "To: <{$to}>",
+        "To: <{$cleanTo}>",
         "From: {$encFrom} <{$fromMail}>",
         "Reply-To: <{$replyTo}>",
         "Subject: {$encSubj}",
         "Message-ID: {$msgId}",
-        "X-Mailer: Vortexsoft-Engine/2.0",
+        "X-Mailer: Vortexsoft-Engine/2.5 (Enterprise SMTP)",
+        "Organization: Vortexsoft Innovations Private Limited",
+        "Auto-Submitted: auto-replied",
+        "X-Auto-Response-Suppress: All",
+        "Precedence: auto_reply",
+        "X-Priority: 3",
         "MIME-Version: 1.0",
-        "Content-Type: text/html; charset=UTF-8",
-        "Content-Transfer-Encoding: base64"
+        "Content-Type: multipart/alternative; boundary=\"{$boundary}\""
     ];
-    if (!empty($cc) && filter_var($cc, FILTER_VALIDATE_EMAIL)) {
-        $headers[] = "Cc: <{$cc}>";
+    if (!empty($cleanCcList)) {
+        $headers[] = "Cc: " . implode(', ', array_map(fn($e) => "<{$e}>", $cleanCcList));
     }
 
-    $rawMsg = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($html_body)) . "\r\n.\r\n";
+    $bodyParts = "--{$boundary}\r\n" .
+                 "Content-Type: text/plain; charset=UTF-8\r\n" .
+                 "Content-Transfer-Encoding: base64\r\n\r\n" .
+                 chunk_split(base64_encode($plainText)) . "\r\n" .
+                 "--{$boundary}\r\n" .
+                 "Content-Type: text/html; charset=UTF-8\r\n" .
+                 "Content-Transfer-Encoding: base64\r\n\r\n" .
+                 chunk_split(base64_encode($html_body)) . "\r\n" .
+                 "--{$boundary}--\r\n";
+
+    $rawMsg = implode("\r\n", $headers) . "\r\n\r\n" . $bodyParts . ".\r\n";
     fputs($socket, $rawMsg);
 
     $dataResp = $readResp(250);
@@ -518,6 +553,26 @@ function send_notification_email(
 
     $from_email = !empty($from_email_override) ? $from_email_override : get_contact_email();
 
+    // Strict CC de-duplication: eliminate duplicates and any address matching primary $to
+    $cleanCc = null;
+    if (!empty($cc)) {
+        $rawCc = is_array($cc) ? $cc : preg_split('/[,;\s]+/', (string)$cc);
+        $filtered = [];
+        $lowerTo = strtolower(trim($to));
+        foreach ($rawCc as $cItem) {
+            $cItem = trim($cItem, " \t\n\r\0\x0B<>\"'");
+            if (!empty($cItem) && filter_var($cItem, FILTER_VALIDATE_EMAIL)) {
+                $lowerItem = strtolower($cItem);
+                if ($lowerItem !== $lowerTo && !in_array($lowerItem, array_map('strtolower', $filtered), true)) {
+                    $filtered[] = $cItem;
+                }
+            }
+        }
+        if (!empty($filtered)) {
+            $cleanCc = implode(', ', $filtered);
+        }
+    }
+
     // Resolve SMTP settings
     $smtp_config = $custom_smtp ?: get_active_smtp_config($from_email);
     if (!empty($from_name) && $smtp_config) {
@@ -526,8 +581,8 @@ function send_notification_email(
     if (!empty($reply_to) && $smtp_config) {
         $smtp_config['reply_to'] = $reply_to;
     }
-    if (!empty($cc) && $smtp_config) {
-        $smtp_config['cc'] = $cc;
+    if ($smtp_config) {
+        $smtp_config['cc'] = $cleanCc;
     }
 
     $sent = false;
@@ -551,9 +606,13 @@ function send_notification_email(
         $headers .= "Content-type: text/html; charset=UTF-8\r\n";
         $headers .= "From: {$from_name} <{$from_email}>\r\n";
         $headers .= "Reply-To: {$reply_to}\r\n";
-        if (!empty($cc)) {
-            $headers .= "Cc: {$cc}\r\n";
+        if (!empty($cleanCc)) {
+            $headers .= "Cc: {$cleanCc}\r\n";
         }
+        $headers .= "Auto-Submitted: auto-replied\r\n";
+        $headers .= "X-Auto-Response-Suppress: All\r\n";
+        $headers .= "Organization: Vortexsoft Innovations Private Limited\r\n";
+        $headers .= "X-Priority: 3\r\n";
         $headers .= "X-Mailer: Vortexsoft-PHP/" . phpversion() . "\r\n";
 
         $envelope = "-f " . escapeshellarg($from_email);
@@ -573,7 +632,7 @@ function send_notification_email(
     try {
         $db = getDB();
         if ($db) {
-            $recipient_log = !empty($cc) ? "{$to} (CC: {$cc})" : $to;
+            $recipient_log = !empty($cleanCc) ? "{$to} (CC: {$cleanCc})" : $to;
             $stmtLog = $db->prepare("INSERT INTO email_logs (type, sender, recipient, subject, body_html, status, error_message, created_at) VALUES ('outgoing', ?, ?, ?, ?, ?, ?, NOW())");
             $stmtLog->execute([$from_email, $recipient_log, $subject, $html_body, $status, $err_msg]);
         }
@@ -649,10 +708,10 @@ function send_application_notification(array $data): bool {
         </div>
     </div>
     </body></html>";
-    // Candidate application notification sent to HR: From no-reply, CC careers@vortexsoftinnovations.com
+    // Candidate application notification sent to HR team (single delivery, no duplicate CC)
     $careers_addr = get_careers_email();
     $applicant_reply = !empty($data['email']) ? $data['email'] : $careers_addr;
-    return send_notification_email($careers_addr, $subject, $body, SITE_NAME . ' Careers', $applicant_reply, EMAIL_NO_REPLY, $careers_addr);
+    return send_notification_email($careers_addr, $subject, $body, SITE_NAME . ' Careers', $applicant_reply, $careers_addr, null);
 }
 
 // ── Slug Generation ────────────────────────────────────────
@@ -662,35 +721,52 @@ function send_application_notification(array $data): bool {
  */
 function send_contact_acknowledgement(array $data): bool {
     $contact_email = get_contact_email();
-    $subject = 'We\'ve received your inquiry — Vortexsoft Innovations Private Limited';
+    $subject = 'Inquiry Confirmation: Vortexsoft Innovations Private Limited';
     $body = "
-    <html><body style='font-family:Arial,sans-serif;background:#f5f5f5;padding:20px;'>
-    <div style='max-width:600px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.1);'>
-        <div style='background:linear-gradient(135deg,#1C2280,#5BA8D4);padding:30px;text-align:center;'>
-            <h2 style='color:#fff;margin:0;font-size:22px;'>Thank You for Contacting Us!</h2>
-            <p style='color:rgba(255,255,255,0.8);margin:8px 0 0;'>Vortexsoft Innovations Private Limited</p>
+    <!DOCTYPE html>
+    <html lang='en'>
+    <head>
+      <meta charset='UTF-8'>
+      <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; margin: 0; padding: 24px 16px; color: #1e293b; }
+        .wrapper { max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .header { background: #080B1A; padding: 30px; text-align: center; border-bottom: 3px solid #CC2228; }
+        .header h1 { color: #ffffff; margin: 0; font-size: 20px; font-weight: 700; }
+        .header p { color: rgba(255,255,255,0.85); margin: 6px 0 0; font-size: 13.5px; }
+        .content { padding: 30px; line-height: 1.7; font-size: 14.5px; color: #334155; }
+        .summary-card { background: #f8faff; border-left: 4px solid #1C2280; padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .footer { background: #f8fafc; padding: 22px 30px; text-align: center; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; line-height: 1.6; }
+      </style>
+    </head>
+    <body>
+      <div class='wrapper'>
+        <div class='header'>
+          <h1>Inquiry Received</h1>
+          <p>Vortexsoft Innovations Private Limited</p>
         </div>
-        <div style='padding:30px;'>
-            <p style='color:#333;font-size:15px;'>Dear <strong>" . htmlspecialchars($data['name']) . "</strong>,</p>
-            <p style='color:#555;font-size:14px;line-height:1.7;'>We have received your inquiry and our team will review it shortly. We typically respond within <strong>24 hours</strong> on business days (Mon&ndash;Sat, 9AM&ndash;6PM IST).</p>
-            <div style='background:#f0f2ff;border-radius:10px;padding:20px;margin:20px 0;'>
-                <p style='margin:0 0 8px;font-size:13px;font-weight:700;color:#1C2280;'>Your Inquiry Summary:</p>
-                <p style='margin:0;font-size:13px;color:#475569;'><strong>Subject:</strong> " . htmlspecialchars($data['service'] ?? 'General Inquiry') . "</p>
-                <p style='margin:6px 0 0;font-size:13px;color:#475569;'>" . nl2br(htmlspecialchars(mb_strimwidth($data['message'] ?? '', 0, 200, '...'))) . "</p>
-            </div>
-            <p style='color:#555;font-size:14px;'>Need an immediate response? Contact us via:</p>
-            <ul style='color:#475569;font-size:13px;line-height:2;padding-left:20px;'>
-                <li>WhatsApp: <a href='https://wa.me/918308906690' style='color:#1C2280;'>+91-8308906690</a></li>
-                <li>Email: <a href='mailto:" . htmlspecialchars($contact_email) . "' style='color:#1C2280;'>" . htmlspecialchars($contact_email) . "</a></li>
-            </ul>
+        <div class='content'>
+          <p>Dear <strong>" . htmlspecialchars($data['name']) . "</strong>,</p>
+          <p>Thank you for reaching out to <strong>Vortexsoft Innovations Private Limited</strong>. We have received your inquiry regarding <strong>" . htmlspecialchars($data['service'] ?? 'Enterprise Solutions') . "</strong>.</p>
+          <p>Our solution consulting team is reviewing your message and will get back to you within <strong>24 business hours</strong>.</p>
+          <div class='summary-card'>
+            <p style='margin:0 0 6px;font-weight:700;color:#1C2280;'>Inquiry Summary:</p>
+            <p style='margin:0;font-size:13.5px;'><strong>Service:</strong> " . htmlspecialchars($data['service'] ?? 'General Inquiry') . "</p>
+            <p style='margin:6px 0 0;font-size:13.5px;color:#475569;'>" . nl2br(htmlspecialchars(mb_strimwidth($data['message'] ?? '', 0, 300, '...'))) . "</p>
+          </div>
+          <p>For urgent requirements or executive consultations, you may also connect directly via:</p>
+          <p style='margin:8px 0;'>&bull; <strong>WhatsApp / Direct:</strong> <a href='https://wa.me/918308906690' style='color:#1C2280;font-weight:600;'>+91-8308906690</a><br>&bull; <strong>Official Email:</strong> <a href='mailto:" . htmlspecialchars($contact_email) . "' style='color:#1C2280;font-weight:600;'>" . htmlspecialchars($contact_email) . "</a></p>
+          <p style='margin-top:24px;'>Best regards,<br><strong>Enterprise Solutions Team</strong><br><span style='color:#CC2228;font-weight:600;'>Vortexsoft Innovations Private Limited</span></p>
         </div>
-        <div style='background:#f8f9ff;padding:20px 30px;text-align:center;'>
-            <p style='margin:0;color:#999;font-size:12px;'>Vortexsoft Innovations Private Limited | " . SITE_URL . "</p>
-            <p style='margin:4px 0 0;color:#bbb;font-size:11px;'>This is an automated confirmation. Please do not reply to this email.</p>
+        <div class='footer'>
+          <p style='margin:0 0 4px;'><strong>Vortexsoft Innovations Private Limited</strong></p>
+          <p style='margin:0 0 4px;'>Corporate HQ: Pune, Maharashtra, India &bull; Delivery Center: Bengaluru, Karnataka, India</p>
+          <p style='margin:0;'><a href='" . SITE_URL . "' style='color:#1C2280;text-decoration:none;font-weight:600;'>" . SITE_DOMAIN . "</a> &bull; Direct: " . PHONE_INDIA . "</p>
         </div>
-    </div>
-    </body></html>";
-    return send_notification_email($data['email'], $subject, $body, EMAIL_FROM_NAME, $contact_email);
+      </div>
+    </body>
+    </html>";
+    return send_notification_email($data['email'], $subject, $body, EMAIL_FROM_NAME, $contact_email, $contact_email, null);
 }
 function slugify(string $text): string {
     $text = strtolower(trim($text));
