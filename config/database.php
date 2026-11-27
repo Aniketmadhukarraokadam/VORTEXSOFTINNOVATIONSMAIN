@@ -267,6 +267,61 @@ function ensure_core_database_tables(PDO $db): void {
               INDEX `idx_provider`   (`provider`),
               INDEX `idx_status`     (`status`),
               INDEX `idx_created_at` (`created_at`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;",
+            
+            "CREATE TABLE IF NOT EXISTS `email_accounts` (
+              `id`                INT UNSIGNED NOT NULL AUTO_INCREMENT,
+              `email_address`     VARCHAR(180) NOT NULL,
+              `display_name`      VARCHAR(120) DEFAULT 'Vortexsoft Innovations Private Limited',
+              `provider`          VARCHAR(60)  DEFAULT 'Hostinger / Custom SMTP',
+              `smtp_host`         VARCHAR(180) DEFAULT 'smtp.hostinger.com',
+              `smtp_port`         INT UNSIGNED DEFAULT 465,
+              `smtp_encryption`   VARCHAR(10)  DEFAULT 'ssl',
+              `smtp_username`     VARCHAR(180) DEFAULT NULL,
+              `smtp_password_enc` TEXT         DEFAULT NULL,
+              `imap_host`         VARCHAR(180) DEFAULT 'imap.hostinger.com',
+              `imap_port`         INT UNSIGNED DEFAULT 993,
+              `imap_encryption`   VARCHAR(10)  DEFAULT 'ssl',
+              `imap_username`     VARCHAR(180) DEFAULT NULL,
+              `imap_password_enc` TEXT         DEFAULT NULL,
+              `is_active`         TINYINT(1)   NOT NULL DEFAULT 1,
+              `is_default`        TINYINT(1)   NOT NULL DEFAULT 0,
+              `created_at`        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+              PRIMARY KEY (`id`),
+              UNIQUE KEY `uk_email` (`email_address`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;",
+            
+            "CREATE TABLE IF NOT EXISTS `email_logs` (
+              `id`            INT UNSIGNED NOT NULL AUTO_INCREMENT,
+              `account_id`    INT UNSIGNED DEFAULT NULL,
+              `type`          ENUM('outgoing','incoming') NOT NULL DEFAULT 'outgoing',
+              `sender`        VARCHAR(180) NOT NULL,
+              `recipient`     VARCHAR(180) NOT NULL,
+              `subject`       VARCHAR(255) NOT NULL,
+              `body_html`     MEDIUMTEXT   DEFAULT NULL,
+              `status`        ENUM('queued','sending','sent','failed','bounced') NOT NULL DEFAULT 'sent',
+              `error_message` TEXT         DEFAULT NULL,
+              `retry_count`   INT UNSIGNED NOT NULL DEFAULT 0,
+              `last_retry_at` DATETIME     DEFAULT NULL,
+              `related_type`  VARCHAR(50)  DEFAULT NULL,
+              `related_id`    INT UNSIGNED DEFAULT NULL,
+              `created_at`    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+              PRIMARY KEY (`id`),
+              INDEX `idx_status` (`status`),
+              INDEX `idx_type`   (`type`),
+              INDEX `idx_created` (`created_at`)
+            ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;",
+            
+            "CREATE TABLE IF NOT EXISTS `email_templates` (
+              `id`             INT UNSIGNED NOT NULL AUTO_INCREMENT,
+              `template_key`   VARCHAR(80)  NOT NULL,
+              `name`           VARCHAR(120) NOT NULL,
+              `subject`        VARCHAR(255) NOT NULL,
+              `body_html`      MEDIUMTEXT   NOT NULL,
+              `variables_json` TEXT         DEFAULT NULL,
+              `updated_at`     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+              PRIMARY KEY (`id`),
+              UNIQUE KEY `uk_template_key` (`template_key`)
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
         ];
 

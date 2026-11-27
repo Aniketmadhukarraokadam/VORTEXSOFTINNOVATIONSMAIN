@@ -72,18 +72,42 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($action === 'test_smtp') {
             $host = sanitize($_POST['test_smtp_host'] ?? '');
-            $port = (int)($_POST['test_smtp_port'] ?? 587);
+            $port = (int)($_POST['test_smtp_port'] ?? 465);
+            $enc  = sanitize($_POST['test_smtp_enc'] ?? ($port === 465 ? 'ssl' : 'tls'));
             if (empty($host)) {
                 $error = 'SMTP Host is required for connection testing.';
             } else {
-                $fp = @fsockopen($host, $port, $errno, $errstr, 5);
-                if ($fp) {
-                    fclose($fp);
-                    log_admin_activity('SMTP Test Passed', "Tested connection to {$host}:{$port}");
-                    $message = "<i class='fas fa-check-circle me-1'></i> SMTP Connection Successful! Server {$host}:{$port} is reachable.";
+                $diag = test_smtp_diagnostic($host, $port, $enc);
+                if ($diag['ok']) {
+                    log_admin_activity('SMTP Test Passed', "Tested connection to {$host}:{$port} ({$diag['latency']}ms)");
+                    $message = "<i class='fas fa-check-circle me-1'></i> <strong>SMTP Connection Successful!</strong> Server <code>{$host}:{$port}</code> responded within <strong>{$diag['latency']}ms</strong>.";
                 } else {
                     log_admin_activity('SMTP Test Failed', "Failed connection to {$host}:{$port}");
-                    $error = "<i class='fas fa-times-circle me-1'></i> SMTP Connection Failed: Unable to reach {$host}:{$port} (Error {$errno}: {$errstr})";
+                    $error = "<i class='fas fa-times-circle me-1'></i> <strong>SMTP Connection Failed:</strong> " . htmlspecialchars($diag['message']);
+                }
+            }
+        }
+
+        if ($action === 'test_saved_account') {
+            $acc_id = (int)($_POST['account_id'] ?? 0);
+            if ($acc_id > 0) {
+                $stmt = $db->prepare("SELECT * FROM email_accounts WHERE id=?");
+                $stmt->execute([$acc_id]);
+                $testAcc = $stmt->fetch(PDO::FETCH_ASSOC);
+                if ($testAcc) {
+                    $pwd = !empty($testAcc['smtp_password_enc']) ? decrypt_secret($testAcc['smtp_password_enc']) : '';
+                    $diag = test_smtp_diagnostic(
+                        $testAcc['smtp_host'] ?: 'smtp.hostinger.com',
+                        (int)($testAcc['smtp_port'] ?: 465),
+                        $testAcc['smtp_encryption'] ?: 'ssl',
+                        $testAcc['smtp_username'] ?: '',
+                        $pwd
+                    );
+                    if ($diag['ok']) {
+                        $message = "<i class='fas fa-check-circle me-1'></i> <strong>Account '{$testAcc['email_address']}' Verified:</strong> " . htmlspecialchars($diag['message']);
+                    } else {
+                        $error = "<i class='fas fa-times-circle me-1'></i> <strong>Verification Failed for '{$testAcc['email_address']}':</strong> " . htmlspecialchars($diag['message']);
+                    }
                 }
             }
         }
@@ -111,15 +135,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (empty($target) || !is_valid_email($target)) {
                 $error = 'Please enter a valid target email for testing.';
             } else {
-                $subject = 'Vortexsoft Admin — Test Email Verification';
-                $body = "<h2>Test Email Successful</h2><p>This is a test notification generated from the Vortexsoft Admin Panel.</p><p>Timestamp: " . date('Y-m-d H:i:s') . " IST</p>";
+                $subject = 'Vortexsoft Admin — Test Email Verification (' . date('H:i:s') . ')';
+                $body = "<h2>Test Email Successful</h2><p>This is a test notification generated from the Vortexsoft Admin Panel.</p><p>Delivery Engine: Authenticated SMTP / Secure Transport</p><p>Timestamp: " . date('Y-m-d H:i:s') . " IST</p>";
                 $sent = send_notification_email($target, $subject, $body);
                 if ($sent) {
                     log_admin_activity('Test Email Sent', "Sent test email to {$target}");
-                    $message = "<i class='fas fa-check-circle me-1'></i> Test email sent successfully to <strong>{$target}</strong>!";
+                    $message = "<i class='fas fa-check-circle me-1'></i> Test email delivered successfully to <strong>{$target}</strong> via authenticated SMTP!";
                 } else {
                     log_admin_activity('Test Email Failed', "Failed test email to {$target}");
-                    $error = "<i class='fas fa-times-circle me-1'></i> Failed to send test email to {$target}. Check server mail configuration.";
+                    $error = "<i class='fas fa-times-circle me-1'></i> Failed to send test email to {$target}. Check <a href='emails.php?tab=failed' class='alert-link'>Email Activity Logs</a> for exact diagnostic error.";
                 }
             }
         }
@@ -233,7 +257,13 @@ body{font-family:'Inter',sans-serif;background:#f0f2ff;margin:0;color:#1e293b}
                     <td style="font-size:12.5px;"><?= htmlspecialchars($acc['imap_host'] ?: 'Default') ?>:<?= $acc['imap_port'] ?></td>
                     <td><span class="badge bg-<?= $acc['is_active'] ? 'success' : 'secondary' ?>"><?= $acc['is_active'] ? 'Active' : 'Inactive' ?></span></td>
                     <td>
-                        <button class="btn btn-sm btn-outline-primary" onclick='openEditModal(<?= json_encode($acc) ?>)'><i class="fas fa-cog"></i> Edit / Test</button>
+                        <button class="btn btn-sm btn-outline-primary me-1" onclick='openEditModal(<?= json_encode($acc) ?>)'><i class="fas fa-cog"></i> Edit / Test</button>
+                        <form method="POST" class="d-inline">
+                            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
+                            <input type="hidden" name="action" value="test_saved_account">
+                            <input type="hidden" name="account_id" value="<?= $acc['id'] ?>">
+                            <button type="submit" class="btn btn-sm btn-outline-success" title="Verify SMTP Connection &amp; Auth"><i class="fas fa-check-circle"></i> Verify</button>
+                        </form>
                     </td>
                 </tr>
                 <?php endforeach; ?>
@@ -251,7 +281,15 @@ body{font-family:'Inter',sans-serif;background:#f0f2ff;margin:0;color:#1e293b}
                     <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrf) ?>">
                     <input type="hidden" name="action" value="test_smtp">
                     <div class="mb-2"><input type="text" name="test_smtp_host" class="form-control form-control-sm" placeholder="smtp.hostinger.com" value="smtp.hostinger.com" required></div>
-                    <div class="mb-3"><input type="number" name="test_smtp_port" class="form-control form-control-sm" value="587"></div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6"><input type="number" name="test_smtp_port" class="form-control form-control-sm" value="465"></div>
+                        <div class="col-6">
+                            <select name="test_smtp_enc" class="form-select form-select-sm">
+                                <option value="ssl" selected>SSL (465)</option>
+                                <option value="tls">TLS (587)</option>
+                            </select>
+                        </div>
+                    </div>
                     <button type="submit" class="btn btn-sm btn-outline-primary w-100"><i class="fas fa-network-wired me-1"></i>Test SMTP Host</button>
                 </form>
             </div>
@@ -341,10 +379,18 @@ body{font-family:'Inter',sans-serif;background:#f0f2ff;margin:0;color:#1e293b}
 <script>
 function openAddModal(){
     document.getElementById('accId').value = '0';
-    document.getElementById('acc_email').value = '';
+    document.getElementById('acc_email').value = 'careers@vortexsoftinnovations.com';
     document.getElementById('acc_name').value = 'Vortexsoft Innovations Private Limited';
     document.getElementById('acc_smtp_host').value = 'smtp.hostinger.com';
+    document.getElementById('acc_smtp_port').value = 465;
+    document.getElementById('acc_smtp_enc').value = 'ssl';
+    document.getElementById('acc_smtp_user').value = 'careers@vortexsoftinnovations.com';
     document.getElementById('acc_imap_host').value = 'imap.hostinger.com';
+    document.getElementById('acc_imap_port').value = 993;
+    document.getElementById('acc_imap_enc').value = 'ssl';
+    document.getElementById('acc_imap_user').value = 'careers@vortexsoftinnovations.com';
+    document.getElementById('acc_active').checked = true;
+    document.getElementById('acc_default').checked = true;
     new bootstrap.Modal(document.getElementById('accountModal')).show();
 }
 function openEditModal(acc){

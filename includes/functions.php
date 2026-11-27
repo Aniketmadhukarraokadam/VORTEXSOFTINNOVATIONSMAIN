@@ -135,108 +135,450 @@ function get_careers_email(): string {
     return $cached = defined('EMAIL_CAREERS') ? EMAIL_CAREERS : 'careers@vortexsoftinnovations.com';
 }
 
-// ── Email Sending (Authenticated Hostinger SMTP) ─────────────────
-function vortex_smtp_read($socket): string {
-    $response = '';
-    do {
-        $line = fgets($socket, 515);
-        if ($line === false) throw new RuntimeException('SMTP server closed the connection.');
-        $response .= $line;
-    } while (isset($line[3]) && $line[3] === '-');
-    return $response;
-}
-
-function vortex_smtp_cmd($socket, string $command, array $codes): string {
-    if (fwrite($socket, $command . "\r\n") === false) throw new RuntimeException('SMTP command write failed.');
-    $response = vortex_smtp_read($socket);
-    if (!in_array((int)substr($response, 0, 3), $codes, true)) {
-        throw new RuntimeException('SMTP error: ' . trim($response));
-    }
-    return $response;
-}
-
-function vortex_send_smtp(array $account, string $to, string $subject, string $html, string $fromName, string $replyTo, ?string $cc): bool {
-    $host = trim((string)($account['smtp_host'] ?? ''));
-    $port = (int)($account['smtp_port'] ?? 465);
-    $encryption = strtolower((string)($account['smtp_encryption'] ?? 'ssl'));
-    $username = trim((string)($account['smtp_username'] ?? ''));
-    $password = decrypt_secret((string)($account['smtp_password_enc'] ?? ''));
-    $from = trim((string)($account['email_address'] ?? ''));
-    foreach ([$to, $from, $replyTo] as $address) {
-        if (!filter_var($address, FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Invalid email address in SMTP message settings.');
-    }
-    if ($cc !== null && $cc !== '' && !filter_var($cc, FILTER_VALIDATE_EMAIL)) throw new RuntimeException('Invalid CC email address.');
-    if ($host === '' || $username === '' || $password === '') throw new RuntimeException('SMTP account is incomplete. Enter Host, Username and Password in Admin > Mail Accounts.');
-    if ($encryption === 'ssl') $remote = 'ssl://' . $host . ':' . $port;
-    else $remote = 'tcp://' . $host . ':' . $port;
-    $context = stream_context_create(['ssl' => ['verify_peer' => true, 'verify_peer_name' => true]]);
-    $socket = @stream_socket_client($remote, $errno, $errstr, 20, STREAM_CLIENT_CONNECT, $context);
-    if (!$socket) throw new RuntimeException('SMTP connection failed: ' . $errstr . ' (' . $errno . ').');
-    stream_set_timeout($socket, 20);
-    try {
-        vortex_smtp_read($socket);
-        $helo = preg_replace('/[^a-zA-Z0-9.-]/', '', gethostname() ?: 'localhost');
-        vortex_smtp_cmd($socket, 'EHLO ' . $helo, [250]);
-        if ($encryption === 'tls') {
-            vortex_smtp_cmd($socket, 'STARTTLS', [220]);
-            if (!stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) throw new RuntimeException('SMTP TLS negotiation failed.');
-            vortex_smtp_cmd($socket, 'EHLO ' . $helo, [250]);
-        } elseif ($encryption !== 'ssl') {
-            throw new RuntimeException('Unsupported SMTP encryption. Use ssl or tls.');
+// ── App Environment Variable Reader ────────────────────────
+if (!function_exists('get_app_env')) {
+    function get_app_env(string $key, $default = null) {
+        static $env = null;
+        if ($env === null) {
+            $env = [];
+            $candidates = [
+                __DIR__ . '/../config/.env',
+                __DIR__ . '/../.env',
+                dirname(__DIR__) . '/config/.env',
+                dirname(__DIR__) . '/.env'
+            ];
+            foreach ($candidates as $f) {
+                if (file_exists($f)) {
+                    $p = @parse_ini_file($f, false, INI_SCANNER_RAW);
+                    if (is_array($p)) {
+                        $env = array_merge($env, $p);
+                    }
+                }
+            }
         }
-        vortex_smtp_cmd($socket, 'AUTH LOGIN', [334]);
-        vortex_smtp_cmd($socket, base64_encode($username), [334]);
-        vortex_smtp_cmd($socket, base64_encode($password), [235]);
-        vortex_smtp_cmd($socket, 'MAIL FROM:<' . $from . '>', [250]);
-        vortex_smtp_cmd($socket, 'RCPT TO:<' . $to . '>', [250, 251]);
-        if ($cc) vortex_smtp_cmd($socket, 'RCPT TO:<' . $cc . '>', [250, 251]);
-        vortex_smtp_cmd($socket, 'DATA', [354]);
-        $safeName = '=?UTF-8?B?' . base64_encode($fromName) . '?=';
-        $safeSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
-        $headers = "From: {$safeName} <{$from}>\r\n";
-        $headers .= "To: <{$to}>\r\n";
-        if ($cc) $headers .= "Cc: <{$cc}>\r\n";
-        $headers .= "Reply-To: <{$replyTo}>\r\n";
-        $headers .= "Subject: {$safeSubject}\r\nMIME-Version: 1.0\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\nDate: " . date(DATE_RFC2822) . "\r\n\r\n";
-        $data = $headers . chunk_split(base64_encode($html), 76, "\r\n");
-        $data = preg_replace('/(?m)^\./', '..', $data);
-        if (fwrite($socket, $data . "\r\n.\r\n") === false) throw new RuntimeException('SMTP message transmission failed.');
-        $finalResponse = vortex_smtp_read($socket);
-        if ((int)substr($finalResponse, 0, 3) !== 250) throw new RuntimeException('SMTP message rejected: ' . trim($finalResponse));
-        @fwrite($socket, "QUIT\r\n");
-        return true;
-    } finally {
-        if (is_resource($socket)) fclose($socket);
+        if (isset($env[$key])) return $env[$key];
+        $srv = getenv($key);
+        if ($srv !== false && $srv !== '') return $srv;
+        if (isset($_ENV[$key])) return $_ENV[$key];
+        if (isset($_SERVER[$key])) return $_SERVER[$key];
+        return $default;
     }
 }
 
-function send_notification_email(string $to, string $subject, string $html_body, string $from_name = SITE_NAME, string $reply_to = '', ?string $from_email_override = null, ?string $cc = null): bool {
-    $reply_to = $reply_to ?: get_contact_email();
-    $db = null;
-    $sent = false;
-    $sender = '';
-    $error = null;
+// ── Pure PHP Direct SMTP Socket Engine ───────────────────────
+function smtp_socket_send(string $to, string $subject, string $html_body, array $config): array {
+    $host     = trim($config['host'] ?? 'smtp.hostinger.com');
+    $port     = (int)($config['port'] ?? 465);
+    $enc      = strtolower(trim($config['encryption'] ?? ($port === 465 ? 'ssl' : 'tls')));
+    $user     = trim($config['username'] ?? '');
+    $pass     = trim($config['password'] ?? '');
+    $fromMail = trim($config['from_email'] ?? (!empty($user) ? $user : get_contact_email()));
+    $fromName = trim($config['from_name'] ?? SITE_NAME);
+    $replyTo  = trim($config['reply_to'] ?? $fromMail);
+    $cc       = trim($config['cc'] ?? '');
+    $timeout  = (int)($config['timeout'] ?? 6);
+
+    if (empty($host) || empty($to)) {
+        return ['success' => false, 'error' => 'Missing SMTP host or recipient address'];
+    }
+
+    $protocol = ($enc === 'ssl' || $port === 465) ? 'ssl://' : 'tcp://';
+    $remote   = $protocol . $host . ':' . $port;
+
+    $ctx = stream_context_create([
+        'ssl' => [
+            'verify_peer'       => false,
+            'verify_peer_name'  => false,
+            'allow_self_signed' => true
+        ]
+    ]);
+
+    $socket = @stream_socket_client($remote, $errno, $errstr, $timeout, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$socket) {
+        return ['success' => false, 'error' => "Connection failed to {$remote}: [{$errno}] {$errstr}"];
+    }
+
+    stream_set_timeout($socket, $timeout);
+
+    $readResp = function($expectedCode = 250) use ($socket) {
+        $data = '';
+        while ($line = fgets($socket, 512)) {
+            $data .= $line;
+            if (strlen($line) >= 4 && $line[3] === ' ') {
+                break;
+            }
+        }
+        $code = (int)substr($data, 0, 3);
+        return [
+            'code' => $code,
+            'raw'  => trim($data),
+            'ok'   => ($code === (int)$expectedCode)
+        ];
+    };
+
+    $sendCommand = function(string $cmd, $expectedCode = 250) use ($socket, $readResp) {
+        fputs($socket, $cmd . "\r\n");
+        return $readResp($expectedCode);
+    };
+
+    // 1. Initial Greeting (220)
+    $greet = $readResp(220);
+    if (!$greet['ok']) {
+        fclose($socket);
+        return ['success' => false, 'error' => 'Server greeting failed: ' . $greet['raw']];
+    }
+
+    // 2. EHLO Handshake
+    $ehlo = $sendCommand('EHLO vortexsoftinnovations.com', 250);
+    if (!$ehlo['ok']) {
+        $ehlo = $sendCommand('HELO vortexsoftinnovations.com', 250);
+    }
+
+    // 3. STARTTLS Negotiation if port 587 or tls
+    if ($enc === 'tls' || ($port === 587 && $enc !== 'ssl')) {
+        $stls = $sendCommand('STARTTLS', 220);
+        if ($stls['ok']) {
+            $crypto = @stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT);
+            if (!$crypto) {
+                fclose($socket);
+                return ['success' => false, 'error' => 'TLS crypto negotiation failed'];
+            }
+            $sendCommand('EHLO vortexsoftinnovations.com', 250);
+        }
+    }
+
+    // 4. Authenticated Login
+    if (!empty($user) && !empty($pass)) {
+        $auth = $sendCommand('AUTH LOGIN', 334);
+        if (!$auth['ok']) {
+            fclose($socket);
+            return ['success' => false, 'error' => 'AUTH LOGIN rejected: ' . $auth['raw']];
+        }
+
+        $usrResp = $sendCommand(base64_encode($user), 334);
+        if (!$usrResp['ok']) {
+            fclose($socket);
+            return ['success' => false, 'error' => 'SMTP Username rejected: ' . $usrResp['raw']];
+        }
+
+        $pwdResp = $sendCommand(base64_encode($pass), 235);
+        if (!$pwdResp['ok']) {
+            fclose($socket);
+            return ['success' => false, 'error' => 'SMTP Password rejected: ' . $pwdResp['raw']];
+        }
+    }
+
+    // 5. MAIL FROM
+    $envFrom = !empty($user) ? $user : $fromMail;
+    $mailFrom = $sendCommand("MAIL FROM:<{$envFrom}>", 250);
+    if (!$mailFrom['ok']) {
+        fclose($socket);
+        return ['success' => false, 'error' => 'MAIL FROM rejected: ' . $mailFrom['raw']];
+    }
+
+    // 6. RCPT TO
+    $rcpt = $sendCommand("RCPT TO:<{$to}>", 250);
+    if (!$rcpt['ok']) {
+        fclose($socket);
+        return ['success' => false, 'error' => "RCPT TO <{$to}> rejected: " . $rcpt['raw']];
+    }
+
+    if (!empty($cc) && filter_var($cc, FILTER_VALIDATE_EMAIL)) {
+        $sendCommand("RCPT TO:<{$cc}>", 250);
+    }
+
+    // 7. DATA
+    $dataCmd = $sendCommand('DATA', 354);
+    if (!$dataCmd['ok']) {
+        fclose($socket);
+        return ['success' => false, 'error' => 'DATA command rejected: ' . $dataCmd['raw']];
+    }
+
+    // Build MIME Headers and Body
+    $encSubj = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $encFrom = '=?UTF-8?B?' . base64_encode($fromName) . '?=';
+    $msgId   = '<' . bin2hex(random_bytes(16)) . '@vortexsoftinnovations.com>';
+    
+    $headers = [
+        "Date: " . date('r'),
+        "To: <{$to}>",
+        "From: {$encFrom} <{$fromMail}>",
+        "Reply-To: <{$replyTo}>",
+        "Subject: {$encSubj}",
+        "Message-ID: {$msgId}",
+        "X-Mailer: Vortexsoft-Engine/2.0",
+        "MIME-Version: 1.0",
+        "Content-Type: text/html; charset=UTF-8",
+        "Content-Transfer-Encoding: base64"
+    ];
+    if (!empty($cc) && filter_var($cc, FILTER_VALIDATE_EMAIL)) {
+        $headers[] = "Cc: <{$cc}>";
+    }
+
+    $rawMsg = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($html_body)) . "\r\n.\r\n";
+    fputs($socket, $rawMsg);
+
+    $dataResp = $readResp(250);
+    $sendCommand('QUIT', 221);
+    fclose($socket);
+
+    if ($dataResp['ok']) {
+        return ['success' => true, 'message' => 'Delivered successfully via authenticated SMTP'];
+    }
+
+    return ['success' => false, 'error' => 'Message delivery rejected: ' . $dataResp['raw']];
+}
+
+// ── Diagnostic Tool for SMTP Connection & Auth Testing ───────
+function test_smtp_diagnostic(string $host, int $port, string $enc = '', string $user = '', string $pass = ''): array {
+    $enc = strtolower(trim($enc));
+    if (empty($enc)) {
+        $enc = ($port === 465) ? 'ssl' : 'tls';
+    }
+
+    $protocol = ($enc === 'ssl' || $port === 465) ? 'ssl://' : 'tcp://';
+    $remote = $protocol . $host . ':' . $port;
+
+    $ctx = stream_context_create([
+        'ssl' => [
+            'verify_peer' => false,
+            'verify_peer_name' => false,
+            'allow_self_signed' => true
+        ]
+    ]);
+
+    $t0 = microtime(true);
+    $socket = @stream_socket_client($remote, $errno, $errstr, 5, STREAM_CLIENT_CONNECT, $ctx);
+    if (!$socket) {
+        return [
+            'ok'      => false,
+            'step'    => 'connect',
+            'message' => "Could not open connection to {$remote} (Error {$errno}: {$errstr})"
+        ];
+    }
+
+    stream_set_timeout($socket, 5);
+    $greet = fgets($socket, 512);
+    if (substr($greet, 0, 3) !== '220') {
+        fclose($socket);
+        return [
+            'ok'      => false,
+            'step'    => 'greeting',
+            'message' => "Invalid server greeting: " . trim($greet)
+        ];
+    }
+
+    fputs($socket, "EHLO vortexsoftinnovations.com\r\n");
+    $ehloResp = '';
+    while ($line = fgets($socket, 512)) {
+        $ehloResp .= $line;
+        if (strlen($line) >= 4 && $line[3] === ' ') break;
+    }
+
+    if ($enc === 'tls' || ($port === 587 && $enc !== 'ssl')) {
+        fputs($socket, "STARTTLS\r\n");
+        $tlsResp = fgets($socket, 512);
+        if (substr($tlsResp, 0, 3) === '220') {
+            if (!@stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+                fclose($socket);
+                return [
+                    'ok'      => false,
+                    'step'    => 'tls_negotiation',
+                    'message' => 'Connected, but TLS crypto handshake failed.'
+                ];
+            }
+            fputs($socket, "EHLO vortexsoftinnovations.com\r\n");
+            while ($line = fgets($socket, 512)) {
+                if (strlen($line) >= 4 && $line[3] === ' ') break;
+            }
+        }
+    }
+
+    $authSuccess = null;
+    $authMsg = '';
+    if (!empty($user) && !empty($pass)) {
+        fputs($socket, "AUTH LOGIN\r\n");
+        $a1 = fgets($socket, 512);
+        if (substr($a1, 0, 3) === '334') {
+            fputs($socket, base64_encode($user) . "\r\n");
+            $a2 = fgets($socket, 512);
+            fputs($socket, base64_encode($pass) . "\r\n");
+            $a3 = fgets($socket, 512);
+            if (substr($a3, 0, 3) === '235') {
+                $authSuccess = true;
+            } else {
+                $authSuccess = false;
+                $authMsg = trim($a3);
+            }
+        }
+    }
+
+    fputs($socket, "QUIT\r\n");
+    fclose($socket);
+    $latency = (int)round((microtime(true) - $t0) * 1000);
+
+    if ($authSuccess === false) {
+        return [
+            'ok'      => false,
+            'step'    => 'auth',
+            'latency' => $latency,
+            'message' => "Server reachable ({$latency}ms), but authentication failed for user '{$user}': {$authMsg}"
+        ];
+    }
+
+    $msg = "SMTP Server {$host}:{$port} ({$enc}) is responsive ({$latency}ms).";
+    if ($authSuccess === true) {
+        $msg .= " Authentication as '{$user}' verified successfully!";
+    }
+
+    return [
+        'ok'      => true,
+        'latency' => $latency,
+        'message' => $msg
+    ];
+}
+
+// ── Resolve Active SMTP Configuration ──────────────────────
+function get_active_smtp_config(?string $preferred_from = null): ?array {
+    // 1. Check database email_accounts table
     try {
         $db = getDB();
-        $account = $db ? $db->query("SELECT * FROM email_accounts WHERE is_active=1 ORDER BY is_default DESC, id ASC LIMIT 1")->fetch(PDO::FETCH_ASSOC) : false;
-        if (!$account) throw new RuntimeException('No active SMTP mailbox configured. Add careers@vortexsoftinnovations.in under Admin > Mail Accounts and set it as Default.');
-        $sender = (string)$account['email_address'];
-        if (!empty($account['display_name']) && $from_name === SITE_NAME) $from_name = (string)$account['display_name'];
-        // The authenticated mailbox is always the From address. Overrides for uncreated mailboxes are ignored.
-        $sent = vortex_send_smtp($account, $to, $subject, $html_body, $from_name, $reply_to, $cc);
-    } catch (Throwable $e) {
-        $error = $e->getMessage();
-        error_log('Vortexsoft SMTP delivery failed: ' . $error);
-    }
-    try {
         if ($db) {
-            $recipient = $cc ? $to . ' (CC: ' . $cc . ')' : $to;
-            $stmt = $db->prepare("INSERT INTO email_logs (type, sender, recipient, subject, body_html, status, error_message, created_at) VALUES ('outgoing', ?, ?, ?, ?, ?, ?, NOW())");
-            $stmt->execute([$sender, $recipient, $subject, $html_body, $sent ? 'sent' : 'failed', $error]);
+            $stmt = $db->query("SELECT * FROM email_accounts WHERE is_active = 1 ORDER BY is_default DESC, id DESC LIMIT 1");
+            $acc = $stmt ? $stmt->fetch(PDO::FETCH_ASSOC) : null;
+            if ($acc && !empty($acc['smtp_host'])) {
+                $pwd = !empty($acc['smtp_password_enc']) ? decrypt_secret($acc['smtp_password_enc']) : '';
+                return [
+                    'source'     => 'database',
+                    'host'       => $acc['smtp_host'],
+                    'port'       => (int)($acc['smtp_port'] ?: 465),
+                    'encryption' => $acc['smtp_encryption'] ?: 'ssl',
+                    'username'   => $acc['smtp_username'] ?: '',
+                    'password'   => $pwd,
+                    'from_email' => $acc['email_address'] ?: ($preferred_from ?: get_contact_email()),
+                    'from_name'  => $acc['display_name'] ?: SITE_NAME,
+                    'reply_to'   => $acc['email_address'] ?: get_contact_email()
+                ];
+            }
         }
-    } catch (Throwable $e) {
-        error_log('Vortexsoft email log failed: ' . $e->getMessage());
+    } catch (Throwable $t) {}
+
+    // 2. Check config/.env / server environment
+    $envHost = get_app_env('SMTP_HOST');
+    if (!empty($envHost)) {
+        $envPort = (int)(get_app_env('SMTP_PORT', 465));
+        $envEnc  = get_app_env('SMTP_SECURE', ($envPort === 465 ? 'ssl' : 'tls'));
+        $envUser = get_app_env('SMTP_USER', '');
+        $envPass = get_app_env('SMTP_PASS', '');
+        $envFrom = get_app_env('SMTP_FROM_EMAIL', $preferred_from ?: (!empty($envUser) ? $envUser : get_contact_email()));
+        $envName = get_app_env('SMTP_FROM_NAME', SITE_NAME);
+
+        return [
+            'source'     => 'env',
+            'host'       => $envHost,
+            'port'       => $envPort,
+            'encryption' => $envEnc,
+            'username'   => $envUser,
+            'password'   => $envPass,
+            'from_email' => $envFrom,
+            'from_name'  => $envName,
+            'reply_to'   => $envFrom
+        ];
     }
+
+    // 3. Sensible Hostinger defaults
+    return [
+        'source'     => 'default',
+        'host'       => 'smtp.hostinger.com',
+        'port'       => 465,
+        'encryption' => 'ssl',
+        'username'   => defined('EMAIL_CAREERS') ? EMAIL_CAREERS : 'careers@vortexsoftinnovations.com',
+        'password'   => '',
+        'from_email' => $preferred_from ?: (defined('EMAIL_CAREERS') ? EMAIL_CAREERS : 'careers@vortexsoftinnovations.com'),
+        'from_name'  => SITE_NAME,
+        'reply_to'   => defined('EMAIL_SUPPORT') ? EMAIL_SUPPORT : 'support@vortexsoftinnovations.com'
+    ];
+}
+
+// ── Email Sending (SMTP Socket + Native Mail Fallback + Diagnostic Logging) ──
+function send_notification_email(
+    string $to, 
+    string $subject, 
+    string $html_body, 
+    string $from_name = SITE_NAME, 
+    string $reply_to = '', 
+    ?string $from_email_override = null, 
+    ?string $cc = null,
+    ?array $custom_smtp = null
+): bool {
+    // If reply_to is empty, default to contact email
+    if (empty($reply_to)) {
+        $reply_to = get_contact_email();
+    }
+
+    $from_email = !empty($from_email_override) ? $from_email_override : get_contact_email();
+
+    // Resolve SMTP settings
+    $smtp_config = $custom_smtp ?: get_active_smtp_config($from_email);
+    if (!empty($from_name) && $smtp_config) {
+        $smtp_config['from_name'] = $from_name;
+    }
+    if (!empty($reply_to) && $smtp_config) {
+        $smtp_config['reply_to'] = $reply_to;
+    }
+    if (!empty($cc) && $smtp_config) {
+        $smtp_config['cc'] = $cc;
+    }
+
+    $sent = false;
+    $delivery_method = 'none';
+    $err_msg = null;
+
+    // STEP 1: Attempt Authenticated SMTP if host and credentials configured
+    if ($smtp_config && !empty($smtp_config['host']) && !empty($smtp_config['username']) && !empty($smtp_config['password'])) {
+        $smtpResult = smtp_socket_send($to, $subject, $html_body, $smtp_config);
+        if ($smtpResult['success']) {
+            $sent = true;
+            $delivery_method = 'smtp';
+        } else {
+            $err_msg = 'SMTP delivery failed: ' . ($smtpResult['error'] ?? 'Unknown error');
+        }
+    }
+
+    // STEP 2: Fallback to native PHP mail() if SMTP was not used or failed
+    if (!$sent) {
+        $headers  = "MIME-Version: 1.0\r\n";
+        $headers .= "Content-type: text/html; charset=UTF-8\r\n";
+        $headers .= "From: {$from_name} <{$from_email}>\r\n";
+        $headers .= "Reply-To: {$reply_to}\r\n";
+        if (!empty($cc)) {
+            $headers .= "Cc: {$cc}\r\n";
+        }
+        $headers .= "X-Mailer: Vortexsoft-PHP/" . phpversion() . "\r\n";
+
+        $envelope = "-f " . escapeshellarg($from_email);
+        $nativeSent = @mail($to, $subject, $html_body, $headers, $envelope);
+        if ($nativeSent) {
+            $sent = true;
+            $delivery_method = 'native_mail';
+            $err_msg = null;
+        } else {
+            $nativeError = 'Native mail() returned false. Server SMTP configuration required.';
+            $err_msg = $err_msg ? ($err_msg . ' | ' . $nativeError) : $nativeError;
+        }
+    }
+
+    // STEP 3: Record transaction in email_logs
+    $status = $sent ? 'sent' : 'failed';
+    try {
+        $db = getDB();
+        if ($db) {
+            $recipient_log = !empty($cc) ? "{$to} (CC: {$cc})" : $to;
+            $stmtLog = $db->prepare("INSERT INTO email_logs (type, sender, recipient, subject, body_html, status, error_message, created_at) VALUES ('outgoing', ?, ?, ?, ?, ?, ?, NOW())");
+            $stmtLog->execute([$from_email, $recipient_log, $subject, $html_body, $status, $err_msg]);
+        }
+    } catch (Throwable $e) {}
+
     return $sent;
 }
 

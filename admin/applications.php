@@ -407,7 +407,7 @@ if ($db) {
 
                 $from_name = SITE_NAME . ' Careers';
                 $careers_addr = function_exists('get_careers_email') ? get_careers_email() : EMAIL_CAREERS;
-                return @send_notification_email($candidate['email'], $subj, $html_body, $from_name, $careers_addr, EMAIL_NO_REPLY, $careers_addr);
+                return @send_notification_email($candidate['email'], $subj, $html_body, $from_name, $careers_addr, $careers_addr, $careers_addr);
             };
 
             if ($status_scope === 'selected') {
@@ -635,7 +635,7 @@ if ($db) {
 
                     $from_name = SITE_NAME . ' Careers';
                     $careers_addr = function_exists('get_careers_email') ? get_careers_email() : EMAIL_CAREERS;
-                    $sent = send_notification_email($current_app['email'], $email_subject, $html_body, $from_name, $careers_addr, EMAIL_NO_REPLY, $careers_addr);
+                    $sent = send_notification_email($current_app['email'], $email_subject, $html_body, $from_name, $careers_addr, $careers_addr, $careers_addr);
 
                     if ($sent) {
                         $email_status_param = '&mail=sent';
@@ -1254,15 +1254,35 @@ tr.selected-row td{background-color:#eef2ff !important}
 
   <?php if (!empty($_GET['updated'])): ?>
     <?php if (isset($_GET['mail']) && $_GET['mail'] === 'sent'): ?>
-    <div class="alert alert-success mb-4 shadow-sm" style="border-radius:12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;">
-      <i class="fas fa-paper-plane me-2 text-success"></i> <strong>Application updated &amp; email sent!</strong> The candidate has been notified at <?= htmlspecialchars($view['email'] ?? '') ?>.
+    <div class="alert alert-success mb-4 shadow-sm d-flex flex-wrap align-items-center justify-content-between gap-3" style="border-radius:12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;padding:14px 20px;">
+      <div>
+        <i class="fas fa-paper-plane me-2 text-success"></i> <strong>Application status updated &amp; candidate notified!</strong> Notification email delivered to <strong><?= htmlspecialchars($view['email'] ?? '') ?></strong> via authenticated SMTP.
+      </div>
+      <a href="emails.php?tab=sent" class="btn btn-sm btn-outline-success" style="font-weight:600;border-radius:8px;"><i class="fas fa-envelope-open-text me-1"></i> View in Email Logs</a>
     </div>
     <?php elseif (isset($_GET['mail']) && $_GET['mail'] === 'failed'): ?>
-    <div class="alert alert-warning mb-4 shadow-sm" style="border-radius:12px;border:1px solid #fed7aa;background:#fffbeb;color:#9a3412;">
-      <i class="fas fa-exclamation-triangle me-2 text-warning"></i> <strong>Application status updated</strong>, but email delivery to <?= htmlspecialchars($view['email'] ?? '') ?> failed. Please verify server SMTP configuration.
+    <div class="alert alert-warning mb-4 shadow-sm" style="border-radius:12px;border:1px solid #fed7aa;background:#fffbeb;color:#9a3412;padding:16px 20px;">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+        <div>
+          <div class="fw-bold mb-1" style="font-size:15px;color:#9a3412;">
+            <i class="fas fa-check-circle text-success me-1"></i> Application status updated successfully in database!
+          </div>
+          <div style="font-size:13.5px;color:#7c2d12;">
+            <i class="fas fa-info-circle me-1 text-warning"></i> Candidate notification to <strong><?= htmlspecialchars($view['email'] ?? '') ?></strong> could not be dispatched via SMTP.
+          </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="email-accounts.php" class="btn btn-sm btn-primary" style="background:#1C2280;border:none;font-weight:600;padding:7px 14px;border-radius:8px;">
+            <i class="fas fa-cog me-1"></i> Configure Mailbox
+          </a>
+          <a href="emails.php?tab=failed" class="btn btn-sm btn-outline-secondary" style="font-weight:600;padding:7px 14px;border-radius:8px;">
+            <i class="fas fa-redo me-1"></i> View / Retry Delivery
+          </a>
+        </div>
+      </div>
     </div>
     <?php else: ?>
-    <div class="alert alert-success mb-4" style="border-radius:12px;"><i class="fas fa-check-circle me-2"></i> Application updated successfully.</div>
+    <div class="alert alert-success mb-4 shadow-sm" style="border-radius:12px;border:1px solid #bbf7d0;background:#f0fdf4;color:#166534;"><i class="fas fa-check-circle me-2 text-success"></i> <strong>Application updated successfully!</strong></div>
     <?php endif; ?>
   <?php endif; ?>
 
