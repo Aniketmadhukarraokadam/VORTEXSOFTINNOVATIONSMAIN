@@ -196,7 +196,9 @@ if ($db) {
             }
         }
 
-        $total_count = (int)$db->query("SELECT COUNT(*) FROM contact_inquiries $where")->fetchColumn();
+        $countStmt = $db->prepare("SELECT COUNT(*) FROM contact_inquiries $where");
+        $countStmt->execute($params);
+        $total_count = (int)$countStmt->fetchColumn();
         $pg          = paginate($total_count, ITEMS_PER_PAGE, $page);
 
         $stmt = $db->prepare("SELECT id, name, email, phone, service, created_at, is_read, is_replied FROM contact_inquiries $where ORDER BY created_at DESC LIMIT :l OFFSET :o");

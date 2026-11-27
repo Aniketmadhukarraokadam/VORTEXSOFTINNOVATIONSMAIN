@@ -864,10 +864,12 @@ function render_geo_fact_block(): string {
     </div>';
 }
 
-function verify_csrf(): bool {
+function verify_csrf(?string $token = null): bool {
     if (session_status() === PHP_SESSION_NONE) session_start();
-    $token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
-    return hash_equals($_SESSION['csrf_token'] ?? '', $token);
+    if ($token === null) {
+        $token = $_POST['csrf_token'] ?? $_GET['csrf'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    }
+    return hash_equals($_SESSION['csrf_token'] ?? '', (string)$token);
 }
 
 // ── Rate Limiting (simple session-based) ──────────────────

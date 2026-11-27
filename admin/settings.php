@@ -17,10 +17,13 @@ $error   = '';
 $success = '';
 
 if ($db && $_SERVER['REQUEST_METHOD'] === 'POST') {
-    $action = $_POST['action'] ?? '';
+    if (!verify_csrf()) {
+        $error = 'Security validation failed. Please refresh the page and try again.';
+    } else {
+        $action = $_POST['action'] ?? '';
 
-    // Update Profile
-    if ($action === 'update_profile') {
+        // Update Profile
+        if ($action === 'update_profile') {
         $full_name = sanitize($_POST['full_name'] ?? '');
         $email     = sanitize_email($_POST['email'] ?? '');
 
@@ -186,6 +189,7 @@ if ($db && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $success = "Successfully submitted {$pinged} sitemaps and pushed " . count($main_urls) . " core URLs to Google, Bing, and IndexNow for immediate indexing.";
     }
+}
 
 // Fetch current user details
 $user_info = ['username' => 'admin', 'full_name' => 'Admin User', 'email' => 'careers@vortexsoftinnovations.in', 'role' => 'super_admin'];
@@ -318,6 +322,7 @@ body{font-family:'Inter',sans-serif;background:#f0f2ff;color:#1e293b;min-height:
       <div class="card-box">
         <h5><i class="fas fa-user-edit text-primary"></i> Edit Admin Profile</h5>
         <form method="POST" action="settings.php">
+          <?= csrf_field() ?>
           <input type="hidden" name="action" value="update_profile">
           <div class="mb-3">
             <label class="form-label font-weight-semibold">Username / Email</label>
@@ -339,6 +344,7 @@ body{font-family:'Inter',sans-serif;background:#f0f2ff;color:#1e293b;min-height:
       <div class="card-box">
         <h5><i class="fas fa-sliders-h text-success"></i> Global Website Settings</h5>
         <form method="POST" action="settings.php">
+          <?= csrf_field() ?>
           <input type="hidden" name="action" value="update_settings">
           <div class="mb-3">
             <label class="form-label font-weight-semibold">Company / Site Name</label>
@@ -375,6 +381,7 @@ body{font-family:'Inter',sans-serif;background:#f0f2ff;color:#1e293b;min-height:
       </p>
 
       <form method="POST" action="settings.php">
+        <?= csrf_field() ?>
         <input type="hidden" name="action" value="update_seo_settings">
 <!-- Live Google SERP Snippet Previewer -->
       <div class="p-3 rounded-3 mb-4" style="background:#f8f9fa;border:1px solid #e9ecef;">
@@ -476,6 +483,7 @@ body{font-family:'Inter',sans-serif;background:#f0f2ff;color:#1e293b;min-height:
           <div style="font-size:12px;color:#64748b;">Notifies Google &amp; Bing crawlers to immediately re-index all 30 jobs and 65+ service pages.</div>
         </div>
         <form method="POST" action="settings.php" class="m-0">
+          <?= csrf_field() ?>
           <input type="hidden" name="action" value="ping_sitemaps">
           <button type="submit" class="btn btn-outline-danger btn-sm fw-bold" style="border-radius:8px;padding:8px 16px;">
             <i class="fas fa-paper-plane me-1"></i> Ping Google &amp; Bing Now
@@ -593,6 +601,7 @@ body{font-family:'Inter',sans-serif;background:#f0f2ff;color:#1e293b;min-height:
       <div class="card-box">
         <h5><i class="fas fa-key text-danger"></i> Change Password</h5>
         <form method="POST" action="settings.php">
+          <?= csrf_field() ?>
           <input type="hidden" name="action" value="change_password">
           <div class="mb-3">
             <label class="form-label font-weight-semibold">Current Password</label>

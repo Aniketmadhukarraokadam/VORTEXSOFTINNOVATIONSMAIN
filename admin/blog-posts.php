@@ -18,6 +18,9 @@ if ($db) {
     try {
         // Toggle Publish
         if (isset($_GET['toggle'])) {
+            if (!verify_csrf($_GET['csrf'] ?? '')) {
+                header('Location: blog-posts.php?msg=csrf_error'); exit;
+            }
             $pid = (int)$_GET['toggle'];
             $db->prepare("UPDATE blog_posts SET is_published = NOT is_published WHERE id=:id")->execute([':id'=>$pid]);
             header('Location: blog-posts.php?msg=updated'); exit;
@@ -25,6 +28,9 @@ if ($db) {
 
         // Delete Post
         if (isset($_GET['delete'])) {
+            if (!verify_csrf($_GET['csrf'] ?? '')) {
+                header('Location: blog-posts.php?msg=csrf_error'); exit;
+            }
             $pid = (int)$_GET['delete'];
             if ($pid > 0) {
                 $fStmt = $db->prepare("SELECT cover_image FROM blog_posts WHERE id = :id");
@@ -225,7 +231,11 @@ tr:hover td{background:#fafbff}
 
 
   <?php if (!empty($_GET['msg'])): ?>
-  <div class="alert alert-success mb-4" style="border-radius:12px;"><i class="fas fa-check-circle me-2"></i> Post saved/updated successfully.</div>
+    <?php if ($_GET['msg'] === 'csrf_error'): ?>
+      <div class="alert alert-danger mb-4" style="border-radius:12px;"><i class="fas fa-exclamation-triangle me-2"></i> Security validation failed. Action rejected.</div>
+    <?php else: ?>
+      <div class="alert alert-success mb-4" style="border-radius:12px;"><i class="fas fa-check-circle me-2"></i> Post saved/updated successfully.</div>
+    <?php endif; ?>
   <?php endif; ?>
 
   <!-- Blog Posts Table -->
@@ -256,9 +266,9 @@ tr:hover td{background:#fafbff}
             <td style="font-size:13px;"><?= number_format($p['views']) ?></td>
             <td><span class="status-badge <?= $p['is_published']?'badge-published':'badge-draft' ?>"><?= $p['is_published']?'Published':'Draft' ?></span></td>
             <td>
-              <a href="blog-posts.php?toggle=<?= $p['id'] ?>" class="action-btn" style="background:rgba(16,185,129,.1);color:#10b981;" title="Toggle Publish"><i class="fas fa-eye"></i></a>
+              <a href="blog-posts.php?toggle=<?= $p['id'] ?>&csrf=<?= htmlspecialchars(csrf_token()) ?>" class="action-btn" style="background:rgba(16,185,129,.1);color:#10b981;" title="Toggle Publish"><i class="fas fa-eye"></i></a>
               <a href="blog-posts.php?edit=<?= $p['id'] ?>" class="action-btn" style="background:rgba(28,34,128,.1);color:#1C2280;"><i class="fas fa-edit"></i> Edit</a>
-              <a href="blog-posts.php?delete=<?= $p['id'] ?>" class="action-btn" style="background:rgba(204,34,40,.1);color:#CC2228;" onclick="return confirm('Delete this post?');"><i class="fas fa-trash"></i></a>
+              <a href="blog-posts.php?delete=<?= $p['id'] ?>&csrf=<?= htmlspecialchars(csrf_token()) ?>" class="action-btn" style="background:rgba(204,34,40,.1);color:#CC2228;" onclick="return confirm('Delete this post?');"><i class="fas fa-trash"></i></a>
             </td>
           </tr>
           <?php endforeach; ?>

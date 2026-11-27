@@ -46,6 +46,10 @@ if ($db) {
     try {
         // Toggle Active Status
         if (isset($_GET['toggle'])) {
+            if (!verify_csrf($_GET['csrf'] ?? '')) {
+                header('Location: newsletter.php?msg=csrf_error');
+                exit;
+            }
             $sid = (int)$_GET['toggle'];
             $db->prepare("UPDATE newsletter_subscribers SET is_active = NOT is_active WHERE id = :id")->execute([':id' => $sid]);
             header('Location: newsletter.php?msg=updated');
@@ -54,6 +58,10 @@ if ($db) {
 
         // Delete Subscriber
         if (isset($_GET['delete'])) {
+            if (!verify_csrf($_GET['csrf'] ?? '')) {
+                header('Location: newsletter.php?msg=csrf_error');
+                exit;
+            }
             $sid = (int)$_GET['delete'];
             $db->prepare("DELETE FROM newsletter_subscribers WHERE id = :id")->execute([':id' => $sid]);
             header('Location: newsletter.php?msg=deleted');
@@ -70,7 +78,9 @@ if ($db) {
         if ($filter === 'unsubscribed') { $where .= " AND is_active = 0"; }
         if ($search)                    { $where .= " AND (email LIKE :q OR name LIKE :q2)"; $params[':q'] = $params[':q2'] = '%' . $search . '%'; }
 
-        $total_count = (int)$db->query("SELECT COUNT(*) FROM newsletter_subscribers $where")->fetchColumn();
+        $countStmt = $db->prepare("SELECT COUNT(*) FROM newsletter_subscribers $where");
+        $countStmt->execute($params);
+        $total_count = (int)$countStmt->fetchColumn();
         $pg          = paginate($total_count, ITEMS_PER_PAGE, $page);
 
         $stmt = $db->prepare("SELECT id, email, name, ip_address, is_active, subscribed_at FROM newsletter_subscribers $where ORDER BY subscribed_at DESC LIMIT :l OFFSET :o");
@@ -184,9 +194,15 @@ tr:hover td{background:#fafbff}
   </div>
 
   <?php if (isset($_GET['msg'])): ?>
-  <div class="alert alert-success mb-4" style="border-radius:12px;">
-    <i class="fas fa-check-circle me-2"></i> Subscriber <?= $_GET['msg'] === 'deleted' ? 'deleted' : 'updated' ?> successfully.
-  </div>
+    <?php if ($_GET['msg'] === 'csrf_error'): ?>
+    <div class="alert alert-danger mb-4" style="border-radius:12px;">
+      <i class="fas fa-exclamation-triangle me-2"></i> Security validation failed. Action rejected.
+    </div>
+    <?php else: ?>
+    <div class="alert alert-success mb-4" style="border-radius:12px;">
+      <i class="fas fa-check-circle me-2"></i> Subscriber <?= $_GET['msg'] === 'deleted' ? 'deleted' : 'updated' ?> successfully.
+    </div>
+    <?php endif; ?>
   <?php endif; ?>
 
   <div class="table-card">
@@ -218,8 +234,8 @@ tr:hover td{background:#fafbff}
             <td style="font-size:12px;color:#94a3b8;"><?= htmlspecialchars($s['ip_address'] ?? '—') ?></td>
             <td><span class="status-badge <?= $s['is_active']?'badge-active':'badge-unsub' ?>"><?= $s['is_active']?'Active':'Unsubscribed' ?></span></td>
             <td>
-              <a href="newsletter.php?toggle=<?= $s['id'] ?>" class="action-btn" style="background:rgba(28,34,128,.1);color:#1C2280;" title="Toggle Status"><i class="fas fa-sync-alt"></i> Toggle</a>
-              <a href="newsletter.php?delete=<?= $s['id'] ?>" class="action-btn" style="background:rgba(204,34,40,.1);color:#CC2228;" onclick="return confirm('Delete this subscriber?');"><i class="fas fa-trash"></i> Delete</a>
+              <a href="newsletter.php?toggle=<?= $s['id'] ?>&csrf=<?= htmlspecialchars(csrf_token()) ?>" class="action-btn" style="background:rgba(28,34,128,.1);color:#1C2280;" title="Toggle Status"><i class="fas fa-sync-alt"></i> Toggle</a>
+              <a href="newsletter.php?delete=<?= $s['id'] ?>&csrf=<?= htmlspecialchars(csrf_token()) ?>" class="action-btn" style="background:rgba(204,34,40,.1);color:#CC2228;" onclick="return confirm('Delete this subscriber?');"><i class="fas fa-trash"></i> Delete</a>
             </td>
           </tr>
           <?php endforeach; ?>

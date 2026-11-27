@@ -33,6 +33,7 @@ ServerSignature Off
     RewriteRule ^services/?$ /service.php [L,R=301]
     RewriteRule ^career/?$ /careers.php [L,R=301]
     RewriteRule ^careers/?$ /careers.php [L,R=301]
+    RewriteRule ^insights/?$ /blog.php [L,R=301]
 
     # Subfolder index.php → index.html fallback if index.php doesn't exist
     RewriteCond %{REQUEST_FILENAME} !-f
