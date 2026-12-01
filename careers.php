@@ -24,7 +24,7 @@ $jobs       = [];
 $cache_file = __DIR__ . '/config/jobs_cache.json';
 $cache_ttl  = 1800; // 30 minutes
 
-if (file_exists($cache_file) && (time() - filemtime($cache_file) < $cache_ttl)) {
+if (file_exists($cache_file) && (time() - filemtime($cache_file) < $cache_ttl) && filemtime($cache_file) >= filemtime(__FILE__)) {
     $cached = @json_decode(@file_get_contents($cache_file), true);
     if (is_array($cached) && count($cached) >= 30) {
         $jobs = $cached;
@@ -37,6 +37,9 @@ if (empty($jobs)) {
     try {
         $db = getDB();
         if ($db) {
+            if (function_exists('ensure_job_31_seeded')) {
+                ensure_job_31_seeded($db);
+            }
             // Ensure database is populated with the complete 30 job openings and internships
             $existing_count = (int)$db->query("SELECT COUNT(*) FROM jobs WHERE is_active=1")->fetchColumn();
             if ($existing_count < 30) {
@@ -130,6 +133,18 @@ if (empty($jobs)) {
 // Clean fallback — 23 curated corporate positions with small, precise titles
 if (empty($jobs)) {
     $jobs = [
+      [
+        'id'         => 31,
+        'title'      => 'Cloud Systems Administrator (Linux, Windows & AWS)',
+        'department' => 'IT & Software',
+        'category'   => 'IT & Software',
+        'type'       => 'Full Time',
+        'location'   => 'Pune / Bengaluru / Chennai',
+        'exp'        => '2–4 Years',
+        'skills'     => ['Linux (RHEL, Ubuntu, CentOS)', 'Windows Server (2019/2022/2025)', 'AWS (EC2, EBS, S3, IAM, SSM)', 'VA Remediation', 'OS Patching', 'Qualys / Nessus / AWS Inspector', 'Bash / PowerShell', 'Ansible', 'Active Directory', 'CIS Benchmarks'],
+        'desc'       => "Positions Open: 3 Resources | Experience Level: 2–4 Years | Employment Type: Full-Time\n\nRole Summary:\nWe are seeking a hands-on Cloud Systems Administrator to manage, secure, and maintain our hybrid and cloud server infrastructure. You will be responsible for day-to-day Linux and Windows Server administration, Vulnerability Assessment (VA) remediation, OS patching, and managing underlying AWS infrastructure.\n\nKey Responsibilities:\n• OS Administration: Provision, configure, and maintain Linux (RHEL, Ubuntu, CentOS) and Windows Server (2019/2022/2025) environments across on-premises and AWS cloud instances.\n• Vulnerability Assessment (VA) Remediation: Analyze security scan reports (e.g., Qualys, Nessus, AWS Inspector) and execute timely remediation through OS patching, registry/kernel hardening, and configuration updates.\n• Package & Configuration Management: Handle end-to-end software package installations, dependency management, service configurations, and system upgrades using tools like Yum/DNF, APT, PowerShell, and Ansible.\n• AWS Infrastructure Support: Manage and monitor AWS compute and storage resources (EC2, EBS, S3, AMI lifecycle management) and utilize AWS Systems Manager (SSM) for fleet patching and remote administration.\n• System Health & Performance: Monitor server uptime, CPU/memory utilization, disk I/O, and system logs; troubleshoot OS-level bottlenecks, boot failures, and permission issues.\n• Access & Security Compliance: Administer local and domain user access (Active Directory, Group Policy, SSH keys, sudoers) and enforce CIS benchmarks and internal security policies.\n\nRequired Skills & Qualifications:\n• 2–4 years of proven experience in Linux and Windows Server system administration.\n• Strong hands-on experience executing VA remediation, OS hardening, and monthly patch cycles in production environments.\n• Proficiency in package management, service configuration, file systems (LVM, NTFS), and troubleshooting network/OS issues (DNS, DHCP, TCP/IP, SSL/TLS certificates).\n• Working knowledge of AWS (EC2, S3, IAM, VPC basics, CloudWatch, and AWS Systems Manager).\n• Scripting proficiency in Bash and/or PowerShell to automate routine administrative and patching tasks.\n\nGood to Have:\n• Experience with configuration management tools (Ansible, Puppet, or Chef) and relevant certifications (RHCSA, MCSA, or AWS Certified SysOps Administrator).",
+        'urgent'     => true,
+      ],
       [
         'id'         => 1,
         'title'      => 'Java Developer',
@@ -596,6 +611,25 @@ foreach ($jobs as $jb) {
             ]
         ];
     }
+    if (str_contains($loc_lower, 'chennai')) {
+        $places[] = [
+            '@type' => 'Place',
+            'name' => 'Vortexsoft Innovations - Chennai Delivery Hub',
+            'address' => [
+                '@type' => 'PostalAddress',
+                'streetAddress' => 'Tidel Park / OMR IT Corridor',
+                'addressLocality' => 'Chennai',
+                'addressRegion' => 'Tamil Nadu',
+                'postalCode' => '600113',
+                'addressCountry' => 'IN'
+            ],
+            'geo' => [
+                '@type' => 'GeoCoordinates',
+                'latitude' => 12.9896,
+                'longitude' => 80.2485
+            ]
+        ];
+    }
     if (str_contains($loc_lower, 'bengaluru') || empty($places)) {
         $places[] = [
             '@type' => 'Place',
@@ -666,6 +700,8 @@ foreach ($jobs as $jb) {
         $sal_min = 600000; $sal_max = 1250000;
     } elseif (str_contains($t_chk, 'sap basis')) {
         $sal_min = 850000; $sal_max = 1700000;
+    } elseif (str_contains($t_chk, 'cloud') || str_contains($t_chk, 'administrator')) {
+        $sal_min = 600000; $sal_max = 1150000;
     } elseif (str_contains($t_chk, 'qa') || str_contains($t_chk, 'test')) {
         $sal_min = 420000; $sal_max = 780000;
     } elseif (str_contains($t_chk, 'medical') || str_contains($t_chk, 'coder') || str_contains($t_chk, 'biller') || str_contains($t_chk, 'mortgage') || str_contains($t_chk, 'kpo') || str_contains($t_chk, 'analyst')) {
@@ -1653,6 +1689,7 @@ require_once __DIR__ . '/includes/header.php';
           <option value="hyderabad">Hyderabad Hub</option>
           <option value="mumbai">Mumbai Hub</option>
           <option value="bengaluru">Bengaluru Hub</option>
+          <option value="chennai">Chennai</option>
           <option value="remote">Remote / WFH</option>
         </select>
       </div>
@@ -1956,6 +1993,7 @@ require_once __DIR__ . '/includes/header.php';
                   <select class="form-select border-start-0" name="preferred_location" id="inline_pref_location" style="border-radius:0 10px 10px 0;font-size:14px;">
                     <option value="Pune HQ" selected>Pune HQ (On-site)</option>
                     <option value="Bengaluru">Bengaluru (On-site)</option>
+                    <option value="Chennai">Chennai</option>
                     <option value="Hyderabad">Hyderabad</option>
                     <option value="Mumbai">Mumbai</option>
                     <option value="Remote">Remote / Work from Home</option>
@@ -2464,6 +2502,7 @@ require_once __DIR__ . '/includes/header.php';
               <select class="form-select" name="preferred_location" id="apply_pref_location" style="border-radius:10px;font-size:14px;">
                 <option value="Pune HQ" selected>Pune HQ (On-site)</option>
                 <option value="Bengaluru">Bengaluru (On-site)</option>
+                <option value="Chennai">Chennai</option>
                 <option value="Hyderabad">Hyderabad</option>
                 <option value="Mumbai">Mumbai</option>
                 <option value="Remote">Remote / Work from Home</option>

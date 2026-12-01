@@ -11,6 +11,9 @@ require_once __DIR__ . '/../includes/functions.php';
 admin_check();
 
 $db = getDB();
+if ($db && function_exists('ensure_job_31_seeded')) {
+    ensure_job_31_seeded($db);
+}
 
 // ── Handle POST actions ────────────────────────────────────────────
 $success_msg = $error_msg = '';
@@ -50,26 +53,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $location    = sanitize($_POST['location'] ?? '');
             $exp         = sanitize($_POST['experience_range'] ?? '');
             $skills_raw  = sanitize($_POST['skills'] ?? '');
-            $description = strip_tags(trim($_POST['description'] ?? ''), '<h3><h4><p><ul><ol><li><strong><b><em><br>');
-            $is_urgent   = isset($_POST['is_urgent']) ? 1 : 0;
-            $is_active   = isset($_POST['is_active']) ? 1 : 0;
-            $sort_order  = (int)($_POST['sort_order'] ?? 0);
+            $description      = strip_tags(trim($_POST['description'] ?? ''), '<h3><h4><p><ul><ol><li><strong><b><em><br>');
+            $is_urgent        = isset($_POST['is_urgent']) ? 1 : 0;
+            $is_client_hiring = ((int)($_POST['is_client_hiring'] ?? 0) === 1) ? 1 : 0;
+            $is_active        = isset($_POST['is_active']) ? 1 : 0;
+            $sort_order       = (int)($_POST['sort_order'] ?? 0);
 
             if (empty($title) || empty($department) || empty($description)) {
                 $error_msg = 'Title, department, and description are required.';
             } else {
                 if ($action === 'add') {
-                    $stmt = $db->prepare("INSERT INTO jobs (title,department,type,location,experience_range,skills_json,description,is_urgent,is_active,sort_order) VALUES (?,?,?,?,?,?,?,?,?,?)");
-                    $stmt->execute([$title,$department,$type,$location,$exp,$skills_raw,$description,$is_urgent,$is_active,$sort_order]);
+                    $stmt = $db->prepare("INSERT INTO jobs (title,department,type,location,experience_range,skills_json,description,is_urgent,is_client_hiring,is_active,sort_order) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
+                    $stmt->execute([$title,$department,$type,$location,$exp,$skills_raw,$description,$is_urgent,$is_client_hiring,$is_active,$sort_order]);
                     if (function_exists('log_admin_activity')) {
-                        log_admin_activity('ADD_JOB', "Created job posting: {$title}");
+                        log_admin_activity('ADD_JOB', "Created job posting: {$title}" . ($is_client_hiring ? ' [For Client]' : ''));
                     }
                     $success_msg = "Job posting &ldquo;{$title}&rdquo; added successfully.";
                 } else {
-                    $stmt = $db->prepare("UPDATE jobs SET title=?,department=?,type=?,location=?,experience_range=?,skills_json=?,description=?,is_urgent=?,is_active=?,sort_order=?,updated_at=NOW() WHERE id=?");
-                    $stmt->execute([$title,$department,$type,$location,$exp,$skills_raw,$description,$is_urgent,$is_active,$sort_order,$id]);
+                    $stmt = $db->prepare("UPDATE jobs SET title=?,department=?,type=?,location=?,experience_range=?,skills_json=?,description=?,is_urgent=?,is_client_hiring=?,is_active=?,sort_order=?,updated_at=NOW() WHERE id=?");
+                    $stmt->execute([$title,$department,$type,$location,$exp,$skills_raw,$description,$is_urgent,$is_client_hiring,$is_active,$sort_order,$id]);
                     if (function_exists('log_admin_activity')) {
-                        log_admin_activity('EDIT_JOB', "Updated job posting #{$id}: {$title}");
+                        log_admin_activity('EDIT_JOB', "Updated job posting #{$id}: {$title}" . ($is_client_hiring ? ' [For Client]' : ''));
                     }
                     $success_msg = "Job posting &ldquo;{$title}&rdquo; updated successfully.";
                 }
@@ -97,6 +101,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id  = (int)($_POST['job_id'] ?? 0);
             $val = (int)($_POST['value'] ?? 0);
             $db->prepare("UPDATE jobs SET is_urgent=?,updated_at=NOW() WHERE id=?")->execute([$val,$id]);
+        }
+
+        if ($action === 'toggle_client') {
+            $id  = (int)($_POST['job_id'] ?? 0);
+            $val = ((int)($_POST['value'] ?? 0) === 1) ? 1 : 0;
+            $db->prepare("UPDATE jobs SET is_client_hiring=?,updated_at=NOW() WHERE id=?")->execute([$val,$id]);
+            if (function_exists('log_admin_activity')) {
+                log_admin_activity('TOGGLE_JOB_CLIENT', "Set job #{$id} client hiring mode to {$val}");
+            }
         }
 
         // Clear careers cache so changes reflect instantly
@@ -245,6 +258,7 @@ input:checked+.toggle-slider:before{transform:translateX(18px)}
         $total  = count($jobs);
         $active = count(array_filter($jobs, fn($j) => $j['is_active']));
         $urgent = count(array_filter($jobs, fn($j) => $j['is_urgent']));
+        $client_jobs = count(array_filter($jobs, fn($j) => !empty($j['is_client_hiring'])));
         ?>
         <div class="stat-card">
             <div class="stat-icon" style="background:rgba(28,34,128,.08);color:#1C2280;"><i class="fas fa-list"></i></div>
@@ -257,6 +271,10 @@ input:checked+.toggle-slider:before{transform:translateX(18px)}
         <div class="stat-card">
             <div class="stat-icon" style="background:rgba(204,34,40,.08);color:#CC2228;"><i class="fas fa-bolt"></i></div>
             <div><div class="stat-num"><?= $urgent ?></div><div class="stat-label">Urgent Hiring</div></div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon" style="background:rgba(245,158,11,.12);color:#d97706;"><i class="fas fa-handshake"></i></div>
+            <div><div class="stat-num"><?= $client_jobs ?></div><div class="stat-label">For Client Hiring</div></div>
         </div>
         <a href="applications.php" class="stat-card" title="View all applications">
             <div class="stat-icon" style="background:rgba(14,165,233,.08);color:#0284c7;"><i class="fas fa-users"></i></div>
@@ -286,6 +304,7 @@ input:checked+.toggle-slider:before{transform:translateX(18px)}
                     <th>Location</th>
                     <th>Exp.</th>
                     <th>Applications</th>
+                    <th>For Client</th>
                     <th>Urgent</th>
                     <th>Active</th>
                     <th>Order</th>
@@ -297,7 +316,12 @@ input:checked+.toggle-slider:before{transform:translateX(18px)}
             <tr>
                 <td style="color:#94a3b8;font-weight:600;">#<?= $j['id'] ?></td>
                 <td>
-                    <div style="font-weight:700;color:#1C2280;"><?= htmlspecialchars($j['title']) ?></div>
+                    <div style="font-weight:700;color:#1C2280;">
+                        <?= htmlspecialchars($j['title']) ?>
+                        <?php if (!empty($j['is_client_hiring'])): ?>
+                            <span style="display:inline-block;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;font-size:10px;font-weight:800;padding:1px 7px;border-radius:100px;margin-left:6px;vertical-align:middle;"><i class="fas fa-handshake me-1"></i>FOR CLIENT</span>
+                        <?php endif; ?>
+                    </div>
                     <div style="font-size:11.5px;color:#64748b;margin-top:2px;">
                         <i class="fas fa-sitemap" style="font-size:10px;margin-right:4px;"></i><?= htmlspecialchars($j['department']) ?>
                     </div>
@@ -315,6 +339,13 @@ input:checked+.toggle-slider:before{transform:translateX(18px)}
                     <?php else: ?>
                         <span class="text-muted" style="font-size:12px;"><i class="fas fa-user-friends me-1" style="opacity:.3;"></i>0</span>
                     <?php endif; ?>
+                </td>
+                <td>
+                    <label class="toggle-switch" title="Hiring for Client (sends client-submission auto-reply)">
+                        <input type="checkbox" <?= !empty($j['is_client_hiring']) ? 'checked' : '' ?>
+                            onchange="toggleField(<?= $j['id'] ?>,'client',this.checked?1:0)">
+                        <span class="toggle-slider" style="<?= !empty($j['is_client_hiring']) ? 'background:#d97706' : '' ?>"></span>
+                    </label>
                 </td>
                 <td>
                     <label class="toggle-switch" title="Toggle Urgent Status">
@@ -418,6 +449,18 @@ input:checked+.toggle-slider:before{transform:translateX(18px)}
               </div>
               <textarea class="form-control" name="description" id="f_desc" rows="8" placeholder="Role Overview, Key Responsibilities, Requirements, and Why Join Vortexsoft..." required></textarea>
             </div>
+            <div class="col-12">
+              <div class="p-3 rounded-3" style="background:#fffbeb;border:1.5px solid #fcd34d;">
+                <label class="form-label mb-1" style="color:#92400e;"><i class="fas fa-handshake me-1"></i> Hiring Type / Auto-Reply Add-On</label>
+                <select class="form-select" name="is_client_hiring" id="f_client_hiring">
+                  <option value="0">Internal Hiring (Vortexsoft Team)</option>
+                  <option value="1">For Client — Hiring for Client Requirement</option>
+                </select>
+                <div style="font-size:11.5px;color:#78350f;margin-top:6px;">
+                  When <strong>For Client</strong> is selected, candidates applying for this role automatically receive an email saying their profile will soon be submitted to the client and we will get back to them.
+                </div>
+              </div>
+            </div>
             <div class="col-6">
               <div class="form-check form-switch mt-2">
                 <input class="form-check-input" type="checkbox" name="is_urgent" id="f_urgent" role="switch">
@@ -463,6 +506,7 @@ function openAddModal() {
     document.getElementById('form_action').value = 'add';
     document.getElementById('form_job_id').value = '0';
     document.getElementById('jobForm').reset();
+    document.getElementById('f_client_hiring').value = '0';
     document.getElementById('f_active').checked = true;
     new bootstrap.Modal(document.getElementById('jobModal')).show();
 }
@@ -478,6 +522,7 @@ function openEditModal(job) {
     document.getElementById('f_skills').value   = job.skills_json || '';
     document.getElementById('f_desc').value     = job.description || '';
     document.getElementById('f_sort').value     = job.sort_order || 0;
+    document.getElementById('f_client_hiring').value = (job.is_client_hiring == 1) ? '1' : '0';
     document.getElementById('f_urgent').checked = job.is_urgent == 1;
     document.getElementById('f_active').checked = job.is_active == 1;
     new bootstrap.Modal(document.getElementById('jobModal')).show();
@@ -494,6 +539,7 @@ function duplicateJob(job) {
     document.getElementById('f_skills').value   = job.skills_json || '';
     document.getElementById('f_desc').value     = job.description || '';
     document.getElementById('f_sort').value     = (parseInt(job.sort_order) || 0) + 1;
+    document.getElementById('f_client_hiring').value = (job.is_client_hiring == 1) ? '1' : '0';
     document.getElementById('f_urgent').checked = false;
     document.getElementById('f_active').checked = true;
     new bootstrap.Modal(document.getElementById('jobModal')).show();

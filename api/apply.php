@@ -40,6 +40,7 @@ if (!check_rate_limit('apply_' . md5($ip), 50, 3600)) {
 }
 
 // Collect + sanitize inputs
+$job_id           = (int)($_POST['job_id'] ?? 0);
 $job_title        = sanitize($_POST['job_title']        ?? '');
 $department       = sanitize($_POST['department']       ?? '');
 $applicant_name   = sanitize($_POST['applicant_name']   ?? $_POST['name'] ?? '');
@@ -307,6 +308,22 @@ if ($inserted_id === 0) {
     json_response(false, 'Could not save your application to our database. Please try submitting again or email hr@vortexsoftinnovations.com directly.', [], 500);
 }
 
+// Check if the targeted job opening is marked as Hiring for Client
+$is_client_hiring = false;
+try {
+    if ($job_id > 0) {
+        $jStmt = $db->prepare("SELECT is_client_hiring FROM jobs WHERE id = :id LIMIT 1");
+        $jStmt->execute([':id' => $job_id]);
+        $is_client_hiring = ((int)$jStmt->fetchColumn() === 1);
+    } elseif (!empty($job_title) && $job_title !== 'General Application') {
+        $jStmt = $db->prepare("SELECT is_client_hiring FROM jobs WHERE title = :t LIMIT 1");
+        $jStmt->execute([':t' => $job_title]);
+        $is_client_hiring = ((int)$jStmt->fetchColumn() === 1);
+    }
+} catch (Throwable $ignore) {
+    $is_client_hiring = false;
+}
+
 // Notifications wrapped in try-catch so mail delivery issues never abort application confirmation
 try {
     // Send HR notification
@@ -321,16 +338,25 @@ try {
         'age'                => $age,
         'heard_about'        => $heard_about,
         'experience_years'   => $experience,
-        'current_company'  => $current_company,
-        'notice_period'    => $notice_period,
-        'expected_ctc'     => $expected_ctc,
-        'linkedin_url'     => $linkedin_url,
-        'resume_filename'  => $resume_filename,
-        'resume_path'      => $resume_path,
-        'cover_letter'     => $cover_letter,
-        'application_id'   => $inserted_id,
+        'current_company'    => $current_company,
+        'notice_period'      => $notice_period,
+        'expected_ctc'       => $expected_ctc,
+        'linkedin_url'       => $linkedin_url,
+        'resume_filename'    => $resume_filename,
+        'resume_path'        => $resume_path,
+        'cover_letter'       => $cover_letter,
+        'application_id'     => $inserted_id,
+        'is_client_hiring'   => $is_client_hiring,
     ];
     send_application_notification($email_data);
+
+    $intro_html = $is_client_hiring
+        ? "<p>Thank you for applying for the position of <strong>" . htmlspecialchars($job_title) . "</strong> through <strong>Vortexsoft Innovations Private Limited</strong>. We have successfully received your application and resume.</p>"
+        : "<p>Thank you for your interest in joining <strong>Vortexsoft Innovations Private Limited</strong>. We have successfully received your application for the position of <strong>" . htmlspecialchars($job_title) . "</strong>.</p>";
+
+    $next_steps_html = $is_client_hiring
+        ? "<p>Our Talent Acquisition team is currently reviewing your credentials against the role requirements. <strong>We will soon submit your profile to our client and get back to you</strong> with feedback and further updates on the interview process.</p>"
+        : "<p>Our Talent Acquisition and Technical Evaluation team will review your credentials against the role profile. If your profile matches our requirements, our HR team will reach out within <strong>48 business hours</strong> to schedule an initial discussion.</p>";
 
     // Anti-Spam & Clean Candidate Confirmation Template
     $body = "
@@ -357,14 +383,14 @@ try {
         </div>
         <div class='content'>
           <p>Dear <strong>" . htmlspecialchars($applicant_name) . "</strong>,</p>
-          <p>Thank you for your interest in joining <strong>Vortexsoft Innovations Private Limited</strong>. We have successfully received your application for the position of <strong>" . htmlspecialchars($job_title) . "</strong>.</p>
+          {$intro_html}
           <div class='info-card'>
             <p style='margin:0 0 6px;font-weight:700;color:#1C2280;'>Application Summary:</p>
             <p style='margin:0;font-size:13.5px;'><strong>Application Reference:</strong> #APP-" . str_pad((string)$inserted_id, 5, '0', STR_PAD_LEFT) . "</p>
             <p style='margin:4px 0 0;font-size:13.5px;'><strong>Position:</strong> " . htmlspecialchars($job_title) . " (" . htmlspecialchars($department) . ")</p>
             <p style='margin:4px 0 0;font-size:13.5px;'><strong>Submission Date:</strong> " . date('F j, Y, g:i A T') . "</p>
           </div>
-          <p>Our Talent Acquisition and Technical Evaluation team will review your credentials against the role profile. If your profile matches our requirements, our HR team will reach out within <strong>48 business hours</strong> to schedule an initial discussion.</p>
+          {$next_steps_html}
           <p>If you have any questions or need to provide updated information regarding your application, please reach out to our recruitment desk at <a href='mailto:" . EMAIL_HR . "' style='color:#1C2280;font-weight:600;text-decoration:none;'>" . EMAIL_HR . "</a> referencing your application ID.</p>
           <p style='margin-top:28px;'>Warm regards,<br><strong>Talent Acquisition & Global HR Team</strong><br><span style='color:#CC2228;font-weight:600;'>Vortexsoft Innovations Private Limited</span></p>
         </div>
@@ -390,7 +416,12 @@ try {
     }
 }
 
+$success_msg_api = $is_client_hiring
+    ? 'Your application has been submitted successfully! Our recruitment team will review your profile, soon submit it to our client, and get back to you.'
+    : 'Your application has been submitted successfully! Our talent acquisition team will review your profile and contact you within 48 business hours.';
+
 // Return verified success only after actual database persistence
-json_response(true, 'Your application has been submitted successfully! Our talent acquisition team will review your profile and contact you within 48 business hours.', [
-    'application_id' => $inserted_id
+json_response(true, $success_msg_api, [
+    'application_id'   => $inserted_id,
+    'is_client_hiring' => $is_client_hiring
 ], 200);

@@ -219,4 +219,11 @@
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
+  <!-- Job #31: Cloud Systems Administrator (Linux, Windows & AWS) -->
+  <url>
+    <loc>https://www.vortexsoftinnovations.com/careers.php?job=31</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
 </urlset>

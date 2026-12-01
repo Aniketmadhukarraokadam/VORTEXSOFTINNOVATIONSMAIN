@@ -113,6 +113,14 @@ function ensure_schema_migrations(PDO $db): void {
             try { $db->exec($sql); } catch (Throwable $ignore) {}
         }
     }
+
+    try {
+        $db->query("SELECT is_client_hiring FROM jobs LIMIT 0");
+    } catch (Throwable $t) {
+        try {
+            $db->exec("ALTER TABLE `jobs` ADD COLUMN `is_client_hiring` TINYINT(1) NOT NULL DEFAULT 0 AFTER `is_urgent`");
+        } catch (Throwable $ignore) {}
+    }
 }
 
 function ensure_core_database_tables(PDO $db): void {
@@ -187,6 +195,7 @@ function ensure_core_database_tables(PDO $db): void {
               `skills_json`      TEXT         DEFAULT NULL,
               `description`      TEXT         NOT NULL,
               `is_urgent`        TINYINT(1)   NOT NULL DEFAULT 0,
+              `is_client_hiring` TINYINT(1)   NOT NULL DEFAULT 0,
               `is_active`        TINYINT(1)   NOT NULL DEFAULT 1,
               `sort_order`       INT          NOT NULL DEFAULT 0,
               `created_at`       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,

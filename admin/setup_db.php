@@ -306,6 +306,7 @@ $queries = [
       `skills_json`      TEXT         DEFAULT NULL,
       `description`      TEXT         NOT NULL,
       `is_urgent`        TINYINT(1)   NOT NULL DEFAULT 0,
+      `is_client_hiring` TINYINT(1)   NOT NULL DEFAULT 0,
       `is_active`        TINYINT(1)   NOT NULL DEFAULT 1,
       `sort_order`       INT UNSIGNED NOT NULL DEFAULT 0,
       `created_at`       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,

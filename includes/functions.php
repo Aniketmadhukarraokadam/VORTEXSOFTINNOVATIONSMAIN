@@ -672,8 +672,13 @@ function send_contact_notification(array $data): bool {
 }
 
 function send_application_notification(array $data): bool {
-    $subject = "New Job Application: {$data['job_title']} — {$data['applicant_name']}";
+    $is_client = !empty($data['is_client_hiring']);
+    $client_prefix = $is_client ? '[Client Requirement] ' : '';
+    $subject = "{$client_prefix}New Job Application: {$data['job_title']} — {$data['applicant_name']}";
     $app_id = (int)($data['application_id'] ?? 0);
+    $hiring_mode_row = $is_client
+        ? "<tr><td style='padding:9px 0;border-bottom:1px solid #eee;font-weight:600;color:#1C2280;'>Hiring Mode</td><td style='padding:9px 0;border-bottom:1px solid #eee;'><span style='background:#fef3c7;color:#92400e;font-weight:700;padding:3px 10px;border-radius:100px;font-size:12px;'>For Client Submission</span></td></tr>"
+        : "<tr><td style='padding:9px 0;border-bottom:1px solid #eee;font-weight:600;color:#1C2280;'>Hiring Mode</td><td style='padding:9px 0;border-bottom:1px solid #eee;'>Internal (Vortexsoft Team)</td></tr>";
     $resume_link = !empty($data['resume_filename'])
         ? "<span style='color:#15803d;font-weight:700;'>Uploaded (" . htmlspecialchars($data['resume_filename']) . ")</span> &mdash; <a href='" . SITE_URL . "/admin/applications.php" . ($app_id > 0 ? "?view={$app_id}" : "") . "' style='color:#1C2280;font-weight:700;'>Review in Secure Admin Portal</a>"
         : '<span style="color:#94a3b8;">Not uploaded</span>';
@@ -686,6 +691,7 @@ function send_application_notification(array $data): bool {
         </div>
         <div style='padding:30px;'>
             <table style='width:100%;border-collapse:collapse;'>
+                {$hiring_mode_row}
                 <tr><td style='padding:9px 0;border-bottom:1px solid #eee;font-weight:600;color:#1C2280;width:160px;'>Applicant Name</td><td style='padding:9px 0;border-bottom:1px solid #eee;'>" . htmlspecialchars($data['applicant_name']) . "</td></tr>
                 <tr><td style='padding:9px 0;border-bottom:1px solid #eee;font-weight:600;color:#1C2280;'>Email</td><td style='padding:9px 0;border-bottom:1px solid #eee;'><a href='mailto:{$data['email']}'>" . htmlspecialchars($data['email']) . "</a></td></tr>
                 <tr><td style='padding:9px 0;border-bottom:1px solid #eee;font-weight:600;color:#1C2280;'>Phone</td><td style='padding:9px 0;border-bottom:1px solid #eee;'>" . htmlspecialchars($data['phone'] ?? 'Not provided') . "</td></tr>
@@ -996,4 +1002,68 @@ function indexnow_ping(array $urls): bool {
     $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
     return ($code === 200 || $code === 202);
+}
+
+/**
+ * Ensure Job #31 (Cloud Systems Administrator - Linux, Windows & AWS) is seeded once.
+ */
+function ensure_job_31_seeded(PDO $db): void {
+    static $done = false;
+    if ($done) return;
+    $done = true;
+
+    try {
+        $flag = $db->query("SELECT setting_value FROM system_settings WHERE setting_key = 'migration_job_31_seeded' LIMIT 1")->fetchColumn();
+        if ($flag === '1') return;
+
+        // Ensure is_client_hiring column exists
+        try {
+            $db->query("SELECT is_client_hiring FROM jobs LIMIT 0");
+        } catch (Throwable $t) {
+            try { $db->exec("ALTER TABLE `jobs` ADD COLUMN `is_client_hiring` TINYINT(1) NOT NULL DEFAULT 0 AFTER `is_urgent`"); } catch (Throwable $ignore) {}
+        }
+
+        $title = 'Cloud Systems Administrator (Linux, Windows & AWS)';
+        $exists = $db->prepare("SELECT id FROM jobs WHERE title = ? LIMIT 1");
+        $exists->execute([$title]);
+        if (!$exists->fetchColumn()) {
+            $desc = "Positions Open: 3 Resources | Experience Level: 2–4 Years | Employment Type: Full-Time\n\n"
+                . "Role Summary:\n"
+                . "We are seeking a hands-on Cloud Systems Administrator to manage, secure, and maintain our hybrid and cloud server infrastructure. You will be responsible for day-to-day Linux and Windows Server administration, Vulnerability Assessment (VA) remediation, OS patching, and managing underlying AWS infrastructure.\n\n"
+                . "Key Responsibilities:\n"
+                . "• OS Administration: Provision, configure, and maintain Linux (RHEL, Ubuntu, CentOS) and Windows Server (2019/2022/2025) environments across on-premises and AWS cloud instances.\n"
+                . "• Vulnerability Assessment (VA) Remediation: Analyze security scan reports (e.g., Qualys, Nessus, AWS Inspector) and execute timely remediation through OS patching, registry/kernel hardening, and configuration updates.\n"
+                . "• Package & Configuration Management: Handle end-to-end software package installations, dependency management, service configurations, and system upgrades using tools like Yum/DNF, APT, PowerShell, and Ansible.\n"
+                . "• AWS Infrastructure Support: Manage and monitor AWS compute and storage resources (EC2, EBS, S3, AMI lifecycle management) and utilize AWS Systems Manager (SSM) for fleet patching and remote administration.\n"
+                . "• System Health & Performance: Monitor server uptime, CPU/memory utilization, disk I/O, and system logs; troubleshoot OS-level bottlenecks, boot failures, and permission issues.\n"
+                . "• Access & Security Compliance: Administer local and domain user access (Active Directory, Group Policy, SSH keys, sudoers) and enforce CIS benchmarks and internal security policies.\n\n"
+                . "Required Skills & Qualifications:\n"
+                . "• 2–4 years of proven experience in Linux and Windows Server system administration.\n"
+                . "• Strong hands-on experience executing VA remediation, OS hardening, and monthly patch cycles in production environments.\n"
+                . "• Proficiency in package management, service configuration, file systems (LVM, NTFS), and troubleshooting network/OS issues (DNS, DHCP, TCP/IP, SSL/TLS certificates).\n"
+                . "• Working knowledge of AWS (EC2, S3, IAM, VPC basics, CloudWatch, and AWS Systems Manager).\n"
+                . "• Scripting proficiency in Bash and/or PowerShell to automate routine administrative and patching tasks.\n\n"
+                . "Good to Have:\n"
+                . "• Experience with configuration management tools (Ansible, Puppet, or Chef) and relevant certifications (RHCSA, MCSA, or AWS Certified SysOps Administrator).";
+
+            $skills = 'Linux (RHEL, Ubuntu, CentOS), Windows Server (2019/2022/2025), AWS (EC2, EBS, S3, IAM, VPC, CloudWatch, SSM), VA Remediation (Qualys, Nessus, AWS Inspector), OS Patching, Yum/DNF, APT, Bash, PowerShell, Ansible, Active Directory, CIS Benchmarks';
+
+            // Try explicit ID 31 first if free so careers.php?job=31 links work directly
+            $id31Taken = $db->query("SELECT id FROM jobs WHERE id = 31 LIMIT 1")->fetchColumn();
+            if ($id31Taken) {
+                $stmt = $db->prepare("INSERT INTO jobs (title, department, type, location, experience_range, skills_json, description, is_urgent, is_client_hiring, is_active, sort_order) VALUES (?, 'IT & Software', 'Full Time', 'Pune / Bengaluru / Chennai', '2–4 Years', ?, ?, 1, 1, 1, 0)");
+                $stmt->execute([$title, $skills, $desc]);
+            } else {
+                $stmt = $db->prepare("INSERT INTO jobs (id, title, department, type, location, experience_range, skills_json, description, is_urgent, is_client_hiring, is_active, sort_order) VALUES (31, ?, 'IT & Software', 'Full Time', 'Pune / Bengaluru / Chennai', '2–4 Years', ?, ?, 1, 1, 1, 0)");
+                $stmt->execute([$title, $skills, $desc]);
+            }
+        }
+
+        $db->exec("CREATE TABLE IF NOT EXISTS `system_settings` (`setting_key` VARCHAR(100) PRIMARY KEY, `setting_value` TEXT, `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
+        $db->prepare("REPLACE INTO system_settings (setting_key, setting_value) VALUES ('migration_job_31_seeded', '1')")->execute();
+        @unlink(__DIR__ . '/../config/jobs_cache.json');
+        @unlink(__DIR__ . '/../config/settings_cache.json');
+    } catch (Throwable $e) {
+        error_log('ensure_job_31_seeded error: ' . $e->getMessage());
+    }
 }
