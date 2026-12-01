@@ -1,5 +1,7 @@
 # Never cache authenticated Admin Panel pages or exports
 <IfModule mod_headers.c>
-    Header set Cache-Control "private, no-store, no-cache, must-revalidate, max-age=0"
-    Header set Pragma "no-cache"
+    <FilesMatch "\.(php|html|htm)$">
+        Header set Cache-Control "private, no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+    </FilesMatch>
 </IfModule>
