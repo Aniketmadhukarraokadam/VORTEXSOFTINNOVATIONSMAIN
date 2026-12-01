@@ -97,6 +97,7 @@ if ($db && $_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($settings as $k => $v) {
                 $stmt->execute([':k' => $k, ':v' => $v]);
             }
+            @unlink(__DIR__ . '/../config/settings_cache.json');
             $success = 'Global website settings updated successfully.';
         } catch (PDOException $e) {
             $error = 'Failed to save website settings: ' . $e->getMessage();
@@ -151,6 +152,7 @@ if ($db && $_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($seo_settings as $k => $v) {
                 $stmt->execute([':k' => $k, ':v' => $v]);
             }
+            @unlink(__DIR__ . '/../config/settings_cache.json');
             if (function_exists('log_admin_activity')) {
                 log_admin_activity('UPDATE_SEO_SETTINGS', 'Updated SEO, Search Console and Analytics configurations');
             }

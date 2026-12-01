@@ -168,7 +168,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="col-md-6 scroll-reveal" style="transition-delay:<?= ($i%2)*0.1 ?>s">
             <div class="blog-card d-flex flex-column">
               <?php if ($post['cover_image']): ?>
-                <img src="<?= htmlspecialchars($post['cover_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>" class="card-img">
+                <img src="<?= htmlspecialchars($post['cover_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>" class="card-img" loading="lazy" decoding="async">
               <?php else: ?>
                 <div class="card-img-placeholder" style="background:<?= $bg ?>"><i class="fas <?= $icon ?>" style="color:#1C2280;opacity:.4;"></i></div>
               <?php endif; ?>

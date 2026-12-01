@@ -928,19 +928,41 @@ function format_whatsapp_url(string $phone, string $message = ''): string {
     }
     return $url;
 }
-// ── Get System Setting ────────────────────────────────────
+// ── Get System Setting (File-cached public settings, 0ms DB overhead) ──
 function get_system_setting(string $key, string $default = ''): string {
     static $settings_cache = null;
+    static $db_loaded = false;
+    $is_secret = str_contains($key, 'api_key');
+
     if ($settings_cache === null) {
         $settings_cache = [];
-        $db = getDB();
-        if ($db) {
-            try {
-                $rows = $db->query("SELECT setting_key, setting_value FROM system_settings")->fetchAll(PDO::FETCH_KEY_PAIR);
-                if (is_array($rows)) {
-                    $settings_cache = $rows;
-                }
-            } catch (Throwable $e) {}
+        $cache_file = __DIR__ . '/../config/settings_cache.json';
+        if (file_exists($cache_file) && (time() - @filemtime($cache_file) < 3600)) {
+            $cached = @json_decode((string)@file_get_contents($cache_file), true);
+            if (is_array($cached)) {
+                $settings_cache = $cached;
+            }
+        }
+    }
+
+    if (!$db_loaded && ($is_secret || !array_key_exists($key, $settings_cache))) {
+        if ($is_secret || empty($settings_cache)) {
+            $db_loaded = true;
+            $db = getDB();
+            if ($db) {
+                try {
+                    $rows = $db->query("SELECT setting_key, setting_value FROM system_settings")->fetchAll(PDO::FETCH_KEY_PAIR);
+                    if (is_array($rows)) {
+                        $settings_cache = $rows;
+                        $public_only = array_filter(
+                            $rows,
+                            fn($k) => !str_contains((string)$k, 'api_key'),
+                            ARRAY_FILTER_USE_KEY
+                        );
+                        @file_put_contents(__DIR__ . '/../config/settings_cache.json', json_encode($public_only), LOCK_EX);
+                    }
+                } catch (Throwable $e) {}
+            }
         }
     }
     return $settings_cache[$key] ?? $default;

@@ -481,7 +481,7 @@ require_once __DIR__ . '/includes/header.php';
           'link' => 'publishing-services/index.php'
         ],
       ];
-      foreach(array_merge($streamTrack1, $streamTrack1) as $c): ?>
+      foreach($streamTrack1 as $c): ?>
       <div class="hero-card tilt-card-3d" style="--card-accent:<?= $c['accent'] ?>;--icon-color:<?= $c['icon_color'] ?>;--icon-bg:<?= $c['icon_bg'] ?>;--tag-color:<?= $c['tag_color'] ?>;--tag-border:<?= $c['tag_border'] ?>;--tag-bg:<?= $c['tag_bg'] ?>;--card-glow:<?= $c['glow'] ?>;--card-shadow:<?= $c['shadow'] ?>;">
         <div class="hero-card-head">
           <div class="service-icon"><i class="fas <?= $c['icon'] ?>"></i></div>
@@ -596,7 +596,7 @@ require_once __DIR__ . '/includes/header.php';
           'link' => 'digital-marketing-service/index.php'
         ],
       ];
-      foreach(array_merge($streamTrack2, $streamTrack2) as $c): ?>
+      foreach($streamTrack2 as $c): ?>
       <div class="hero-card tilt-card-3d" style="--card-accent:<?= $c['accent'] ?>;--icon-color:<?= $c['icon_color'] ?>;--icon-bg:<?= $c['icon_bg'] ?>;--tag-color:<?= $c['tag_color'] ?>;--tag-border:<?= $c['tag_border'] ?>;--tag-bg:<?= $c['tag_bg'] ?>;--card-glow:<?= $c['glow'] ?>;--card-shadow:<?= $c['shadow'] ?>;">
         <div class="hero-card-head">
           <div class="service-icon"><i class="fas <?= $c['icon'] ?>"></i></div>
@@ -2048,7 +2048,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="col-lg-6 scroll-reveal-right">
         <div class="tilt-card-3d" style="background:var(--bg-light,#f0f2ff);border-radius:20px;padding:32px;border:1px solid #dde2f5;height:100%;">
           <div style="width:48px;height:48px;border-radius:12px;background:#CC2228;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;"><i class="fas fa-user-check"></i></div>
-          <h4 style="font-family:'Poppins',sans-serif;font-weight:800;color:#CC2228;margin-bottom:8px;">vortexHire</h4>
+          <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#CC2228;margin-bottom:8px;">vortexHire</h3>
           <div style="font-size:12px;font-weight:700;color:#1C2280;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">AI Candidate Screening Platform</div>
           <p style="font-size:14px;color:#475569;line-height:1.75;margin-bottom:16px;">
             <strong>vortexHire</strong> is Vortexsoft's AI hiring platform, designed to automate candidate sourcing, resume screening, and initial qualification against role requirements — reducing manual screening time for recruiters and staffing teams while surfacing better-matched candidates faster.
@@ -2067,7 +2067,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="col-lg-6 scroll-reveal-left">
         <div class="tilt-card-3d" style="background:var(--bg-light,#f0f2ff);border-radius:20px;padding:32px;border:1px solid #dde2f5;height:100%;">
           <div style="width:48px;height:48px;border-radius:12px;background:#5BA8D4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;"><i class="fas fa-headset"></i></div>
-          <h4 style="font-family:'Poppins',sans-serif;font-weight:800;color:#1C2280;margin-bottom:8px;">vortexKonnect</h4>
+          <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#1C2280;margin-bottom:8px;">vortexKonnect</h3>
           <div style="font-size:12px;font-weight:700;color:#5BA8D4;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Call Center AI Speech Analytics</div>
           <p style="font-size:14px;color:#475569;line-height:1.75;margin-bottom:16px;">
             <strong>vortexKonnect</strong> is Vortexsoft's call analytics platform, analyzing call center conversations for quality monitoring, agent performance, and customer sentiment — giving call center managers visibility into call outcomes without manual call review.
@@ -2086,7 +2086,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="col-lg-6 scroll-reveal-right">
         <div class="tilt-card-3d" style="background:var(--bg-light,#f0f2ff);border-radius:20px;padding:32px;border:1px solid #dde2f5;height:100%;">
           <div style="width:48px;height:48px;border-radius:12px;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;"><i class="fas fa-paper-plane"></i></div>
-          <h4 style="font-family:'Poppins',sans-serif;font-weight:800;color:#10b981;margin-bottom:8px;">Vortexreach</h4>
+          <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#10b981;margin-bottom:8px;">Vortexreach</h3>
           <div style="font-size:12px;font-weight:700;color:#1C2280;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">AI B2B Outreach Automation</div>
           <p style="font-size:14px;color:#475569;line-height:1.75;margin-bottom:16px;">
             <strong>Vortexreach</strong> is Vortexsoft's AI outreach automation platform, handling lead research, personalized message drafting, and multi-channel outreach sequencing for B2B sales and business development teams, reducing manual prospecting time while keeping outreach personalized.
@@ -2105,7 +2105,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="col-lg-6 scroll-reveal-left">
         <div class="tilt-card-3d" style="background:var(--bg-light,#f0f2ff);border-radius:20px;padding:32px;border:1px solid #dde2f5;height:100%;">
           <div style="width:48px;height:48px;border-radius:12px;background:#8b5cf6;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;"><i class="fas fa-book-open"></i></div>
-          <h4 style="font-family:'Poppins',sans-serif;font-weight:800;color:#8b5cf6;margin-bottom:8px;">vortexsoftpublishing</h4>
+          <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#8b5cf6;margin-bottom:8px;">vortexsoftpublishing</h3>
           <div style="font-size:12px;font-weight:700;color:#1C2280;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Automated ePUB, XML &amp; PDF Accessibility Engine</div>
           <p style="font-size:14px;color:#475569;line-height:1.75;margin-bottom:16px;">
             <strong>vortexsoftpublishing</strong> is Vortexsoft's proprietary publishing automation platform that automates ePUB3/Kindle conversion, XML restructuring (JATS, BITS, S1000D), WCAG 2.1 AA / Section 508 PDF accessibility tagging, and preflight typesetting — delivering 5x faster publishing turnarounds with 99.9% accuracy.
@@ -2127,7 +2127,7 @@ document.addEventListener('DOMContentLoaded', function() {
             <div style="width:52px;height:52px;border-radius:14px;background:#e11d48;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 6px 18px rgba(225,29,72,0.35);"><i class="fas fa-users-cog"></i></div>
             <span class="badge" style="background:#e11d48;color:#fff;font-size:11px;font-weight:700;padding:6px 12px;border-radius:20px;letter-spacing:0.5px;"><i class="fas fa-star me-1"></i> FEATURED HR &amp; PAYROLL SOFTWARE</span>
           </div>
-          <h4 style="font-family:'Poppins',sans-serif;font-weight:800;color:#e11d48;margin-bottom:6px;font-size:1.35rem;">HR &amp; Payroll Software <span style="font-size:0.95rem;color:#1C2280;font-weight:600;">(vortexsofthrms)</span></h4>
+          <h3 style="font-family:'Poppins',sans-serif;font-weight:800;color:#e11d48;margin-bottom:6px;font-size:1.35rem;">HR &amp; Payroll Software <span style="font-size:0.95rem;color:#1C2280;font-weight:600;">(vortexsofthrms)</span></h3>
           <div style="font-size:12px;font-weight:700;color:#1C2280;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">Enterprise AI HRMS &amp; Autonomous Payroll Platform</div>
           <p style="font-size:14px;color:#475569;line-height:1.75;margin-bottom:16px;">
             <strong>vortexsofthrms</strong> is Vortexsoft's proprietary cloud HR &amp; Payroll Software suite powered by autonomous AI engines — streamlining autonomous monthly salary calculation, biometric attendance integration, digital employee onboarding vaults, statutory compliance (PF, ESIC, PT, TDS), KPI appraisal workflows, and predictive attrition analytics.
@@ -2192,7 +2192,7 @@ document.addEventListener('DOMContentLoaded', function() {
           </div>
           <div class="card-body p-4 d-flex flex-column">
             <div class="text-muted small mb-2"><i class="far fa-calendar-alt me-1"></i> Industry Guide • 9 Min Read</div>
-            <h4 style="font-size:18px;font-weight:800;color:var(--text-dark);line-height:1.4;margin-bottom:12px;">High-Fidelity LiDAR &amp; Sensor Fusion: Training Autonomous Vehicles at Scale</h4>
+            <h3 style="font-size:18px;font-weight:800;color:var(--text-dark);line-height:1.4;margin-bottom:12px;">High-Fidelity LiDAR &amp; Sensor Fusion: Training Autonomous Vehicles at Scale</h3>
             <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;flex-grow:1;">
               Examining semantic 3D bounding, point cloud segmentation, and RLHF methodologies deployed across our Bengaluru delivery centers to supply 99.8% precision datasets.
             </p>
@@ -2212,7 +2212,7 @@ document.addEventListener('DOMContentLoaded', function() {
           </div>
           <div class="card-body p-4 d-flex flex-column">
             <div class="text-muted small mb-2"><i class="far fa-calendar-alt me-1"></i> Technical Standard • 6 Min Read</div>
-            <h4 style="font-size:18px;font-weight:800;color:var(--text-dark);line-height:1.4;margin-bottom:12px;">European Accessibility Act (EAA) Compliance: Refactoring XML &amp; ePUB3</h4>
+            <h3 style="font-size:18px;font-weight:800;color:var(--text-dark);line-height:1.4;margin-bottom:12px;">European Accessibility Act (EAA) Compliance: Refactoring XML &amp; ePUB3</h3>
             <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;flex-grow:1;">
               How global university presses and commercial publishers are navigating WCAG 2.1 AA and Section 508 mandates through automated MathML validation and semantic structured tagging.
             </p>
@@ -2283,7 +2283,7 @@ document.addEventListener('DOMContentLoaded', function() {
               </div>
               <h5 style="font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;margin-bottom:6px;color:#fff;">Have a project or custom question?</h5>
               <p style="font-size:12.5px;color:rgba(255,255,255,0.76);line-height:1.55;margin-bottom:14px;">
-                Our technical solutions architects provide custom feasibility assessments, custom feasibility assessments and solution scoping within 24 hours.
+                Our technical solutions architects provide custom feasibility assessments and solution scoping within 24 hours.
               </p>
               
               <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;font-size:12.5px;">
@@ -2404,6 +2404,8 @@ document.addEventListener('DOMContentLoaded', function() {
           <p style="font-size:14px;color:var(--text-muted);margin-bottom:24px;">Fill in the form below and our team will respond within 24 hours.</p>
           <div id="form-feedback" class="d-none mb-3"></div>
           <form id="contactForm" novalidate>
+            <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
+            <input type="text" name="website_hp" style="display:none !important;" tabindex="-1" autocomplete="off">
             <div class="row g-3">
               <div class="col-md-6">
                 <label class="form-label" for="fullName">Full Name <span style="color:var(--accent)">*</span></label>
@@ -2454,9 +2456,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <?php
 $extra_scripts = '
 <script>
-// Typed text
-initTyped(document.getElementById("typed-text"), ["Outsourcing","HR & Payroll Software","AI Solutions","Healthcare BPO","Publishing Services","Data Annotation","Digital Marketing","Real Estate BPO"], 80);
-// Particle canvas
 initParticleCanvas("hero-canvas");
 // Contact form
 (function(){

@@ -217,7 +217,7 @@ require_once __DIR__ . '/includes/header.php';
       <div class="col-lg-8">
         <article class="bg-white p-4 p-md-5 rounded-4 border" style="border-color:#e8ecff!important;">
           <?php if (!empty($post['cover_image'])): ?>
-            <img src="<?= htmlspecialchars($post['cover_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>" class="article-hero-banner">
+            <img src="<?= htmlspecialchars($post['cover_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>" class="article-hero-banner" decoding="async" fetchpriority="high">
           <?php endif; ?>
 
           <!-- Share Bar (Top) -->
@@ -304,7 +304,7 @@ require_once __DIR__ . '/includes/header.php';
             ?>
             <a href="blog-detail.php?slug=<?= htmlspecialchars($otherPost['slug']) ?>" class="text-decoration-none" style="display:flex;gap:12px;align-items:flex-start;">
               <?php if (!empty($otherPost['cover_image'])): ?>
-                <img src="<?= htmlspecialchars($otherPost['cover_image']) ?>" alt="<?= htmlspecialchars($otherPost['title']) ?>" style="width:68px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+                <img src="<?= htmlspecialchars($otherPost['cover_image']) ?>" alt="<?= htmlspecialchars($otherPost['title']) ?>" loading="lazy" decoding="async" style="width:68px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">
               <?php endif; ?>
               <div>
                 <span style="font-size:11px;font-weight:700;color:#CC2228;text-transform:uppercase;"><?= htmlspecialchars($otherPost['category']) ?></span>

@@ -29,22 +29,6 @@ $prefix = $prefix ?? './';
 </div>
 
 <!-- ═══════ TRUST MARQUEE ═══════ -->
-<style>
-.trust-marquee-wrapper{background:var(--dark,#080B1A);border-top:1px solid rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.05);padding:24px 0;overflow:hidden;position:relative;display:flex}
-.trust-marquee-wrapper::before,.trust-marquee-wrapper::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
-.trust-marquee-wrapper::before{left:0;background:linear-gradient(to right,#080B1A,transparent)}
-.trust-marquee-wrapper::after{right:0;background:linear-gradient(to left,#080B1A,transparent)}
-.trust-marquee{display:flex;gap:80px;animation:slide-marquee 40s linear infinite;white-space:nowrap;align-items:center;width:max-content}
-.trust-marquee:hover{animation-play-state:paused}
-@keyframes slide-marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-.trust-item{display:inline-flex;align-items:center;gap:14px;color:rgba(255,255,255,0.8);font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;letter-spacing:0.5px;transition:transform .3s,color .3s}
-.trust-item:hover{color:#fff;transform:scale(1.05)}
-.trust-icon-box{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.15);box-shadow:0 4px 12px rgba(0,0,0,0.2)}
-.trust-icon-box i{color:#CC2228;font-size:22px}
-.trust-icon-box.cyan i{color:#5BA8D4}
-.trust-icon-box.gold i{color:#f59e0b}
-.trust-icon-box.green i{color:#10b981}
-</style>
 <div class="trust-marquee-wrapper">
   <div class="trust-marquee">
     <div class="trust-item"><div class="trust-icon-box gold"><i class="fas fa-certificate"></i></div> CMMI Level 3 Certified</div>
@@ -70,22 +54,6 @@ $prefix = $prefix ?? './';
 </div>
 
 <!-- ═══════ MAIN FOOTER ═══════ -->
-<style>
-.footer { background: #080B1A !important; color: #f1f5f9 !important; }
-.footer p, .footer .footer-desc { color: #e2e8f0 !important; font-size: 14.5px !important; line-height: 1.8 !important; }
-.footer .footer-desc strong { color: #ffffff !important; font-weight: 700 !important; }
-.footer .footer-desc span { color: #e2e8f0 !important; }
-.footer-title { color: #ffffff !important; font-weight: 700 !important; font-size: 15px !important; border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important; padding-bottom: 10px !important; margin-bottom: 18px !important; }
-.footer-links li a { color: #cbd5e1 !important; font-size: 14px !important; transition: all 0.25s ease !important; text-decoration: none !important; }
-.footer-links li a:hover { color: #ffffff !important; text-shadow: 0 0 10px rgba(91,168,212,0.6) !important; padding-left: 6px !important; }
-.footer-contact-item span { color: #e2e8f0 !important; font-size: 13.5px !important; line-height: 1.6 !important; }
-.footer-contact-item a { color: #ffffff !important; text-decoration: none !important; font-weight: 600 !important; }
-.footer-contact-item a:hover { color: #5BA8D4 !important; }
-.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.12) !important; padding: 22px 0 !important; background: #050713 !important; }
-.footer-bottom p { color: #cbd5e1 !important; font-size: 13.5px !important; }
-.footer-bottom a { color: #ffffff !important; font-weight: 600 !important; text-decoration: none !important; transition: color 0.2s ease !important; }
-.footer-bottom a:hover { color: #5BA8D4 !important; }
-</style>
 <footer class="footer">
   <div class="container">
     <div class="row gy-5">
@@ -248,80 +216,6 @@ $prefix = $prefix ?? './';
 </footer>
 
 <!-- ═══════ FLOATING WIDGETS (UNIFIED RIGHT-SIDE WHATSAPP BOT) ═══════ -->
-<style>
-@keyframes waSlideUp {
-  from { opacity: 0; transform: translateY(16px) scale(0.96); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-.whatsapp-btn {
-  width: 58px;
-  height: 58px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
-  position: relative;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-.whatsapp-btn:hover {
-  transform: scale(1.08);
-  box-shadow: 0 14px 34px rgba(37, 211, 102, 0.6);
-  color: #fff;
-}
-.whatsapp-btn::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid rgba(37, 211, 102, 0.5);
-  animation: waRing 2.5s infinite;
-  pointer-events: none;
-}
-@keyframes waRing {
-  0% { transform: scale(0.95); opacity: 1; }
-  100% { transform: scale(1.3); opacity: 0; }
-}
-#scrollTop {
-  position: fixed;
-  bottom: 94px;
-  right: 24px;
-  width: 44px;
-  height: 44px;
-  background: var(--gradient-primary, linear-gradient(135deg, #1C2280 0%, #2D35C4 100%));
-  color: #fff;
-  border: 0;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  cursor: pointer;
-  box-shadow: 0 4px 16px rgba(28, 34, 128, 0.28);
-  z-index: 998;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(10px);
-}
-#scrollTop.show {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-#scrollTop:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(28, 34, 128, 0.45);
-}
-@media (max-width: 576px) {
-  #vortexWhatsAppWidget { bottom: 18px; right: 18px; }
-  #scrollTop { bottom: 84px; right: 18px; width: 40px; height: 40px; }
-  #whatsappChoicePopup { right: 0; width: calc(100vw - 36px) !important; }
-}
-</style>
 
 <div id="vortexWhatsAppWidget" style="position:fixed;bottom:24px;right:24px;z-index:99999;font-family:'Inter',sans-serif;">
   <!-- WhatsApp Bot Interactive Popup -->
@@ -463,46 +357,10 @@ document.addEventListener('click', function(e) {
   </div>
 </div>
 
-<!-- Bootstrap JS -->
+<!-- Scripts -->
 <script defer src="<?= $prefix ?>assets/vendor/bootstrap.bundle.min.js"></script>
-<!-- Shared JS -->
-<script defer src="<?= $prefix ?>assets/vortex-shared.js?v=20261029opt"></script>
-<script defer src="<?= $prefix ?>assets/usability-audit-fixes.js?v=20261029opt"></script>
-<script defer src="<?= $prefix ?>assets/vortex-extensions.js?v=20261029opt"></script>
+<script defer src="<?= $prefix ?>assets/vortex-app.min.js?v=20261201"></script>
 <script>
-// ── Loader (Instant Dismissal) ──────────────────────────────
-(function(){
-  var loader = document.getElementById('page-loader');
-  if (!loader) return;
-  loader.classList.add('hide');
-  setTimeout(function(){ if (loader && loader.parentNode) loader.parentNode.removeChild(loader); }, 150);
-})();
-window.addEventListener('load', function(){
-  var loader = document.getElementById('page-loader');
-  if (loader && loader.parentNode) {
-    loader.parentNode.removeChild(loader);
-  }
-});
-
-// ── Live Global Shift & Timezone Clocks (IST, EST, GMT) ─────
-(function() {
-  function updateGlobalClocks() {
-    var now = new Date();
-    var istEl = document.getElementById('clock-ist');
-    var estEl = document.getElementById('clock-est');
-    var gmtEl = document.getElementById('clock-gmt');
-    if (!istEl && !estEl && !gmtEl) return;
-    try {
-      var opt = { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
-      if (istEl) istEl.textContent = new Intl.DateTimeFormat('en-US', Object.assign({}, opt, { timeZone: 'Asia/Kolkata' })).format(now);
-      if (estEl) estEl.textContent = new Intl.DateTimeFormat('en-US', Object.assign({}, opt, { timeZone: 'America/New_York' })).format(now);
-      if (gmtEl) gmtEl.textContent = new Intl.DateTimeFormat('en-US', Object.assign({}, opt, { timeZone: 'Europe/London' })).format(now);
-    } catch(e) {}
-  }
-  updateGlobalClocks();
-  setInterval(updateGlobalClocks, 1000);
-})();
-
 // ── Newsletter Submission ───────────────────────────────────
 function submitNewsletter(e) {
   e.preventDefault();
