@@ -761,13 +761,13 @@ function send_contact_acknowledgement(array $data): bool {
             <p style='margin:6px 0 0;font-size:13.5px;color:#475569;'>" . nl2br(htmlspecialchars(mb_strimwidth($data['message'] ?? '', 0, 300, '...'))) . "</p>
           </div>
           <p>For urgent requirements or executive consultations, you may also connect directly via:</p>
-          <p style='margin:8px 0;'>&bull; <strong>WhatsApp / Direct:</strong> <a href='https://wa.me/918308906690' style='color:#1C2280;font-weight:600;'>+91-8308906690</a><br>&bull; <strong>Official Email:</strong> <a href='mailto:" . htmlspecialchars($contact_email) . "' style='color:#1C2280;font-weight:600;'>" . htmlspecialchars($contact_email) . "</a></p>
+          <p style='margin:8px 0;'>&bull; <strong>Direct / WhatsApp:</strong> <a href='tel:" . str_replace(['-',' '], '', PHONE_INDIA) . "' style='color:#1C2280;font-weight:600;'>" . PHONE_INDIA . "</a> &bull; <strong>Landline:</strong> <a href='tel:" . str_replace(['-',' '], '', PHONE_LANDLINE) . "' style='color:#1C2280;font-weight:600;'>" . PHONE_LANDLINE . "</a><br>&bull; <strong>HR &amp; Careers Desk:</strong> <a href='tel:" . str_replace(['-',' '], '', PHONE_HR) . "' style='color:#1C2280;font-weight:600;'>" . PHONE_HR . "</a><br>&bull; <strong>Official Email:</strong> <a href='mailto:" . htmlspecialchars($contact_email) . "' style='color:#1C2280;font-weight:600;'>" . htmlspecialchars($contact_email) . "</a></p>
           <p style='margin-top:24px;'>Best regards,<br><strong>Enterprise Solutions Team</strong><br><span style='color:#CC2228;font-weight:600;'>Vortexsoft Innovations Private Limited</span></p>
         </div>
         <div class='footer'>
           <p style='margin:0 0 4px;'><strong>Vortexsoft Innovations Private Limited</strong></p>
           <p style='margin:0 0 4px;'>Corporate HQ: Pune, Maharashtra, India &bull; Delivery Center: Bengaluru, Karnataka, India</p>
-          <p style='margin:0;'><a href='" . SITE_URL . "' style='color:#1C2280;text-decoration:none;font-weight:600;'>" . SITE_DOMAIN . "</a> &bull; Direct: " . PHONE_INDIA . "</p>
+          <p style='margin:0;'><a href='" . SITE_URL . "' style='color:#1C2280;text-decoration:none;font-weight:600;'>" . SITE_DOMAIN . "</a> &bull; Direct: " . PHONE_INDIA . " &bull; Landline: " . PHONE_LANDLINE . " &bull; HR: " . PHONE_HR . "</p>
         </div>
       </div>
     </body>

@@ -397,7 +397,7 @@ try {
         <div class='footer'>
           <p style='margin:0 0 4px;'><strong>Vortexsoft Innovations Private Limited</strong></p>
           <p style='margin:0 0 4px;'>Corporate HQ: Pune, Maharashtra, India &bull; Delivery Center: Bengaluru, Karnataka, India</p>
-          <p style='margin:0;'><a href='" . SITE_URL . "' style='color:#1C2280;text-decoration:none;font-weight:600;'>" . SITE_DOMAIN . "</a> &bull; Direct: " . PHONE_INDIA . "</p>
+          <p style='margin:0;'><a href='" . SITE_URL . "' style='color:#1C2280;text-decoration:none;font-weight:600;'>" . SITE_DOMAIN . "</a> &bull; Direct: " . PHONE_INDIA . " &bull; HR Desk: " . PHONE_HR . " &bull; Landline: " . PHONE_LANDLINE . "</p>
         </div>
       </div>
     </body>

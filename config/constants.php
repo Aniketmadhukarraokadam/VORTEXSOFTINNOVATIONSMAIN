@@ -29,6 +29,8 @@ define('EMAIL_FROM_NAME', 'Vortexsoft Innovations Private Limited');
 
 // ── Phone Numbers ──────────────────────────────────────────
 define('PHONE_INDIA', '+91-8308906690');
+define('PHONE_LANDLINE', '020 79689659');
+define('PHONE_HR', '+91-8208875944');
 // PHONE_USA removed — V2: USA number no longer displayed on public UI
 
 // ── Social Media ───────────────────────────────────────────

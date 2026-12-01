@@ -668,7 +668,7 @@ if ($db) {
     <div class='email-footer'>
       <p style='margin:0 0 4px;'><strong>" . htmlspecialchars(SITE_NAME) . "</strong></p>
       <p style='margin:0 0 4px;'>Corporate HQ: Pune, Maharashtra &bull; Delivery Center: Bengaluru, Karnataka</p>
-      <p style='margin:0;'><a href='" . SITE_URL . "'>" . htmlspecialchars(SITE_DOMAIN) . "</a> &bull; Recruitment Desk: 8308906690</p>
+      <p style='margin:0;'><a href='" . SITE_URL . "'>" . htmlspecialchars(SITE_DOMAIN) . "</a> &bull; Recruitment Desk: 8308906690 &bull; HR Mobile: " . PHONE_HR . " &bull; Office: " . PHONE_LANDLINE . "</p>
     </div>
   </div>
 </body>

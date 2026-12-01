@@ -251,7 +251,9 @@ require_once __DIR__ . '/includes/header.php';
           <h5 style="margin-bottom:8px;">Have a Project?</h5>
           <p style="color:#64748b;font-size:13px;margin-bottom:16px;">Our team is ready to help you outsource smarter and grow faster.</p>
           <a href="contact.php" class="btn" style="background:#1C2280;color:#fff;border-radius:10px;font-weight:700;width:100%;padding:11px;">Get Free Consultation</a>
-          <a href="tel:+918308906690" class="btn" style="background:var(--bg-light,#f0f2ff);color:#1C2280;border-radius:10px;font-weight:700;width:100%;padding:11px;margin-top:8px;"><i class="fas fa-phone-alt me-1"></i> <?= PHONE_INDIA ?></a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" class="btn" style="background:var(--bg-light,#f0f2ff);color:#1C2280;border-radius:10px;font-weight:700;width:100%;padding:11px;margin-top:8px;"><i class="fas fa-phone-alt me-1"></i> <?= PHONE_INDIA ?></a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="btn" style="background:var(--bg-light,#f0f2ff);color:#1C2280;border-radius:10px;font-weight:700;width:100%;padding:10px;margin-top:8px;"><i class="fas fa-phone-square-alt me-1"></i> Landline: <?= PHONE_LANDLINE ?></a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="btn" style="background:#ecfdf5;color:#059669;border-radius:10px;font-weight:700;width:100%;padding:10px;margin-top:8px;"><i class="fas fa-user-tie me-1"></i> HR Desk: <?= PHONE_HR ?></a>
         </div>
       </div>
     </div>

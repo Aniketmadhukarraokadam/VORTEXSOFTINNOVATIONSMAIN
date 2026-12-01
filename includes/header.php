@@ -403,10 +403,17 @@ function nav_active(string $page, string $path): string {
 },
 {
 "@type": "ContactPoint",
-"telephone": "+1-307-205-0681",
-"contactType": "sales",
-"areaServed": ["US", "CA"],
-"availableLanguage": "English"
+"telephone": "+91-20-79689659",
+"contactType": "customer support",
+"areaServed": ["IN", "US", "GB", "EU", "AU", "CA"],
+"availableLanguage": ["English", "Hindi", "Marathi"]
+},
+{
+"@type": "ContactPoint",
+"telephone": "+91-8208875944",
+"contactType": "human resources",
+"areaServed": ["IN"],
+"availableLanguage": ["English", "Hindi", "Marathi"]
 }
 ],
 "address": [
@@ -690,9 +697,15 @@ function nav_active(string $page, string $path): string {
 
       <!-- Right: Direct Executive Contact & Social Links -->
       <div class="d-flex align-items-center gap-3">
-        <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" class="d-inline-flex align-items-center gap-1">
-          <i class="fas fa-phone-alt text-danger"></i> <?= PHONE_INDIA ?>
-        </a>
+        <span class="d-inline-flex align-items-center gap-2">
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" class="d-inline-flex align-items-center gap-1">
+            <i class="fas fa-phone-alt text-danger"></i> <?= PHONE_INDIA ?>
+          </a>
+          <span style="opacity:.45;">|</span>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="d-inline-flex align-items-center gap-1" title="Pune Office Landline">
+            <?= PHONE_LANDLINE ?>
+          </a>
+        </span>
         <span class="topbar-divider"></span>
         <a href="mailto:<?= EMAIL_SUPPORT ?>" class="d-inline-flex align-items-center gap-1">
           <i class="fas fa-envelope text-info"></i> <?= EMAIL_SUPPORT ?>
@@ -1033,6 +1046,12 @@ function nav_active(string $page, string $path): string {
           </a>
           <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" class="btn btn-outline-secondary w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" style="border-radius:8px;font-size:13px;">
             <i class="fas fa-phone-alt text-danger"></i> Call: <?= PHONE_INDIA ?>
+          </a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="btn btn-outline-secondary w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" style="border-radius:8px;font-size:13px;">
+            <i class="fas fa-phone-square-alt text-primary"></i> Office Landline: <?= PHONE_LANDLINE ?>
+          </a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="btn btn-outline-secondary w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" style="border-radius:8px;font-size:13px;">
+            <i class="fas fa-user-tie text-success"></i> HR Desk: <?= PHONE_HR ?>
           </a>
           <a href="https://wa.me/918308906690?text=Hello%20Vortexsoft%20Innovations%20Team" target="_blank" class="btn btn-outline-success w-100 py-2 fw-semibold d-flex align-items-center justify-content-center gap-2" style="border-radius:8px;font-size:13px;">
             <i class="fab fa-whatsapp"></i> WhatsApp Direct

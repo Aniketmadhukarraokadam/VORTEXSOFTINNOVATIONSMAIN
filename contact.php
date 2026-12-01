@@ -54,8 +54,10 @@ require_once __DIR__ . '/includes/header.php';
         <div class="contact-card text-center">
           <div class="contact-icon-box mx-auto" style="background:rgba(28,34,128,.08);color:#1C2280;"><i class="fas fa-phone-alt"></i></div>
           <h5 style="font-family:'Poppins',sans-serif;font-weight:700;margin-bottom:8px;">Phone (India)</h5>
-          <p style="font-size:12.5px;color:#64748b;margin-bottom:4px;">Inquiries &amp; Support</p>
-          <a href="tel:+918308906690" style="display:block;font-weight:800;color:#1C2280;font-size:16px;margin-bottom:8px;"><?= PHONE_INDIA ?></a>
+          <p style="font-size:12.5px;color:#64748b;margin-bottom:6px;">Business, Landline &amp; HR Desk</p>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" style="display:block;font-weight:800;color:#1C2280;font-size:15px;margin-bottom:3px;"><?= PHONE_INDIA ?></a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" style="display:block;font-weight:700;color:#1C2280;font-size:14px;margin-bottom:3px;"><?= PHONE_LANDLINE ?> <span style="font-size:11px;font-weight:600;color:#64748b;">(Landline)</span></a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" style="display:block;font-weight:700;color:#059669;font-size:14px;margin-bottom:8px;"><?= PHONE_HR ?> <span style="font-size:11px;font-weight:600;color:#64748b;">(HR &amp; Careers)</span></a>
           <p style="font-size:11.5px;color:#10b981;font-weight:600;margin:0;"><i class="fas fa-circle me-1" style="font-size:8px;"></i>24/7 Online Response</p>
         </div>
       </div>
@@ -176,7 +178,9 @@ require_once __DIR__ . '/includes/header.php';
             </p>
             <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
               <a href="https://share.google/XKt2SVYsKfiNqrVGx" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#CC2228;text-decoration:none;"><i class="fas fa-map-marked-alt me-1"></i>Open Google Map Link</a>
-              <a href="tel:+918308906690" style="font-size:12.5px;font-weight:600;color:#1C2280;text-decoration:none;"><i class="fas fa-phone-alt me-1"></i>+91-8308906690</a>
+              <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" style="font-size:12.5px;font-weight:600;color:#1C2280;text-decoration:none;"><i class="fas fa-phone-alt me-1"></i><?= PHONE_INDIA ?></a>
+              <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" style="font-size:12.5px;font-weight:600;color:#1C2280;text-decoration:none;"><i class="fas fa-phone-square-alt me-1"></i><?= PHONE_LANDLINE ?></a>
+              <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" style="font-size:12.5px;font-weight:600;color:#059669;text-decoration:none;"><i class="fas fa-user-tie me-1"></i>HR: <?= PHONE_HR ?></a>
             </div>
           </div>
         </div>

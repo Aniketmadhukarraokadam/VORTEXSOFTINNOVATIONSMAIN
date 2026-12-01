@@ -23,6 +23,9 @@ $prefix = $prefix ?? './';
         <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" class="btn-hero-secondary" style="border-color:rgba(255,255,255,.3);">
           <i class="fas fa-phone-alt"></i> <?= PHONE_INDIA ?>
         </a>
+        <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="btn-hero-secondary" style="border-color:rgba(255,255,255,.3);">
+          <i class="fas fa-phone-square-alt"></i> <?= PHONE_LANDLINE ?>
+        </a>
       </div>
     </div>
   </div>
@@ -160,7 +163,15 @@ $prefix = $prefix ?? './';
         </div>
         <div class="footer-contact-item">
           <i class="fas fa-phone-alt" style="color:#E31E25;font-size:13px;"></i>
-          <span><a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" style="color:#ffffff;font-weight:600;font-size:13px;"><?= PHONE_INDIA ?></a></span>
+          <span><a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" style="color:#ffffff;font-weight:600;font-size:13px;"><?= PHONE_INDIA ?></a> <small style="color:#94a3b8;font-size:11px;">(Primary)</small></span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-phone-square-alt" style="color:#5BA8D4;font-size:13px;"></i>
+          <span><a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" style="color:#ffffff;font-weight:600;font-size:13px;"><?= PHONE_LANDLINE ?></a> <small style="color:#94a3b8;font-size:11px;">(Landline)</small></span>
+        </div>
+        <div class="footer-contact-item">
+          <i class="fas fa-user-tie" style="color:#10b981;font-size:13px;"></i>
+          <span><a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" style="color:#ffffff;font-weight:600;font-size:13px;"><?= PHONE_HR ?></a> <small style="color:#94a3b8;font-size:11px;">(HR &amp; Careers)</small></span>
         </div>
 
         <!-- Newsletter Form -->
@@ -334,8 +345,12 @@ document.addEventListener('click', function(e) {
       </div>
       <div class="modal-body text-center p-4">
         <p style="color:#64748b;margin-bottom:20px;">Meanwhile, feel free to call us directly:</p>
-        <a href="tel:+918308906690" class="btn" style="background:var(--gradient-primary,linear-gradient(135deg,#1C2280,#5BA8D4));color:#fff;border-radius:10px;padding:12px 28px;font-weight:600;margin-right:10px;"><?= PHONE_INDIA ?></a>
-        <button class="btn btn-outline-secondary" data-bs-dismiss="modal" style="border-radius:10px;padding:12px 28px;">Close</button>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-3">
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" class="btn" style="background:var(--gradient-primary,linear-gradient(135deg,#1C2280,#5BA8D4));color:#fff;border-radius:10px;padding:10px 20px;font-weight:600;"><?= PHONE_INDIA ?></a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="btn btn-outline-primary" style="border-radius:10px;padding:10px 20px;font-weight:600;"><?= PHONE_LANDLINE ?></a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="btn btn-outline-success" style="border-radius:10px;padding:10px 20px;font-weight:600;">HR: <?= PHONE_HR ?></a>
+        </div>
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal" style="border-radius:10px;padding:10px 28px;">Close</button>
       </div>
     </div>
   </div>

@@ -820,7 +820,7 @@ $careers_faq_schema = [
             'name' => 'How do I apply for job openings and internships at Vortexsoft Innovations?',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => 'You can apply directly online through our Careers portal at https://www.vortexsoftinnovations.com/careers.php by clicking "Apply Now" on any vacancy. Alternatively, email your resume to careers@vortexsoftinnovations.com or connect with our recruitment team on WhatsApp at +91-8308906690.'
+                'text' => 'You can apply directly online through our Careers portal at https://www.vortexsoftinnovations.com/careers.php by clicking "Apply Now" on any vacancy. Alternatively, email your resume to careers@vortexsoftinnovations.com, call our HR Desk at +91-8208875944 / +91-8308906690 or Office Landline 020 79689659, or message us on WhatsApp.'
             ]
         ],
         [
@@ -1626,6 +1626,9 @@ require_once __DIR__ . '/includes/header.php';
           <a href="https://wa.me/918308906690?text=Hi%20Vortexsoft%20HR,%20I%20am%20applying%20for%20an%20open%20position" target="_blank" class="btn btn-outline-light" style="font-weight:600;padding:12px 24px;border-radius:10px;border-color:rgba(255,255,255,.3);">
             <i class="fab fa-whatsapp me-2 text-success"></i> WhatsApp HR Desk
           </a>
+          <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="btn btn-outline-light" style="font-weight:600;padding:12px 24px;border-radius:10px;border-color:rgba(255,255,255,.3);">
+            <i class="fas fa-phone-alt me-2 text-info"></i> Call HR: <?= PHONE_HR ?>
+          </a>
         </div>
       </div>
       <div class="col-lg-4 d-none d-lg-block">
@@ -1933,10 +1936,18 @@ require_once __DIR__ . '/includes/header.php';
           </div>
 
           <div class="pt-4 border-top" style="border-color:rgba(255,255,255,0.12) !important;">
-            <div style="font-size:12px;color:#94a3b8;margin-bottom:6px;">Have urgent HR questions?</div>
-            <a href="https://wa.me/918308906690?text=Hi%20Vortexsoft%20HR,%20I%20have%20submitted%20my%20general%20job%20application" target="_blank" class="d-inline-flex align-items-center gap-2 text-decoration-none" style="color:#4ade80;font-weight:700;font-size:13.5px;">
-              <i class="fab fa-whatsapp"></i> WhatsApp HR Team (+91-8308906690)
-            </a>
+            <div style="font-size:12px;color:#94a3b8;margin-bottom:8px;">Have urgent HR questions?</div>
+            <div class="d-flex flex-column gap-2">
+              <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="d-inline-flex align-items-center gap-2 text-decoration-none" style="color:#93c5fd;font-weight:700;font-size:13.5px;">
+                <i class="fas fa-user-tie"></i> HR Helpline: <?= PHONE_HR ?>
+              </a>
+              <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="d-inline-flex align-items-center gap-2 text-decoration-none" style="color:#cbd5e1;font-weight:600;font-size:13px;">
+                <i class="fas fa-phone-square-alt"></i> Office Landline: <?= PHONE_LANDLINE ?>
+              </a>
+              <a href="https://wa.me/918308906690?text=Hi%20Vortexsoft%20HR,%20I%20have%20submitted%20my%20general%20job%20application" target="_blank" class="d-inline-flex align-items-center gap-2 text-decoration-none" style="color:#4ade80;font-weight:700;font-size:13.5px;">
+                <i class="fab fa-whatsapp"></i> WhatsApp HR Team (<?= PHONE_INDIA ?>)
+              </a>
+            </div>
           </div>
         </div>
 
@@ -2297,6 +2308,18 @@ require_once __DIR__ . '/includes/header.php';
               <i class="fas fa-arrow-right" style="color:#a5b4fc;font-size:13px;"></i>
             </a>
 
+            <!-- Call HR Helpline Card -->
+            <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="apply-contact-card">
+              <div class="apply-icon-wrap" style="background:rgba(59,130,246,0.22);color:#93c5fd;">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <div class="flex-grow-1">
+                <div style="font-size:11px;font-weight:600;text-transform:uppercase;color:#94a3b8;letter-spacing:0.5px;">Call HR Recruitment Desk</div>
+                <div style="font-size:14.5px;font-weight:700;color:#ffffff;"><?= PHONE_HR ?> <span style="font-size:12px;font-weight:500;color:#cbd5e1;">/ <?= PHONE_LANDLINE ?></span></div>
+              </div>
+              <i class="fas fa-arrow-right" style="color:#93c5fd;font-size:13px;"></i>
+            </a>
+
             <!-- WhatsApp HR Card -->
             <a href="https://wa.me/918308906690?text=Hello%20Vortexsoft%20Innovations%20HR%20Team%2C%20I%20am%20a%20job%20candidate%20inquiring%20about%20career%20opportunities%20and%20openings.%20I%20would%20like%20to%20share%20my%20profile%20for%20review." target="_blank" class="apply-contact-card">
               <div class="apply-icon-wrap" style="background:rgba(37,211,102,0.22);color:#4ade80;">
@@ -2304,7 +2327,7 @@ require_once __DIR__ . '/includes/header.php';
               </div>
               <div class="flex-grow-1">
                 <div style="font-size:11px;font-weight:600;text-transform:uppercase;color:#94a3b8;letter-spacing:0.5px;">WhatsApp HR</div>
-                <div style="font-size:14.5px;font-weight:700;color:#ffffff;">+91-8308906690</div>
+                <div style="font-size:14.5px;font-weight:700;color:#ffffff;"><?= PHONE_INDIA ?></div>
               </div>
               <i class="fas fa-arrow-right" style="color:#4ade80;font-size:13px;"></i>
             </a>
@@ -2352,7 +2375,7 @@ require_once __DIR__ . '/includes/header.php';
             </h2>
             <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#careersAccordion">
               <div class="accordion-body accordion-custom-body">
-                You can apply directly online through this Careers portal by clicking <strong>"Apply Now"</strong> on any vacancy. Alternatively, email your resume to <a href="mailto:<?= EMAIL_HR ?>" class="fw-bold text-primary"><?= EMAIL_HR ?></a> or message our talent acquisition team on WhatsApp at <a href="https://wa.me/918308906690" target="_blank" class="fw-bold text-success">+91-8308906690</a>.
+                You can apply directly online through this Careers portal by clicking <strong>"Apply Now"</strong> on any vacancy. Alternatively, email your resume to <a href="mailto:<?= EMAIL_HR ?>" class="fw-bold text-primary"><?= EMAIL_HR ?></a>, call our HR Desk at <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="fw-bold text-primary"><?= PHONE_HR ?></a> / Office Landline <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="fw-bold text-primary"><?= PHONE_LANDLINE ?></a>, or message our talent acquisition team on WhatsApp at <a href="https://wa.me/918308906690" target="_blank" class="fw-bold text-success"><?= PHONE_INDIA ?></a>.
               </div>
             </div>
           </div>

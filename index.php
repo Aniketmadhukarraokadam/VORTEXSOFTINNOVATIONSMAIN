@@ -2287,11 +2287,14 @@ document.addEventListener('DOMContentLoaded', function() {
               </p>
               
               <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;font-size:12.5px;">
-                <a href="tel:+918308906690" style="color:rgba(255,255,255,0.92);display:flex;align-items:center;gap:8px;text-decoration:none;">
-                  <i class="fas fa-phone-alt text-danger" style="width:16px;"></i> +91-8308906690 <small style="opacity:0.65;">(India HQ)</small>
+                <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" style="color:rgba(255,255,255,0.92);display:flex;align-items:center;gap:8px;text-decoration:none;">
+                  <i class="fas fa-phone-alt text-danger" style="width:16px;"></i> <?= PHONE_INDIA ?> <small style="opacity:0.65;">(Primary Mobile)</small>
                 </a>
-                <a href="tel:+13072050681" style="color:rgba(255,255,255,0.92);display:flex;align-items:center;gap:8px;text-decoration:none;">
-                  <i class="fas fa-phone-alt text-danger" style="width:16px;"></i> +1-307-205-0681 <small style="opacity:0.65;">(US Office)</small>
+                <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" style="color:rgba(255,255,255,0.92);display:flex;align-items:center;gap:8px;text-decoration:none;">
+                  <i class="fas fa-phone-square-alt text-info" style="width:16px;"></i> <?= PHONE_LANDLINE ?> <small style="opacity:0.65;">(Office Landline)</small>
+                </a>
+                <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" style="color:rgba(255,255,255,0.92);display:flex;align-items:center;gap:8px;text-decoration:none;">
+                  <i class="fas fa-user-tie text-success" style="width:16px;"></i> <?= PHONE_HR ?> <small style="opacity:0.65;">(HR &amp; Careers)</small>
                 </a>
                 <a href="mailto:support@vortexsoftinnovations.com" style="color:rgba(255,255,255,0.92);display:flex;align-items:center;gap:8px;text-decoration:none;word-break:break-all;">
                   <i class="fas fa-envelope text-info" style="width:16px;"></i> support@vortexsoftinnovations.com
@@ -2373,7 +2376,11 @@ document.addEventListener('DOMContentLoaded', function() {
             <div class="icon-wrap"><i class="fas fa-phone-alt"></i></div>
             <div class="info-text">
               <div class="label">Phone (India)</div>
-              <div class="value"><a href="tel:+918308906690" style="color:#fff;"><?= PHONE_INDIA ?></a></div>
+              <div class="value d-flex flex-column gap-1">
+                <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" style="color:#fff;"><?= PHONE_INDIA ?> <small style="opacity:.75;font-weight:500;">(Primary)</small></a>
+                <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" style="color:#fff;"><?= PHONE_LANDLINE ?> <small style="opacity:.75;font-weight:500;">(Landline)</small></a>
+                <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" style="color:#fff;"><?= PHONE_HR ?> <small style="opacity:.75;font-weight:500;">(HR Desk)</small></a>
+              </div>
             </div>
           </div>
           <div class="contact-info-item">
