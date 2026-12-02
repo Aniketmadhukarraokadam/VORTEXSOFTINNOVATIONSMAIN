@@ -129,18 +129,28 @@ require_once __DIR__ . '/includes/header.php';
               </div>
               <div class="col-12">
                 <label class="form-label fw-semibold" for="service">Service Needed</label>
+                <?php $selected_svc = sanitize($_GET['service'] ?? ''); ?>
                 <select class="form-select" id="service" name="service">
-                  <option value="General Inquiry">General Inquiry</option>
-                  <option value="IT & Software Solutions">IT & Software Solutions</option>
-                  <option value="Healthcare BPO">Healthcare BPO</option>
-                  <option value="Publishing Services">Publishing Services</option>
-                  <option value="Real Estate Services">Real Estate Services</option>
-                  <option value="Data Annotation & AI">Data Annotation & AI</option>
-                  <option value="Accounting & Finance">Accounting & Finance</option>
-                  <option value="Digital Marketing">Digital Marketing</option>
-                  <option value="Logistics Services">Logistics Services</option>
-                  <option value="Technical Publications">Technical Publications</option>
-                  <option value="Other">Other</option>
+                  <?php
+                  $contact_services = [
+                    'General Inquiry',
+                    'Manpower Supply & Contract Staffing',
+                    'Managed Payroll Services',
+                    'Staff Augmentation (All Domains)',
+                    'IT & Software Solutions',
+                    'Healthcare BPO',
+                    'Publishing Services',
+                    'Real Estate Services',
+                    'Data Annotation & AI',
+                    'Accounting & Finance',
+                    'Digital Marketing',
+                    'Logistics Services',
+                    'Technical Publications',
+                    'Other'
+                  ];
+                  foreach ($contact_services as $csvc): ?>
+                  <option value="<?= htmlspecialchars($csvc) ?>"<?= strcasecmp($selected_svc, $csvc) === 0 ? ' selected' : '' ?>><?= htmlspecialchars($csvc) ?></option>
+                  <?php endforeach; ?>
                 </select>
               </div>
               <div class="col-12">

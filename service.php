@@ -3,9 +3,9 @@
  * Vortexsoft Innovations — Services Directory Page (service.php)
  */
 
-$page_title   = 'IT & BPO Services | Vortexsoft Innovations Private Limited';
-$page_desc    = 'Explore 65+ services by Vortexsoft Innovations Private Limited: Healthcare BPO, Publishing, Real Estate, IT Solutions, Data Annotation for AI, Accounting, and Digital Marketing.';
-$page_keywords = 'IT outsourcing services India, BPO services Pune Bengaluru, Healthcare BPO India, medical coding outsourcing, revenue cycle management RCM, denial management services, AI data annotation India, LiDAR annotation, computer vision labeling, custom software development Pune, offshore development center, publishing prepress services, eBook conversion ePUB3, S1000D XML conversion, lease abstraction services, commercial real estate BPO, offshore accounting bookkeeping, payroll processing outsourcing India';
+$page_title   = 'IT, BPO, Manpower Supply, Payroll & Staff Augmentation Services | Vortexsoft Innovations';
+$page_desc    = 'Explore 75+ services by Vortexsoft Innovations Private Limited: Manpower Supply, Payroll Processing, Staff Augmentation across all domains, Healthcare BPO, Publishing, Real Estate, AI Solutions, Data Annotation, and Accounting.';
+$page_keywords = 'IT outsourcing services India, manpower supply company India, contract staffing Pune Bengaluru, managed payroll services India, PF ESIC TDS payroll outsourcing, staff augmentation all domains, dedicated offshore team India, BPO services Pune Bengaluru, Healthcare BPO India, medical coding outsourcing, revenue cycle management RCM, AI data annotation India, custom software development Pune, publishing prepress services, lease abstraction services, offshore accounting bookkeeping';
 $canonical_url = 'https://www.vortexsoftinnovations.com/service.php';
 
 $prefix       = './';
@@ -82,6 +82,39 @@ $services_schema = [
                 'description' => 'Comprehensive lease abstraction, CAM reconciliation, municipal title search, and settlement typing for title insurance firms.',
                 'provider' => ['@type' => 'Organization', 'name' => 'Vortexsoft Innovations Private Limited'],
                 'url' => 'https://www.vortexsoftinnovations.com/service.php#realestate'
+            ]
+        ],
+        [
+            '@type' => 'ListItem',
+            'position' => 7,
+            'item' => [
+                '@type' => 'Service',
+                'name' => 'Manpower Supply & Contract Staffing',
+                'description' => 'Pan-India and global manpower supply across technical, operational, skilled, and corporate roles with verified background screening and statutory compliance.',
+                'provider' => ['@type' => 'Organization', 'name' => 'Vortexsoft Innovations Private Limited'],
+                'url' => 'https://www.vortexsoftinnovations.com/service.php#manpower-supply'
+            ]
+        ],
+        [
+            '@type' => 'ListItem',
+            'position' => 8,
+            'item' => [
+                '@type' => 'Service',
+                'name' => 'Managed Payroll Services & Statutory Compliance',
+                'description' => 'End-to-end monthly payroll processing, direct bank disbursements, payslip generation, Form 16, and PF, ESIC, PT, TDS compliance filings.',
+                'provider' => ['@type' => 'Organization', 'name' => 'Vortexsoft Innovations Private Limited'],
+                'url' => 'https://www.vortexsoftinnovations.com/service.php#payroll-services'
+            ]
+        ],
+        [
+            '@type' => 'ListItem',
+            'position' => 9,
+            'item' => [
+                '@type' => 'Service',
+                'name' => 'Staff Augmentation Across All Domains',
+                'description' => 'Rapidly deployable pre-vetted dedicated FTEs and offshore pods across IT engineering, AI & Data, Healthcare RCM, Real Estate Title, Finance, Publishing, and BPO Operations.',
+                'provider' => ['@type' => 'Organization', 'name' => 'Vortexsoft Innovations Private Limited'],
+                'url' => 'https://www.vortexsoftinnovations.com/service.php#staff-augmentation'
             ]
         ]
     ]
@@ -174,6 +207,7 @@ require_once __DIR__ . '/includes/header.php';
     <!-- Category Filter Bar -->
     <div class="svc-filter-bar scroll-reveal" id="svcFilterBar">
       <button class="svc-filter-btn active" data-filter="All" onclick="filterSvc(this)">All Services</button>
+      <button class="svc-filter-btn" data-filter="Workforce & Payroll" onclick="filterSvc(this)" style="color:#0f766e;font-weight:700;"><i class="fas fa-user-plus me-1"></i> Manpower, Payroll &amp; Staffing</button>
       <button class="svc-filter-btn" data-filter="HRMS & Software" onclick="filterSvc(this)" style="color:#e11d48;font-weight:700;"><i class="fas fa-users-cog me-1"></i> HRMS &amp; Payroll Software</button>
       <button class="svc-filter-btn" data-filter="Healthcare BPO" onclick="filterSvc(this)">Healthcare BPO</button>
       <button class="svc-filter-btn" data-filter="Real Estate" onclick="filterSvc(this)">Real Estate &amp; Title</button>
@@ -344,13 +378,76 @@ require_once __DIR__ . '/includes/header.php';
           'items'=>['Technical Manual Writing & Authoring','S1000D / DITA XML Modular Conversion','Illustrated Parts Catalogs (IPC) Creation','Multi-lingual Technical Documentation'],
           'link'=>'technical-publication-service/index.php',
           'btn_text'=>'Explore Technical Publications →'
+        ],
+        [
+          'id'=>'manpower-supply',
+          'title'=>'Manpower Supply &amp; Contract Staffing',
+          'cat'=>'Workforce & Payroll',
+          'badge'=>'ALL-DOMAIN MANPOWER',
+          'badge_color'=>'#0f766e',
+          'icon'=>'fa-users',
+          'color'=>'rgba(15,118,110,.08)',
+          'text_color'=>'#0f766e',
+          'featured'=>true,
+          'desc'=>'Scalable skilled, semi-skilled, technical, and corporate manpower supply across Pan-India and global delivery hubs — backed by verified background screening and complete statutory compliance.',
+          'items'=>[
+            'Skilled, Technical &amp; Corporate Manpower Supply',
+            'Contract, Third-Party &amp; Permanent Staffing Models',
+            'Pan-India Workforce Mobilization &amp; Shift Management',
+            'End-to-End Background Verification &amp; Onboarding',
+            'Labour Law, CLRA, PF &amp; ESIC Statutory Compliance'
+          ],
+          'link'=>'manpower-payroll-services/index.php',
+          'btn_text'=>'Explore Manpower Supply →'
+        ],
+        [
+          'id'=>'payroll-services',
+          'title'=>'Managed Payroll Services &amp; Compliance',
+          'cat'=>'Workforce & Payroll',
+          'badge'=>'100% ON-TIME PAYROLL',
+          'badge_color'=>'#1d4ed8',
+          'icon'=>'fa-money-check-alt',
+          'color'=>'rgba(29,78,216,.08)',
+          'text_color'=>'#1d4ed8',
+          'featured'=>true,
+          'desc'=>'Error-free end-to-end payroll outsourcing for permanent, contractual, and distributed teams (1 to 5,000+ staff) — handling salary runs, tax deductions, bank transfers, and compliance filings.',
+          'items'=>[
+            'Monthly Salary, Arrears, Bonus &amp; Overtime Computation',
+            'PF, ESIC, Professional Tax (PT), TDS &amp; LWF Filings',
+            'Encrypted Digital Payslips &amp; Form 16 / 16A Issuance',
+            'Direct Bank Payout Files &amp; Leave/Attendance Sync',
+            'Full &amp; Final Settlement, Exit Clearance &amp; MIS Audits'
+          ],
+          'link'=>'payroll-processing-services/index.php',
+          'btn_text'=>'Explore Payroll Services →'
+        ],
+        [
+          'id'=>'staff-augmentation',
+          'title'=>'Staff Augmentation (All Domains)',
+          'cat'=>'Workforce & Payroll',
+          'badge'=>'ALL DOMAINS • 48H DEPLOY',
+          'badge_color'=>'#7c3aed',
+          'icon'=>'fa-user-tie',
+          'color'=>'rgba(124,58,237,.08)',
+          'text_color'=>'#7c3aed',
+          'featured'=>true,
+          'desc'=>'Embed pre-vetted dedicated specialists and agile offshore pods across every industry domain directly into your team — eliminating hiring delays, bench risk, and infrastructure overhead.',
+          'items'=>[
+            'IT, Cloud (AWS/Azure), DevOps, QA &amp; AI/ML Engineers',
+            'Healthcare RCM, CPC Medical Coders, Billers &amp; AR Callers',
+            'US Title Abstractors, Mortgage &amp; Lease Analysts',
+            'Finance, Accounting, HR, Admin &amp; BPO Support Staff',
+            'Flexible FTE, Dedicated Pod &amp; Build-Operate-Transfer'
+          ],
+          'link'=>'contact.php?service=Staff+Augmentation+%28All+Domains%29',
+          'btn_text'=>'Hire Across Any Domain →'
         ]
       ];
 
       foreach($domains as $i=>$d): 
         $is_featured = !empty($d['featured']);
       ?>
-      <div class="col-lg-4 col-md-6 scroll-reveal svc-item" style="transition-delay:<?= ($i%3)*0.1 ?>s" data-category="<?= htmlspecialchars($d['cat'] ?? $d['title']) ?>">
+      <div class="col-lg-4 col-md-6 scroll-reveal svc-item"<?= !empty($d['id']) ? ' id="' . htmlspecialchars($d['id']) . '"' : '' ?> style="transition-delay:<?= ($i%3)*0.1 ?>s" data-category="<?= htmlspecialchars($d['cat'] ?? $d['title']) ?>">
         <div class="service-card-lg" style="<?= $is_featured ? 'border:1.5px solid rgba(28,34,128,0.25);box-shadow:0 8px 25px rgba(28,34,128,0.08);background:linear-gradient(180deg,#ffffff 0%,#fcfdfe 100%);' : '' ?>">
           <div class="d-flex align-items-center justify-content-between mb-3">
             <div class="icon-box mb-0" style="background:<?= $d['color'] ?>;color:<?= $d['text_color'] ?>;"><i class="fas <?= $d['icon'] ?>"></i></div>
@@ -369,6 +466,56 @@ require_once __DIR__ . '/includes/header.php';
         </div>
       </div>
       <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ALL-DOMAIN STAFF AUGMENTATION, MANPOWER & PAYROLL MATRIX ═══════ -->
+<section class="py-5" id="all-domains-workforce" style="background:linear-gradient(135deg,#080B1A 0%,#131A4A 60%,#0D1035 100%);color:#fff;">
+  <div class="container">
+    <div class="text-center mb-5 scroll-reveal">
+      <div class="section-tag" style="background:rgba(91,168,212,.15);color:#7dd3fc;border:1px solid rgba(91,168,212,.3);">Cross-Industry Workforce Solutions</div>
+      <h2 class="section-title text-white mt-2">Staff Augmentation, Manpower Supply &amp; Payroll <span style="color:#5BA8D4;">For All Domains</span></h2>
+      <p style="color:rgba(255,255,255,.78);font-size:15.5px;max-width:740px;margin:10px auto 0;">
+        Whether you need a single domain specialist, an agile offshore engineering pod, third-party contract manpower, or fully managed multi-state payroll, Vortexsoft supplies vetted talent across every business vertical.
+      </p>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <?php
+      $workforce_domains = [
+        ['icon'=>'fa-laptop-code', 'color'=>'#60a5fa', 'domain'=>'IT, Software &amp; Cloud', 'roles'=>'Java, Python, React, Cloud SysAdmins (Linux/AWS), DevOps, QA Automation &amp; SAP Basis'],
+        ['icon'=>'fa-robot', 'color'=>'#f472b6', 'domain'=>'AI, ML &amp; Data Engineering', 'roles'=>'LLM Engineers, Data Engineers, Power BI/SQL Analysts, LiDAR &amp; Computer Vision Annotators'],
+        ['icon'=>'fa-heartbeat', 'color'=>'#f87171', 'domain'=>'Healthcare &amp; RCM', 'roles'=>'AAPC/AHIMA Medical Coders, Medical Billers, AR Callers, Denial &amp; Prior Auth Specialists'],
+        ['icon'=>'fa-landmark', 'color'=>'#34d399', 'domain'=>'US Title &amp; Real Estate', 'roles'=>'40-Year Title Abstractors, Mortgage Loan Processors, Escrow &amp; Commercial Lease Analysts'],
+        ['icon'=>'fa-calculator', 'color'=>'#fbbf24', 'domain'=>'Finance, Accounts &amp; Tax', 'roles'=>'Bookkeepers, AP/AR Accountants, GST/TDS Executives, Payroll Officers &amp; Audit Analysts'],
+        ['icon'=>'fa-book-open', 'color'=>'#a78bfa', 'domain'=>'Publishing &amp; Tech Docs', 'roles'=>'JATS/BITS/S1000D XML Engineers, InDesign Typesetters, WCAG Accessibility &amp; Copyeditors'],
+        ['icon'=>'fa-headset', 'color'=>'#38bdf8', 'domain'=>'Customer Care &amp; BPO', 'roles'=>'Voice/Non-Voice Executives, Technical Support Agents, Team Leaders &amp; QA Auditors'],
+        ['icon'=>'fa-industry', 'color'=>'#fb923c', 'domain'=>'Enterprise, Logistics &amp; Admin', 'roles'=>'HR Recruiters, MIS Coordinators, Freight Ops, Back-Office Executives &amp; Facility Manpower']
+      ];
+      foreach ($workforce_domains as $wd): ?>
+      <div class="col-md-6 col-lg-3 scroll-reveal">
+        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;height:100%;">
+          <div style="width:42px;height:42px;border-radius:11px;background:rgba(255,255,255,.09);color:<?= $wd['color'] ?>;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px;">
+            <i class="fas <?= $wd['icon'] ?>"></i>
+          </div>
+          <h5 style="font-size:15.5px;font-weight:700;color:#fff;margin-bottom:8px;"><?= $wd['domain'] ?></h5>
+          <p style="font-size:13px;color:rgba(255,255,255,.74);line-height:1.6;margin:0;"><?= $wd['roles'] ?></p>
+        </div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+
+    <div class="p-4 rounded-4 d-flex flex-wrap align-items-center justify-content-between gap-3" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);">
+      <div class="d-flex flex-wrap gap-4" style="font-size:13.5px;color:rgba(255,255,255,.9);">
+        <span><i class="fas fa-bolt text-warning me-2"></i><strong>48–72 Hr</strong> Candidate Shortlist</span>
+        <span><i class="fas fa-shield-alt text-success me-2"></i><strong>100% PF, ESIC, TDS &amp; CLRA</strong> Compliance</span>
+        <span><i class="fas fa-layer-group text-info me-2"></i><strong>On-Site, Hybrid &amp; Remote</strong> Models</span>
+      </div>
+      <div class="d-flex gap-2 flex-wrap">
+        <a href="contact.php?service=Manpower+Supply+%26+Contract+Staffing" class="btn fw-bold px-4 py-2" style="background:#CC2228;color:#fff;border-radius:10px;font-size:13.5px;">Request Manpower / Staff <i class="fas fa-arrow-right ms-1"></i></a>
+        <a href="manpower-payroll-services/index.php" class="btn btn-outline-light fw-semibold px-4 py-2" style="border-radius:10px;font-size:13.5px;">Manpower &amp; Payroll Details</a>
+      </div>
     </div>
   </div>
 </section>

@@ -54,7 +54,8 @@
 ### 4. Intelligent BPO Automations & Healthcare Operations
 - [Healthcare BPO & Revenue Cycle Management (RCM)](https://www.vortexsoftinnovations.com/service.php#healthcare): Medical coding (ICD-10, CPT, HCPCS), electronic claims submission, denial management, and AR recovery under HIPAA guidelines with a 98%+ first-pass claim rate.
 - [AI Data Annotation & Computer Vision](https://www.vortexsoftinnovations.com/service.php#annotation): 2D/3D bounding boxes, polygon segmentation, LiDAR point clouds, video tracking, and RLHF text annotation.
-- [Accounting & Payroll Operations](https://www.vortexsoftinnovations.com/service.php#finance): Automated Accounts Payable (AP), Accounts Receivable (AR), statutory compliance, and multi-state payroll.
+- [Accounting & Payroll Operations](https://www.vortexsoftinnovations.com/service.php#accounting): Automated Accounts Payable (AP), Accounts Receivable (AR), statutory compliance, and multi-state payroll.
+- [Manpower Supply, Payroll Services & Staff Augmentation (All Domains)](https://www.vortexsoftinnovations.com/service.php#staff-augmentation): Pan-India & global contract manpower supply, full statutory payroll processing (PF, ESIC, PT, TDS, Form 16), and rapid 48-72h staff augmentation across IT, AI, Healthcare RCM, Real Estate Title, Finance, Publishing, BPO, and Operations.
 
 ## Careers & Active Job Openings (3-Month Paid IT Internships & Professional Openings)
 - [Official Careers Portal](https://www.vortexsoftinnovations.com/careers.php): Real-time job vacancies and 3-month IT internships with direct online resume submission.

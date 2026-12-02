@@ -911,15 +911,15 @@ function nav_active(string $page, string $path): string {
                 <a class="mega-item" href="<?= $prefix ?>manpower-payroll-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-users"></i></span>
                   <div>
-                    <div class="mega-item-title">Dedicated Global Staffing</div>
-                    <div class="mega-item-desc">Technical pods &amp; offshore workforce</div>
+                    <div class="mega-item-title">Manpower Supply &amp; Staffing</div>
+                    <div class="mega-item-desc">Staff augmentation across all domains</div>
                   </div>
                 </a>
-                <a class="mega-item" href="<?= $prefix ?>accounting-services/index.php">
-                  <span class="mega-item-icon"><i class="fas fa-balance-scale"></i></span>
+                <a class="mega-item" href="<?= $prefix ?>payroll-processing-services/index.php">
+                  <span class="mega-item-icon"><i class="fas fa-money-check-alt"></i></span>
                   <div>
-                    <div class="mega-item-title">Finance &amp; Multi-Country Payroll</div>
-                    <div class="mega-item-desc">Statutory accounting &amp; tax compliance</div>
+                    <div class="mega-item-title">Payroll &amp; Statutory Compliance</div>
+                    <div class="mega-item-desc">PF, ESIC, TDS filings &amp; salary processing</div>
                   </div>
                 </a>
               </div>
