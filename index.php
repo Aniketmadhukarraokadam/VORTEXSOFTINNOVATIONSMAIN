@@ -220,21 +220,21 @@ require_once __DIR__ . '/includes/header.php';
   
   <div class="container my-auto pt-4 pb-2">
     <div class="row align-items-center g-5">
-      <!-- Left Column: High-Impact Typography & Values -->
+      <!-- Left Column: CapeStart-Inspired Executive Typography & Pill CTAs -->
       <div class="col-lg-7 col-xl-7 hero-content text-start">
-        <div class="glass-pill-3d mb-3 hero-badge-anim" data-depth="0.03">
-          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#E31E25;"></span>
-          <span style="font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700;">Global Enterprise Hub • ISO 27001:2013 &amp; CMMI Level 3 Certified</span>
+        <div class="glass-pill-3d mb-3 hero-badge-anim" data-depth="0.03" style="border-color:rgba(28,34,128,.14);background:rgba(255,255,255,.9);">
+          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#CC2228;"></span>
+          <span style="font-size:12px;letter-spacing:.8px;text-transform:uppercase;font-weight:700;color:#1C2280;">Global Enterprise Partner &bull; ISO 27001 &amp; CMMI Level 3</span>
         </div>
-        <h1 class="hero-title hero-title-anim" style="font-size:clamp(2.4rem,4.2vw,3.8rem);line-height:1.15;font-weight:800;color:#111827;letter-spacing:-0.02em;margin-bottom:20px;">
-          Engineering Intelligent Enterprises. <br class="d-none d-sm-inline"><span style="color:#252B83;">Scaling Global Operations.</span>
+        <h1 class="hero-title hero-title-anim" style="font-size:clamp(2.4rem,4.1vw,3.75rem);line-height:1.12;font-weight:800;color:#080B1A;letter-spacing:-0.025em;margin-bottom:20px;">
+          End-to-End AI, Tech &amp; BPO <br class="d-none d-sm-inline"><span style="color:#1C2280;">for High-Stakes Industries.</span>
         </h1>
-        <p class="hero-description hero-desc-anim" style="font-size:18px;line-height:1.75;color:#475569;margin-bottom:28px;max-width:640px;">
-          Next-gen AI agents, enterprise software engineering, US mortgage &amp; title BPM, and HIPAA-compliant healthcare back-office operations delivered with multi-shift precision from Pune and Bengaluru.
+        <p class="hero-description hero-desc-anim" style="font-size:17.5px;line-height:1.72;color:#475569;margin-bottom:28px;max-width:630px;">
+          Enterprise software engineering, AI automation, US mortgage &amp; title BPM, HIPAA healthcare RCM, manpower supply, and managed payroll delivered with multi-shift precision from Pune &amp; Bengaluru.
         </p>
         <div class="hero-btns hero-btns-anim">
-          <a href="contact.php" class="btn-hero-primary magnetic" style="background:#252B83;border-color:#252B83;box-shadow:0 4px 14px rgba(37,43,131,0.25);"><i class="fas fa-calendar-check me-2"></i> Schedule Executive Consultation</a>
-          <a href="#solution-finder" class="btn-hero-secondary magnetic" style="color:#252B83;border-color:#252B83;"><i class="fas fa-cubes me-2"></i> Solution Finder &amp; Architecture</a>
+          <a href="contact.php" class="cs-pill-cta magnetic"><span>Start a Conversation</span> <i class="fas fa-arrow-right"></i></a>
+          <a href="#services" class="cs-pill-outline magnetic"><span>Explore Capabilities</span> <i class="fas fa-th-large"></i></a>
         </div>
 
         <!-- 8D Service Motion Ecosystem Quick Bar -->
@@ -1087,90 +1087,161 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<!-- ═══════ SERVICES SECTION ═══════ -->
-<section class="services-section section-pad" id="services">
+<!-- ═══════ SERVICES BENTO ARCHITECTURE (CAPESTART-INSPIRED) ═══════ -->
+<section class="services-section section-pad" id="services" style="background:#f4f7fc;">
   <div class="container">
     <div class="text-center mb-5 scroll-reveal">
-      <div class="section-tag">Our Expertise</div>
-      <h2 class="section-title">Comprehensive <span class="highlight">Services</span> We Offer</h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">From IT solutions to healthcare BPO, we cover every dimension of your business outsourcing needs with 65+ specialized services.</p>
+      <div class="section-tag">A Complete Services Model</div>
+      <h2 class="section-title mt-2">Comprehensive <span class="highlight">AI, IT &amp; BPO</span> Capabilities</h2>
+      <p class="section-subtitle" style="max-width:660px;margin:10px auto 0;">From enterprise software engineering and AI data annotation to healthcare RCM, US title search, manpower supply, and managed payroll — unified under one ISO 27001 roof.</p>
     </div>
-    <div class="row g-4">
-      <?php
-      $services = [
-        ['icon'=>'fa-laptop-code','color'=>'rgba(28,34,128,.08)','title'=>'IT & Software Solutions','desc'=>'Custom software development, web & mobile apps, ERP systems, cloud solutions, and AI-based tools tailored to your enterprise needs.','link'=>'software-solutions/index.php'],
-        ['icon'=>'fa-users-cog','color'=>'rgba(225,29,72,.1)','title'=>'HR &amp; Payroll Software (vortexsofthrms)','badge'=>'PROPRIETARY AI SOFTWARE','badge_bg'=>'#E11D48','desc'=>'Cloud-native AI HRMS & payroll software: autonomous salary calculations, biometric attendance sync, automated onboarding, compliance tax filing, and predictive workforce analytics.','link'=>'#ai-products'],
-        ['icon'=>'fa-heartbeat','color'=>'rgba(204,34,40,.08)','title'=>'Healthcare BPO','desc'=>'Medical coding, billing, AR recovery, denial management, prior authorization, and insurance eligibility verification services.','link'=>'health-care-services/index.php'],
-        ['icon'=>'fa-book','color'=>'rgba(91,168,212,.08)','title'=>'Publishing Services','desc'=>'Digital prepress, typesetting, ePUB3 conversion, PDF accessibility (WCAG), copy editing, and alt-text writing services.','link'=>'publishing-services/index.php'],
-        ['icon'=>'fa-building','color'=>'rgba(16,185,129,.08)','title'=>'Real Estate & Title','desc'=>'Title search, settlement, lease administration, CAM audit, property accounting, easement plotting, and mortgage & escrow services.','link'=>'real-estate-services/index.php'],
-        ['icon'=>'fa-tags','color'=>'rgba(245,158,11,.08)','title'=>'Data Annotation & AI','desc'=>'Precision image, video, audio, and text annotation for AI/ML model training. LiDAR, chatbot data, and NLP datasets.','link'=>'data-annotation-services/index.php'],
-        ['icon'=>'fa-chart-bar','color'=>'rgba(139,92,246,.08)','title'=>'Accounting & Finance','desc'=>'Bookkeeping, payroll processing, financial reporting, accounts payable/receivable, and tax preparation support.','link'=>'accounting-services/index.php'],
-        ['icon'=>'fa-truck','color'=>'rgba(236,72,153,.08)','title'=>'Logistics & Supply Chain','desc'=>'Freight data support, inventory management, shipping document processing, and supply chain analytics.','link'=>'logistics-services/index.php'],
-        ['icon'=>'fa-bullhorn','color'=>'rgba(28,34,128,.08)','title'=>'Digital Marketing','desc'=>'SEO, PPC management, social media marketing, content strategy, CRM implementation, and e-commerce solutions.','link'=>'digital-marketing-service/index.php'],
-        ['icon'=>'fa-file-alt','color'=>'rgba(204,34,40,.08)','title'=>'Technical Publications','desc'=>'Technical writing, regulatory manuals, illustrated parts catalogs, S1000D XML conversion, and multilingual localization.','link'=>'technical-publication-service/index.php'],
-      ];
-      foreach($services as $i=>$s): ?>
-      <div class="col-lg-4 col-md-6 scroll-reveal" style="transition-delay:<?= ($i%3)*0.1 ?>s">
-        <div class="service-card" style="<?= !empty($s['badge']) ? 'border: 2px solid rgba(225,29,72,0.35); box-shadow: 0 10px 30px rgba(225,29,72,0.08);' : '' ?>">
-          <?php if(!empty($s['badge'])): ?>
-            <div style="display:inline-block;background:<?= $s['badge_bg'] ?? '#E11D48' ?>;color:#fff;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:12px;letter-spacing:0.5px;text-transform:uppercase;"><i class="fas fa-star me-1"></i> <?= $s['badge'] ?></div>
-          <?php endif; ?>
-          <div class="service-icon-wrap" style="background:<?= $s['color'] ?>"><i class="fas <?= $s['icon'] ?>"></i></div>
-          <h4><?= $s['title'] ?></h4>
-          <p><?= $s['desc'] ?></p>
-          <a href="<?= $s['link'] ?>" class="service-link">Explore <?= !empty($s['badge']) ? 'Software' : 'Service' ?> <i class="fas fa-arrow-right"></i></a>
+
+    <div class="cs-bento-grid">
+      <!-- 2x2 Featured Dark Bento Hero Card -->
+      <div class="cs-bento-cell cs-bento-hero scroll-reveal">
+        <div>
+          <span class="badge mb-3" style="background:rgba(91,168,212,.16);color:#7dd3fc;border:1px solid rgba(91,168,212,.3);padding:6px 14px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.6px;">75+ SPECIALIZED OFFERINGS</span>
+          <h3 class="cs-bento-shimmer" style="font-size:clamp(1.65rem,2.4vw,2.25rem);font-weight:800;line-height:1.18;margin-bottom:14px;">Built for Enterprise Scale, Speed &amp; Accuracy</h3>
+          <p style="color:rgba(255,255,255,.78);font-size:14.5px;line-height:1.7;margin-bottom:20px;">
+            Combine proprietary AI platforms, dedicated offshore development pods, multi-shift BPO centers, and Pan-India manpower &amp; payroll operations tailored to your exact workflows.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4" style="font-size:12.5px;color:#cbd5e1;">
+            <span><i class="fas fa-check-circle text-info me-1"></i> 99.8% SLA Accuracy</span>
+            <span><i class="fas fa-check-circle text-info me-1"></i> 150+ Global Clients</span>
+            <span><i class="fas fa-check-circle text-info me-1"></i> 24/7 Delivery Hubs</span>
+          </div>
+        </div>
+        <div>
+          <div style="display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#93c5fd;margin-bottom:16px;">
+            <span style="width:8px;height:8px;border-radius:50%;background:#5BA8D4;box-shadow:0 0 8px #5BA8D4;"></span>
+            ISO 27001 &bull; CMMI Level 3 &bull; HIPAA Audited Delivery
+          </div>
+          <div>
+            <a href="service.php" class="cs-pill-cta" style="padding:12px 24px;font-size:14px;"><span>Explore All 75+ Services</span> <i class="fas fa-arrow-right"></i></a>
+          </div>
         </div>
       </div>
-      <?php endforeach; ?>
+
+      <!-- Bento Card 1: Custom Software, Cloud & AI -->
+      <a href="software-solutions/index.php" class="cs-bento-cell cs-bento-std text-decoration-none scroll-reveal">
+        <div class="cs-bento-ic" style="background:rgba(28,34,128,.08);color:#1C2280;"><i class="fas fa-laptop-code"></i></div>
+        <h4 style="font-size:17px;font-weight:700;color:#080B1A;margin-bottom:8px;">IT, Cloud &amp; Custom Software</h4>
+        <p style="font-size:13.2px;color:#475569;line-height:1.6;margin-bottom:8px;">Enterprise web portals, ERP/SAP Basis, AWS/Linux administration, and scalable microservices pods.</p>
+        <div class="cs-bento-pills"><span>Java / Python</span><span>AWS / Cloud</span><span>SAP Basis</span></div>
+      </a>
+
+      <!-- Bento Card 2: AI Solutions & Data Annotation -->
+      <a href="data-annotation-services/index.php" class="cs-bento-cell cs-bento-std text-decoration-none scroll-reveal">
+        <div class="cs-bento-ic" style="background:rgba(204,34,40,.08);color:#CC2228;"><i class="fas fa-robot"></i></div>
+        <h4 style="font-size:17px;font-weight:700;color:#080B1A;margin-bottom:8px;">AI Agents &amp; Data Annotation</h4>
+        <p style="font-size:13.2px;color:#475569;line-height:1.6;margin-bottom:8px;">Agentic LLM pipelines, IDP automation, 2D/3D LiDAR vision labeling, and human-in-the-loop RLHF datasets.</p>
+        <div class="cs-bento-pills"><span>LLMs / RAG</span><span>3D LiDAR</span><span>NLP / RLHF</span></div>
+      </a>
+
+      <!-- Bento Card 3: Healthcare BPO & RCM -->
+      <a href="health-care-services/index.php" class="cs-bento-cell cs-bento-std text-decoration-none scroll-reveal">
+        <div class="cs-bento-ic" style="background:rgba(204,34,40,.08);color:#CC2228;"><i class="fas fa-heartbeat"></i></div>
+        <h4 style="font-size:17px;font-weight:700;color:#080B1A;margin-bottom:8px;">Healthcare BPO &amp; RCM</h4>
+        <p style="font-size:13.2px;color:#475569;line-height:1.6;margin-bottom:8px;">HIPAA-compliant ICD-10/CPT medical coding, claims billing, denial appeals, and AR recovery.</p>
+        <div class="cs-bento-pills"><span>Medical Coding</span><span>Billing</span><span>98% Clean Claims</span></div>
+      </a>
+
+      <!-- Bento Card 4: Real Estate & US Title Search -->
+      <a href="title-settlement/index.php" class="cs-bento-cell cs-bento-std text-decoration-none scroll-reveal">
+        <div class="cs-bento-ic" style="background:rgba(91,168,212,.14);color:#1C2280;"><i class="fas fa-landmark"></i></div>
+        <h4 style="font-size:17px;font-weight:700;color:#080B1A;margin-bottom:8px;">US Title Search &amp; Real Estate</h4>
+        <p style="font-size:13.2px;color:#475569;line-height:1.6;margin-bottom:8px;">40-year &amp; 2-owner title searches across 50 US states, mortgage disclosures, and commercial lease audits.</p>
+        <div class="cs-bento-pills"><span>50 US States</span><span>SoftPro / Qualia</span><span>48h SLA</span></div>
+      </a>
+
+      <!-- Bento Card 5: Manpower Supply & Staff Augmentation -->
+      <a href="service.php#staff-augmentation" class="cs-bento-cell cs-bento-std text-decoration-none scroll-reveal">
+        <div class="cs-bento-ic" style="background:rgba(28,34,128,.08);color:#1C2280;"><i class="fas fa-users"></i></div>
+        <h4 style="font-size:17px;font-weight:700;color:#080B1A;margin-bottom:8px;">Manpower &amp; Staff Augmentation</h4>
+        <p style="font-size:13.2px;color:#475569;line-height:1.6;margin-bottom:8px;">All-domain pre-vetted specialists, contract manpower supply, and dedicated pods mobilized in 48–72 hours.</p>
+        <div class="cs-bento-pills"><span>All Domains</span><span>48–72h Deploy</span><span>BGV Verified</span></div>
+      </a>
+
+      <!-- Bento Card 6: Managed Payroll & Finance BPO -->
+      <a href="payroll-processing-services/index.php" class="cs-bento-cell cs-bento-std text-decoration-none scroll-reveal">
+        <div class="cs-bento-ic" style="background:rgba(91,168,212,.14);color:#1C2280;"><i class="fas fa-money-check-alt"></i></div>
+        <h4 style="font-size:17px;font-weight:700;color:#080B1A;margin-bottom:8px;">Payroll, Finance &amp; Publishing</h4>
+        <p style="font-size:13.2px;color:#475569;line-height:1.6;margin-bottom:8px;">On-time multi-state payroll (PF/ESIC/TDS), AP/AR accounting, plus STM XML/ePUB3 &amp; WCAG prepress.</p>
+        <div class="cs-bento-pills"><span>Payroll BPO</span><span>PF / ESIC / TDS</span><span>JATS / ePUB3</span></div>
+      </a>
+
+      <!-- Bento Card 7: Crimson Conversion CTA Cell -->
+      <a href="contact.php" class="cs-bento-cell cs-bento-cta text-decoration-none scroll-reveal" style="grid-column:span 2;">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;opacity:.85;margin-bottom:6px;">READY TO SCALE?</div>
+            <h4 style="font-size:21px;font-weight:700;color:#fff;margin:0 0 6px;line-height:1.25;">Wherever you are with AI, BPO or Talent — we&rsquo;ll take it further.</h4>
+            <p style="font-size:13.5px;color:rgba(255,255,255,.9);margin:0;">Talk with our solutions architects about a 24-hour custom proposal or dedicated team.</p>
+          </div>
+          <div class="cs-bento-arrow flex-shrink-0"><i class="fas fa-arrow-right"></i></div>
+        </div>
+      </a>
     </div>
-    <div class="text-center mt-5">
-      <a href="service.php" class="btn-primary-custom magnetic"><i class="fas fa-th-large"></i> View All 65+ Services</a>
+
+    <div class="text-center mt-5 d-flex justify-content-center gap-3 flex-wrap">
+      <a href="service.php" class="cs-pill-cta" style="background:#1C2280;box-shadow:0 10px 26px -8px rgba(28,34,128,.4);"><span>Explore Full Services Directory</span> <i class="fas fa-arrow-right"></i></a>
+      <a href="service.php#how-we-implement" class="cs-pill-outline"><span>See How We Implement</span> <i class="fas fa-cogs"></i></a>
     </div>
   </div>
 </section>
 
-<!-- ═══════ STRATEGIC VALUE POSITIONING SECTION ═══════ -->
+<!-- ═══════ STRATEGIC VALUE POSITIONING SECTION (CAPESTART 3-TONE TRIO) ═══════ -->
 <section class="section-pad" style="background:#fff;" id="positioning">
   <div class="container">
     <div class="text-center mb-5 scroll-reveal">
-      <div class="section-tag"><i class="fas fa-layer-group me-1"></i> Strategic Value Framework</div>
-      <h2 class="section-title">Innovative Positioning <span class="highlight">Built For Scale</span></h2>
-      <div class="section-divider"></div>
-      <p class="section-subtitle">Combining cutting-edge technology, operational excellence, and agile workforce solutions to drive complete digital transformation.</p>
+      <div class="section-tag"><i class="fas fa-layer-group me-1"></i> Built for How Your Industry Works</div>
+      <h2 class="section-title mt-2">Strategic Architecture <span class="highlight">Built For Scale</span></h2>
+      <p class="section-subtitle" style="max-width:650px;margin:10px auto 0;">Combining domain AI engineering, multi-shift BPO governance, and agile all-domain workforce delivery.</p>
     </div>
 
     <div class="row g-4">
-      <!-- Pillar 1 -->
-      <div class="col-md-6 col-lg-3 scroll-reveal delay-1">
-        <div class="tilt-card-3d" style="background:var(--bg-light);border:1px solid var(--border-light);border-radius:20px;padding:32px 24px;height:100%;transition:var(--transition);" data-depth="0.04">
-          <div style="width:56px;height:56px;border-radius:14px;background:rgba(204,34,40,.08);color:#CC2228;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;"><i class="fas fa-brain"></i></div>
-          <h3 style="font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:10px;">AI + Automation + Human Expertise</h3>
-          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;">Harmonizing autonomous AI agents, machine learning automation, and subject-matter expert human oversight to deliver 99.9% operational accuracy.</p>
+      <!-- Card 1: Clean Slate Surface -->
+      <div class="col-lg-4 scroll-reveal delay-1">
+        <div class="cs-trio-card cs-trio-slate">
+          <div class="cs-trio-ic" style="background:#ffffff;color:#CC2228;box-shadow:0 4px 12px rgba(13,16,53,.06);"><i class="fas fa-brain"></i></div>
+          <h3 style="font-size:20px;font-weight:700;margin-bottom:8px;">AI + Automation + Human QA</h3>
+          <p style="font-size:13.8px;color:#475569;line-height:1.65;margin:0;">Harmonizing agentic AI, OCR/IDP pipelines, and certified human reviewers for 99.8% mission-critical precision.</p>
+          <ul class="cs-trio-list">
+            <li>Autonomous document extraction &amp; workflow RPA</li>
+            <li>Human-in-the-loop quality auditing across batches</li>
+            <li>Proprietary platforms: VortexEXHO, vortexHire &amp; HRMS</li>
+            <li>Custom LLM, RAG &amp; enterprise API orchestration</li>
+          </ul>
         </div>
       </div>
-      <!-- Pillar 2 -->
-      <div class="col-md-6 col-lg-3 scroll-reveal delay-2">
-        <div class="tilt-card-3d" style="background:var(--bg-light);border:1px solid var(--border-light);border-radius:20px;padding:32px 24px;height:100%;transition:var(--transition);" data-depth="0.05">
-          <div style="width:56px;height:56px;border-radius:14px;background:rgba(28,34,128,.08);color:#1C2280;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;"><i class="fas fa-cubes"></i></div>
-          <h4 style="font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:10px;">Technology + Operations + Workforce</h4>
-          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;">Integrated full-stack solutions uniting custom software engineering, 24/7 business BPO operations, and on-demand global staffing augmentation.</p>
+
+      <!-- Card 2: Deep Navy Signature Surface -->
+      <div class="col-lg-4 scroll-reveal delay-2">
+        <div class="cs-trio-card cs-trio-navy">
+          <div class="cs-trio-ic" style="background:rgba(255,255,255,.14);color:#5BA8D4;"><i class="fas fa-cubes"></i></div>
+          <h3 style="font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;">Tech + Operations + Workforce</h3>
+          <p style="font-size:13.8px;color:rgba(255,255,255,.82);line-height:1.65;margin:0;">One integrated partner uniting custom software pods, 24/7 BPO operations, manpower supply, and managed payroll.</p>
+          <ul class="cs-trio-list">
+            <li>Dedicated software, cloud, QA &amp; SAP Basis teams</li>
+            <li>50-state US title search &amp; HIPAA healthcare RCM pods</li>
+            <li>48–72h staff augmentation across every business domain</li>
+            <li>Full PF, ESIC, PT, TDS &amp; statutory payroll execution</li>
+          </ul>
         </div>
       </div>
-      <!-- Pillar 3 -->
-      <div class="col-md-6 col-lg-3 scroll-reveal delay-3">
-        <div class="tilt-card-3d" style="background:var(--bg-light);border:1px solid var(--border-light);border-radius:20px;padding:32px 24px;height:100%;transition:var(--transition);" data-depth="0.04">
-          <div style="width:56px;height:56px;border-radius:14px;background:rgba(91,168,212,.1);color:#5BA8D4;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;"><i class="fas fa-cogs"></i></div>
-          <h4 style="font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:10px;">Business Process Automation</h4>
-          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;">Eliminating operational bottlenecks with Intelligent Document Processing (IDP), Robotic Process Automation (RPA), and automated enterprise workflows.</p>
-        </div>
-      </div>
-      <!-- Pillar 4 -->
-      <div class="col-md-6 col-lg-3 scroll-reveal delay-4">
-        <div class="tilt-card-3d" style="background:var(--bg-light);border:1px solid var(--border-light);border-radius:20px;padding:32px 24px;height:100%;transition:var(--transition);" data-depth="0.05">
-          <div style="width:56px;height:56px;border-radius:14px;background:rgba(16,185,129,.1);color:#10b981;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px;"><i class="fas fa-rocket"></i></div>
-          <h4 style="font-size:18px;font-weight:800;color:var(--text-dark);margin-bottom:10px;">Digital Transformation</h4>
-          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;">Accelerating enterprise modernization through custom cloud applications, SAP/ERP integrations, predictive analytics, and marketing technology.</p>
+
+      <!-- Card 3: Bold Crimson Accent Surface -->
+      <div class="col-lg-4 scroll-reveal delay-3">
+        <div class="cs-trio-card cs-trio-crimson">
+          <div class="cs-trio-ic" style="background:rgba(255,255,255,.16);color:#fff;"><i class="fas fa-shield-alt"></i></div>
+          <h3 style="font-size:20px;font-weight:700;color:#fff;margin-bottom:8px;">Enterprise Compliance &amp; ROI</h3>
+          <p style="font-size:13.8px;color:rgba(255,255,255,.9);line-height:1.65;margin:0;">CMMI Level 3 process discipline and zero-trust security controls engineered for measurable cost &amp; speed gains.</p>
+          <ul class="cs-trio-list">
+            <li>ISO 27001:2013 &amp; HIPAA audited VDI infrastructure</li>
+            <li>Up to 60% operational cost optimization vs. in-house</li>
+            <li>Maker-checker dual validation with daily SLA KPIs</li>
+            <li>24/7 multi-shift coverage across Pune &amp; Bengaluru</li>
+          </ul>
         </div>
       </div>
     </div>
