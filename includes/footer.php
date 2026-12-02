@@ -56,171 +56,156 @@ $prefix = $prefix ?? './';
   </div>
 </div>
 
-<!-- ═══════ MAIN FOOTER ═══════ -->
-<footer class="footer">
-  <div class="container">
-    <div class="row gy-5">
+<!-- ═══════ MAIN FOOTER (CAPESTART-INSPIRED ARCHITECTURE + VORTEXSOFT WATERMARK) ═══════ -->
+<footer id="vsFooter" role="contentinfo" class="cs-footer">
+  <div class="cs-footer-bg" aria-hidden="true">
+    <div class="cs-footer-grid-l"></div>
+    <div class="cs-footer-mark">vortexsoft</div>
+  </div>
 
+  <div class="cs-footer-inner">
+    <div class="cs-footer-top">
       <!-- Col 1: Brand & Credentials -->
-      <div class="col-lg-3 col-md-6 scroll-reveal">
-        <a href="<?= $prefix ?>index.php">
+      <div class="f-brand scroll-reveal">
+        <a class="f-logo" href="<?= $prefix ?>index.php" aria-label="Vortexsoft Innovations Home">
           <picture>
             <source srcset="<?= $prefix ?>logo-footer.webp?v=20261008" type="image/webp">
-            <img src="<?= $prefix ?>logo-footer.png?v=20261008" alt="Vortexsoft Innovations Private Limited" class="footer-logo" width="200" height="55" loading="lazy" decoding="async">
+            <img src="<?= $prefix ?>logo-footer.png?v=20261008" alt="Vortexsoft Innovations Private Limited" width="200" height="55" loading="lazy" decoding="async">
           </picture>
         </a>
-
-        <p class="footer-desc" style="color:#e2e8f0 !important;font-size:14px;line-height:1.75;margin-bottom:18px;">
-          <strong style="color:#ffffff !important;font-weight:700;">Vortexsoft Innovations Private Limited</strong>
-          <span style="color:#cbd5e1 !important;">is a CMMI Level 3 appraised, ISO 27001:2013 certified, and HIPAA-compliant global technology, AI solutions, and specialized business process outsourcing partner serving enterprises worldwide.</span>
+        <p class="f-blurb">
+          Engineering Intelligent Enterprises &amp; Scaling Global Operations across AI, Software, BPO, Manpower Supply &amp; Managed Payroll.
         </p>
-        <div class="d-flex gap-2 flex-wrap mt-2 mb-3" style="font-size:11px;color:#f8fafc;font-weight:600;">
-          <span style="background:rgba(255,255,255,0.1);color:#ffffff;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);"><i class="fas fa-certificate text-warning me-1"></i> CMMI Level 3</span>
-          <span style="background:rgba(255,255,255,0.1);color:#ffffff;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);"><i class="fas fa-shield-alt text-success me-1"></i> ISO 27001</span>
-          <span style="background:rgba(255,255,255,0.1);color:#ffffff;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);"><i class="fas fa-user-md text-info me-1"></i> HIPAA</span>
-          <span style="background:rgba(255,255,255,0.1);color:#ffffff;padding:4px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.16);"><i class="fas fa-award text-warning me-1"></i> Startup India</span>
-        </div>
-        <div class="footer-social">
-          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);"><i class="fab fa-facebook-f" style="color:#fff;"></i></a>
-          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);"><i class="fab fa-instagram" style="color:#fff;"></i></a>
-          <a href="<?= SOCIAL_LINKEDIN ?>" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" style="background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);"><i class="fab fa-linkedin-in" style="color:#fff;"></i></a>
+        <div class="f-cert-row">
+          <span class="f-cert-pill">CMMI Level 3</span>
+          <span class="f-cert-pill">ISO 27001</span>
+          <span class="f-cert-pill">HIPAA Compliant</span>
+          <span class="f-cert-pill">Startup India</span>
         </div>
       </div>
 
-      <!-- Col 2: Company & Resources -->
-      <div class="col-lg-2 col-md-4 col-6 scroll-reveal" style="transition-delay:0.1s">
-        <h6 class="footer-title">Company</h6>
-        <ul class="footer-links">
-          <li><a href="<?= $prefix ?>about.php">About Us</a></li>
-          <li><a href="<?= $prefix ?>about.php#leadership">Leadership</a></li>
-          <li><a href="<?= $prefix ?>contact.php#locations">Our Locations</a></li>
-          <li><a href="<?= $prefix ?>careers.php">Careers</a></li>
-          <li><a href="<?= $prefix ?>blog.php">Insights &amp; Blog</a></li>
-          <li><a href="<?= $prefix ?>faq.php">FAQs</a></li>
-          <li><a href="<?= $prefix ?>contact.php">Contact Us</a></li>
+      <!-- Col 2: Quick Links -->
+      <div class="f-col scroll-reveal">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a class="f-link" href="<?= $prefix ?>about.php">About Us</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>careers.php">Careers (30+ Roles)</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>blog.php">Insights &amp; Blog</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>faq.php">FAQs</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>contact.php">Contact Us</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>privacy.php">Privacy Policy</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>terms.php">Terms &amp; Conditions</a></li>
         </ul>
       </div>
 
-      <!-- Col 3: Services -->
-      <div class="col-lg-2 col-md-4 col-6 scroll-reveal" style="transition-delay:0.15s">
-        <h6 class="footer-title">Services</h6>
-        <ul class="footer-links">
-          <li><a href="<?= $prefix ?>software-solutions/index.php">IT &amp; Software</a></li>
-          <li><a href="<?= $prefix ?>health-care-services/index.php">Healthcare RCM</a></li>
-          <li><a href="<?= $prefix ?>publishing-services/index.php">Digital Publishing</a></li>
-          <li><a href="<?= $prefix ?>title-settlement/index.php">Real Estate &amp; Title</a></li>
-          <li><a href="<?= $prefix ?>data-annotation-services/index.php">AI &amp; Data Annotation</a></li>
-          <li><a href="<?= $prefix ?>accounting-services/index.php">Accounting Services</a></li>
-          <li><a href="<?= $prefix ?>manpower-payroll-services/index.php">Staffing &amp; Payroll</a></li>
+      <!-- Col 3: Offerings -->
+      <div class="f-col scroll-reveal">
+        <h4>Offerings</h4>
+        <ul>
+          <li><a class="f-link" href="<?= $prefix ?>software-solutions/index.php">IT, Cloud &amp; Software</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>data-annotation-services/index.php">AI &amp; Data Annotation</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>health-care-services/index.php">Healthcare BPO &amp; RCM</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>title-settlement/index.php">US Title &amp; Real Estate</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>manpower-payroll-services/index.php">Manpower &amp; Staffing</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>payroll-processing-services/index.php">Managed Payroll Services</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>publishing-services/index.php">STM Publishing &amp; XML</a></li>
+          <li><a class="f-link" href="<?= $prefix ?>service.php#how-we-implement">How We Implement</a></li>
         </ul>
       </div>
 
-      <!-- Col 4: Products -->
-      <div class="col-lg-2 col-md-4 col-6 scroll-reveal" style="transition-delay:0.2s">
-        <h6 class="footer-title">Platforms</h6>
-        <ul class="footer-links">
-          <li><a href="<?= $prefix ?>index.php#ai-products" style="color:#ff8585 !important;font-weight:600;"><i class="fas fa-microchip me-1"></i> vortexsofthrms</a></li>
-          <li><a href="<?= $prefix ?>index.php#ai-products">vortexHire</a></li>
-          <li><a href="<?= $prefix ?>index.php#ai-products">vortexKonnect</a></li>
-          <li><a href="<?= $prefix ?>index.php#ai-products">Vortexreach</a></li>
-          <li><a href="<?= $prefix ?>index.php#ai-products">vortexsoftpublishing</a></li>
-          <li><a href="<?= $prefix ?>service.php#ai-automation">All AI Solutions</a></li>
+      <!-- Col 4: Connect With Us -->
+      <div class="f-col scroll-reveal">
+        <h4>Connect With Us</h4>
+        <ul>
+          <li><a class="f-link" href="mailto:support@vortexsoftinnovations.com">support@vortexsoftinnovations.com</a></li>
+          <li><a class="f-link" href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>"><?= PHONE_INDIA ?> <small style="opacity:.7;">(Primary)</small></a></li>
+          <li><a class="f-link" href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>"><?= PHONE_LANDLINE ?> <small style="opacity:.7;">(Landline)</small></a></li>
+          <li><a class="f-link" href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>"><?= PHONE_HR ?> <small style="opacity:.7;">(HR &amp; Careers)</small></a></li>
         </ul>
-      </div>
 
-      <!-- Col 5: Contact & Offices -->
-      <div class="col-lg-3 col-md-8 col-12 scroll-reveal" style="transition-delay:0.25s">
-        <h6 class="footer-title">Global Offices</h6>
-        <!-- Highlighted Pune HQ -->
-        <div class="footer-contact-item" style="background:rgba(227,30,37,0.10);padding:8px 12px;border-radius:8px;border:1px solid rgba(227,30,37,0.25);margin-bottom:10px;">
-          <i class="fas fa-building" style="color:#ff6b6b;flex-shrink:0;margin-top:3px;font-size:14px;"></i>
-          <span>
-            <a href="https://share.google/XKt2SVYsKfiNqrVGx" target="_blank" rel="noopener noreferrer" style="color:#fff;font-weight:700;display:block;text-decoration:none;font-size:13px;">
-              <span class="badge me-1" style="background:#E31E25;color:#fff;font-size:9px;padding:2px 6px;">HEAD OFFICE</span> Pune HQ <i class="fas fa-external-link-alt" style="font-size:9px;opacity:0.8;"></i>
-            </a>
-            <small style="color:#cbd5e1;font-size:12px;">502, 4th Flr, Dangat Patil Empire, Vadgaon Budruk, Pune 411041</small>
-          </span>
-        </div>
-        <!-- Secondary Bengaluru Branch -->
-        <div class="footer-contact-item" style="margin-bottom:8px;">
-          <i class="fas fa-map-marker-alt" style="color:#5BA8D4;flex-shrink:0;margin-top:3px;font-size:13px;"></i>
-          <span>
-            <strong style="color:#ffffff;font-size:12.5px;display:block;">Bengaluru Branch</strong>
-            <small style="color:#cbd5e1;font-size:12px;">No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068</small>
-          </span>
-        </div>
-        <!-- USA Office -->
-        <div class="footer-contact-item" style="margin-bottom:8px;">
-          <i class="fas fa-globe-americas" style="color:#5BA8D4;flex-shrink:0;margin-top:3px;font-size:13px;"></i>
-          <span>
-            <strong style="color:#ffffff;font-size:12.5px;display:block;">USA Corporate Office</strong>
-            <small style="color:#cbd5e1;font-size:12px;">30 N Gould St Ste 100, Sheridan, WY 82801, USA</small>
-          </span>
-        </div>
-        <div class="footer-contact-item mt-2">
-          <i class="fas fa-envelope" style="color:#E31E25;font-size:13px;"></i>
-          <span><a href="mailto:support@vortexsoftinnovations.com" style="color:#ffffff;font-weight:600;font-size:13px;">support@vortexsoftinnovations.com</a></span>
-        </div>
-        <div class="footer-contact-item">
-          <i class="fas fa-phone-alt" style="color:#E31E25;font-size:13px;"></i>
-          <span><a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" style="color:#ffffff;font-weight:600;font-size:13px;"><?= PHONE_INDIA ?></a> <small style="color:#94a3b8;font-size:11px;">(Primary)</small></span>
-        </div>
-        <div class="footer-contact-item">
-          <i class="fas fa-phone-square-alt" style="color:#5BA8D4;font-size:13px;"></i>
-          <span><a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" style="color:#ffffff;font-weight:600;font-size:13px;"><?= PHONE_LANDLINE ?></a> <small style="color:#94a3b8;font-size:11px;">(Landline)</small></span>
-        </div>
-        <div class="footer-contact-item">
-          <i class="fas fa-user-tie" style="color:#10b981;font-size:13px;"></i>
-          <span><a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" style="color:#ffffff;font-weight:600;font-size:13px;"><?= PHONE_HR ?></a> <small style="color:#94a3b8;font-size:11px;">(HR &amp; Careers)</small></span>
+        <div class="f-social">
+          <a href="<?= SOCIAL_LINKEDIN ?>" target="_blank" rel="noopener noreferrer" aria-label="Vortexsoft on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="<?= SOCIAL_INSTAGRAM ?>" target="_blank" rel="noopener noreferrer" aria-label="Vortexsoft on Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="<?= SOCIAL_FACEBOOK ?>" target="_blank" rel="noopener noreferrer" aria-label="Vortexsoft on Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="<?= SOCIAL_WHATSAPP_SERVICES ?>" target="_blank" rel="noopener noreferrer" aria-label="Vortexsoft on WhatsApp"><i class="fab fa-whatsapp"></i></a>
         </div>
 
-        <!-- Newsletter Form -->
+        <!-- Compact Newsletter Form -->
         <div class="mt-3">
           <form id="newsletter-form" class="d-flex gap-2" onsubmit="submitNewsletter(event)">
-            <input type="email" name="email" id="nl-email" class="form-control form-control-sm" placeholder="Your business email" required style="background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.15);color:#fff;border-radius:6px;font-size:12px;">
-            <button type="submit" class="btn btn-sm" style="background:#252B83;color:#fff;border-radius:6px;padding:6px 14px;white-space:nowrap;font-size:12px;font-weight:600;">Subscribe</button>
+            <input type="email" name="email" id="nl-email" class="form-control form-control-sm" placeholder="Your business email" required style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff;border-radius:999px;font-size:12px;padding:6px 14px;">
+            <button type="submit" class="btn btn-sm" style="background:#CC2228;color:#fff;border-radius:999px;padding:6px 14px;white-space:nowrap;font-size:12px;font-weight:600;">Subscribe</button>
           </form>
           <div id="nl-msg" class="mt-2" style="font-size:12px;display:none;"></div>
         </div>
       </div>
 
-    </div><!-- /.row -->
-  </div><!-- /.container -->
+      <!-- Col 5: Address -->
+      <div class="f-col scroll-reveal">
+        <h4>Address</h4>
+        <b style="margin-bottom:6px;display:block;font-size:12px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.08em;">Headquarters</b>
+        <ul style="margin-bottom:14px;">
+          <li>
+            <div class="f-addr">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <a href="https://share.google/XKt2SVYsKfiNqrVGx" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+                  <b>Pune, India <i class="fas fa-external-link-alt" style="font-size:9px;opacity:.7;color:#5BA8D4;"></i></b>
+                </a>
+                <span>502, 4th Floor, Dangat Patil Empire,<br>Vadgaon Budruk, Pune 411041</span>
+              </div>
+            </div>
+          </li>
+        </ul>
 
-  <!-- ═══════ SEO GOOGLE SITELINKS & DEEP CRAWL HUB (20 TABS) ═══════ -->
-  <div class="footer-sitelinks-bar py-3" style="border-top:1px solid rgba(255,255,255,0.08);background:rgba(0,0,0,0.25);">
-    <div class="container">
-      <nav aria-label="Quick Sitelinks Navigation" class="d-flex flex-wrap align-items-center justify-content-center gap-2 text-center" style="font-size:12px;">
-        <span class="text-white-50 me-2 fw-bold text-uppercase" style="letter-spacing:1px;font-size:11px;"><i class="fas fa-sitemap text-warning me-1"></i> Core Sitelinks:</span>
-        <a href="<?= $prefix ?>index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Home</a>
-        <a href="<?= $prefix ?>careers.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2"><i class="fas fa-briefcase text-success me-1"></i> Careers (30+ Openings)</a>
-        <a href="<?= $prefix ?>service.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Services &amp; BPM</a>
-        <a href="<?= $prefix ?>title-settlement/index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2"><i class="fas fa-crown text-warning me-1"></i> US Title Search (50 States)</a>
-        <a href="<?= $prefix ?>health-care-services/index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Healthcare RCM</a>
-        <a href="<?= $prefix ?>software-solutions/index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">AI &amp; Software Dev</a>
-        <a href="<?= $prefix ?>data-annotation-services/index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">AI Data Annotation</a>
-        <a href="<?= $prefix ?>publishing-services/index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Publishing &amp; XML</a>
-        <a href="<?= $prefix ?>real-estate-services/index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Real Estate BPM</a>
-        <a href="<?= $prefix ?>accounting-services/index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Accounting &amp; Tax</a>
-        <a href="<?= $prefix ?>manpower-payroll-services/index.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Staffing &amp; Payroll</a>
-        <a href="<?= $prefix ?>about.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">About Vortexsoft</a>
-        <a href="<?= $prefix ?>about.php#certifications" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2"><i class="fas fa-shield-alt text-info me-1"></i> ISO 27001 &amp; CMMI L3</a>
-        <a href="<?= $prefix ?>contact.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Pune HQ &amp; Bengaluru Hub</a>
-        <a href="<?= $prefix ?>faq.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">FAQs</a>
-        <a href="<?= $prefix ?>blog.php" class="badge bg-dark text-light border border-secondary text-decoration-none py-2 px-2">Industry Blog</a>
-      </nav>
+        <b style="margin-bottom:6px;display:block;font-size:12px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.08em;">Delivery Centers</b>
+        <ul>
+          <li>
+            <div class="f-addr">
+              <i class="fas fa-map-marker-alt" style="color:#5BA8D4;"></i>
+              <div>
+                <b>Bengaluru, India</b>
+                <span>No.125, Ranganath Complex, Madiwala,<br>HSR Layout, Bengaluru 560068</span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="f-addr">
+              <i class="fas fa-globe-americas" style="color:#5BA8D4;"></i>
+              <div>
+                <b>Sheridan, WY, USA</b>
+                <span>30 N Gould St Ste 100,<br>Sheridan, WY 82801</span>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
 
-  <div class="footer-bottom">
-    <div class="container">
-      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-        <p style="color:#cbd5e1 !important;font-size:13.5px;margin:0;">Copyright &copy; <?= date('Y') ?> Vortexsoft Innovations Private Limited. All rights reserved.</p>
-        <p style="margin:0;display:flex;gap:20px;flex-wrap:wrap;">
-          <a href="<?= $prefix ?>faq.php" style="color:#ffffff !important;font-size:13.5px;text-decoration:none;font-weight:600;">FAQ</a>
-          <a href="<?= $prefix ?>privacy.php" style="color:#ffffff !important;font-size:13.5px;text-decoration:none;font-weight:600;">Privacy Policy</a>
-          <a href="<?= $prefix ?>terms.php" style="color:#ffffff !important;font-size:13.5px;text-decoration:none;font-weight:600;">Terms &amp; Conditions</a>
-        </p>
+    <!-- Clean SEO Deep-Crawl Sitelinks Strip -->
+    <nav aria-label="Quick Sitelinks Navigation" class="cs-footer-sitelinks">
+      <a href="<?= $prefix ?>index.php">Home</a>
+      <a href="<?= $prefix ?>service.php">All 75+ Services</a>
+      <a href="<?= $prefix ?>service.php#staff-augmentation">Staff Augmentation (All Domains)</a>
+      <a href="<?= $prefix ?>manpower-payroll-services/index.php">Manpower Supply</a>
+      <a href="<?= $prefix ?>payroll-processing-services/index.php">Payroll Services</a>
+      <a href="<?= $prefix ?>title-settlement/index.php">US Title Search (50 States)</a>
+      <a href="<?= $prefix ?>health-care-services/index.php">Healthcare RCM</a>
+      <a href="<?= $prefix ?>software-solutions/index.php">Custom Software</a>
+      <a href="<?= $prefix ?>data-annotation-services/index.php">AI Data Annotation</a>
+      <a href="<?= $prefix ?>publishing-services/index.php">Publishing &amp; XML</a>
+      <a href="<?= $prefix ?>accounting-services/index.php">Accounting &amp; Tax</a>
+      <a href="<?= $prefix ?>careers.php">Careers</a>
+    </nav>
+
+    <div class="cs-footer-divider"></div>
+
+    <div class="cs-footer-bottom">
+      <p>&copy; <?= date('Y') ?> Vortexsoft Innovations Private Limited. All rights reserved.</p>
+      <div class="cs-footer-bottom-links">
+        <a href="<?= $prefix ?>faq.php">FAQ</a>
+        <a href="<?= $prefix ?>privacy.php">Privacy Policy</a>
+        <a href="<?= $prefix ?>terms.php">Terms &amp; Conditions</a>
       </div>
     </div>
   </div>

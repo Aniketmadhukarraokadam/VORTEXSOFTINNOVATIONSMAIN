@@ -663,7 +663,7 @@ function nav_active(string $page, string $path): string {
 
     <!-- CSS -->
     <link rel="stylesheet" href="<?= $prefix ?>assets/vendor/bootstrap.min.css">
-    <link rel="stylesheet" href="<?= $prefix ?>assets/vortex-app.min.css?v=20261204">
+    <link rel="stylesheet" href="<?= $prefix ?>assets/vortex-app.min.css?v=20261205">
     <link rel="stylesheet" href="<?= $prefix ?>assets/vendor/fontawesome/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="<?= $prefix ?>assets/vendor/fontawesome/all.min.css"></noscript>
     <style>@media (prefers-reduced-motion: reduce) { .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right { opacity: 1 !important; transform: none !important; transition: none !important; } }</style>
