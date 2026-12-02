@@ -663,7 +663,7 @@ function nav_active(string $page, string $path): string {
 
     <!-- CSS -->
     <link rel="stylesheet" href="<?= $prefix ?>assets/vendor/bootstrap.min.css">
-    <link rel="stylesheet" href="<?= $prefix ?>assets/vortex-app.min.css?v=20261202">
+    <link rel="stylesheet" href="<?= $prefix ?>assets/vortex-app.min.css?v=20261203">
     <link rel="stylesheet" href="<?= $prefix ?>assets/vendor/fontawesome/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="<?= $prefix ?>assets/vendor/fontawesome/all.min.css"></noscript>
     <style>@media (prefers-reduced-motion: reduce) { .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right { opacity: 1 !important; transform: none !important; transition: none !important; } }</style>
@@ -784,87 +784,87 @@ function nav_active(string $page, string $path): string {
           <a class="nav-link <?= nav_active('home', $current_path) ?>" href="<?= $prefix ?>index.php">Home</a>
         </li>
 
-        <!-- 2. Services (Architectural Mega Menu) -->
-        <li class="nav-item dropdown">
+        <!-- 2. Services (Architectural 5-Pillar Mega Menu) -->
+        <li class="nav-item dropdown services-mega-parent">
           <a class="nav-link dropdown-toggle <?= nav_active('service', $current_path) ?>" href="<?= $prefix ?>service.php"
              id="servicesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
             Services <i class="fas fa-chevron-down nav-chevron"></i>
           </a>
           <div class="dropdown-menu smart-services-menu" aria-labelledby="servicesDropdown">
             <div class="mega-menu-wrapper">
-              <!-- Pillar 1: AI & Engineering -->
+              <!-- Pillar 1: IT, AI & Cloud Engineering -->
               <div>
-                <div class="mega-col-header"><i class="fas fa-microchip"></i> AI &amp; Engineering</div>
+                <div class="mega-col-header"><i class="fas fa-microchip"></i> IT, AI &amp; Cloud</div>
                 <a class="mega-item" href="<?= $prefix ?>software-solutions/index.php">
                   <span class="mega-item-icon"><i class="fas fa-code"></i></span>
                   <div>
-                    <div class="mega-item-title">Custom Software Engineering</div>
-                    <div class="mega-item-desc">Enterprise web, cloud &amp; microservices</div>
+                    <div class="mega-item-title">Custom Software &amp; Portals</div>
+                    <div class="mega-item-desc">Enterprise web, ERP, CRM &amp; APIs</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>service.php#ai-automation">
                   <span class="mega-item-icon"><i class="fas fa-robot"></i></span>
                   <div>
-                    <div class="mega-item-title">AI &amp; Machine Learning</div>
-                    <div class="mega-item-desc">Generative AI, LLMs &amp; automation</div>
+                    <div class="mega-item-title">AI &amp; Workflow Automation</div>
+                    <div class="mega-item-desc">LLMs, IDP/OCR &amp; RPA pipelines</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>data-annotation-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-tags"></i></span>
                   <div>
-                    <div class="mega-item-title">Data Annotation &amp; Vision</div>
-                    <div class="mega-item-desc">Bounding box, LiDAR &amp; NLP datasets</div>
+                    <div class="mega-item-title">AI Data Annotation</div>
+                    <div class="mega-item-desc">Vision, LiDAR, RLHF &amp; NLP data</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>development-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-cloud"></i></span>
                   <div>
-                    <div class="mega-item-title">Cloud &amp; DevOps Pods</div>
-                    <div class="mega-item-desc">AWS, Kubernetes &amp; CI/CD pipelines</div>
+                    <div class="mega-item-title">Cloud, DevOps &amp; SAP</div>
+                    <div class="mega-item-desc">AWS, Linux/Windows &amp; CI/CD pods</div>
                   </div>
                 </a>
               </div>
 
-              <!-- Pillar 2: Healthcare & RCM -->
+              <!-- Pillar 2: Healthcare RCM -->
               <div>
                 <div class="mega-col-header"><i class="fas fa-heartbeat"></i> Healthcare BPO</div>
                 <a class="mega-item" href="<?= $prefix ?>health-care-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-sync-alt"></i></span>
                   <div>
                     <div class="mega-item-title">Revenue Cycle Management</div>
-                    <div class="mega-item-desc">End-to-end hospital &amp; clinic RCM</div>
+                    <div class="mega-item-desc">HIPAA-compliant end-to-end RCM</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>medical-coding-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-file-medical"></i></span>
                   <div>
                     <div class="mega-item-title">Medical Coding (ICD-10/CPT)</div>
-                    <div class="mega-item-desc">CPC-certified chart auditing</div>
+                    <div class="mega-item-desc">AAPC/AHIMA certified chart coding</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>medical-billing-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-file-invoice-dollar"></i></span>
                   <div>
-                    <div class="mega-item-title">Medical Billing &amp; Posting</div>
-                    <div class="mega-item-desc">Claims scrubbing &amp; electronic filing</div>
+                    <div class="mega-item-title">Medical Billing &amp; Claims</div>
+                    <div class="mega-item-desc">Charge entry, scrubbing &amp; posting</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>denial-management-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-shield-alt"></i></span>
                   <div>
                     <div class="mega-item-title">Denial &amp; AR Recovery</div>
-                    <div class="mega-item-desc">Payer appeals &amp; cash acceleration</div>
+                    <div class="mega-item-desc">Payer follow-up &amp; claims appeals</div>
                   </div>
                 </a>
               </div>
 
-              <!-- Pillar 3: Mortgage & Title BPM -->
+              <!-- Pillar 3: Real Estate & Title -->
               <div>
                 <div class="mega-col-header"><i class="fas fa-landmark"></i> Mortgage &amp; Title</div>
                 <a class="mega-item" href="<?= $prefix ?>title-settlement/index.php">
                   <span class="mega-item-icon"><i class="fas fa-search-location"></i></span>
                   <div>
-                    <div class="mega-item-title">40-Year Title Search</div>
+                    <div class="mega-item-title">40-Year US Title Search</div>
                     <div class="mega-item-desc">Deed chains, liens &amp; tax research</div>
                   </div>
                 </a>
@@ -872,67 +872,107 @@ function nav_active(string $page, string $path): string {
                   <span class="mega-item-icon"><i class="fas fa-file-signature"></i></span>
                   <div>
                     <div class="mega-item-title">Mortgage &amp; Escrow Support</div>
-                    <div class="mega-item-desc">TRID closing packages &amp; disclosures</div>
+                    <div class="mega-item-desc">Closing disclosures &amp; pre-audit</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>lease-abstraction-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-scroll"></i></span>
                   <div>
                     <div class="mega-item-title">Commercial Lease Abstraction</div>
-                    <div class="mega-item-desc">Yardi &amp; MRI clause extraction</div>
+                    <div class="mega-item-desc">Yardi &amp; MRI lease abstraction</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>cam-audit-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-calculator"></i></span>
                   <div>
-                    <div class="mega-item-title">CAM Audit &amp; Accounting</div>
-                    <div class="mega-item-desc">Reconciliation &amp; tenant escalations</div>
+                    <div class="mega-item-title">CAM Audit &amp; Property Acc.</div>
+                    <div class="mega-item-desc">Reconciliation &amp; escalations</div>
                   </div>
                 </a>
               </div>
 
-              <!-- Pillar 4: Publishing & Enterprise BPO -->
+              <!-- Pillar 4: Manpower, Payroll & Staff Augmentation -->
+              <div>
+                <div class="mega-col-header"><i class="fas fa-users-cog"></i> Manpower &amp; Payroll</div>
+                <a class="mega-item" href="<?= $prefix ?>manpower-payroll-services/index.php">
+                  <span class="mega-item-icon"><i class="fas fa-users"></i></span>
+                  <div>
+                    <div class="mega-item-title">Manpower Supply &amp; Staffing</div>
+                    <div class="mega-item-desc">Pan-India contract &amp; technical staff</div>
+                  </div>
+                </a>
+                <a class="mega-item" href="<?= $prefix ?>payroll-processing-services/index.php">
+                  <span class="mega-item-icon"><i class="fas fa-money-check-alt"></i></span>
+                  <div>
+                    <div class="mega-item-title">Managed Payroll Services</div>
+                    <div class="mega-item-desc">Salary runs, PF, ESIC, PT &amp; TDS</div>
+                  </div>
+                </a>
+                <a class="mega-item" href="<?= $prefix ?>service.php#staff-augmentation">
+                  <span class="mega-item-icon"><i class="fas fa-user-tie"></i></span>
+                  <div>
+                    <div class="mega-item-title">Staff Augmentation (All Domains)</div>
+                    <div class="mega-item-desc">48–72h FTE &amp; pod deployment</div>
+                  </div>
+                </a>
+                <a class="mega-item" href="<?= $prefix ?>service.php#hrms">
+                  <span class="mega-item-icon"><i class="fas fa-laptop"></i></span>
+                  <div>
+                    <div class="mega-item-title">vortexsofthrms Platform</div>
+                    <div class="mega-item-desc">AI payroll &amp; biometric HRMS</div>
+                  </div>
+                </a>
+              </div>
+
+              <!-- Pillar 5: Publishing, Finance & Operations -->
               <div>
                 <div class="mega-col-header"><i class="fas fa-book-open"></i> Publishing &amp; BPO</div>
                 <a class="mega-item" href="<?= $prefix ?>publishing-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-book"></i></span>
                   <div>
                     <div class="mega-item-title">STM Publishing &amp; Prepress</div>
-                    <div class="mega-item-desc">JATS/BITS XML &amp; InDesign layouts</div>
+                    <div class="mega-item-desc">JATS/BITS XML &amp; ePUB3 layouts</div>
                   </div>
                 </a>
                 <a class="mega-item" href="<?= $prefix ?>document-accessibility-services/index.php">
                   <span class="mega-item-icon"><i class="fas fa-universal-access"></i></span>
                   <div>
-                    <div class="mega-item-title">Document Accessibility</div>
-                    <div class="mega-item-desc">PDF/UA, Section 508 &amp; WCAG 2.1</div>
+                    <div class="mega-item-title">PDF &amp; WCAG Accessibility</div>
+                    <div class="mega-item-desc">PDF/UA, Section 508 &amp; alt-text</div>
                   </div>
                 </a>
-                <a class="mega-item" href="<?= $prefix ?>manpower-payroll-services/index.php">
-                  <span class="mega-item-icon"><i class="fas fa-users"></i></span>
+                <a class="mega-item" href="<?= $prefix ?>accounting-services/index.php">
+                  <span class="mega-item-icon"><i class="fas fa-balance-scale"></i></span>
                   <div>
-                    <div class="mega-item-title">Manpower Supply &amp; Staffing</div>
-                    <div class="mega-item-desc">Staff augmentation across all domains</div>
+                    <div class="mega-item-title">Accounting &amp; Tax BPO</div>
+                    <div class="mega-item-desc">AP/AR, ledger &amp; audit support</div>
                   </div>
                 </a>
-                <a class="mega-item" href="<?= $prefix ?>payroll-processing-services/index.php">
-                  <span class="mega-item-icon"><i class="fas fa-money-check-alt"></i></span>
+                <a class="mega-item" href="<?= $prefix ?>logistics-services/index.php">
+                  <span class="mega-item-icon"><i class="fas fa-truck"></i></span>
                   <div>
-                    <div class="mega-item-title">Payroll &amp; Statutory Compliance</div>
-                    <div class="mega-item-desc">PF, ESIC, TDS filings &amp; salary processing</div>
+                    <div class="mega-item-title">Logistics &amp; S1000D Manuals</div>
+                    <div class="mega-item-desc">Freight ops &amp; technical authoring</div>
                   </div>
                 </a>
               </div>
+            </div>
 
-              <!-- Pillar 5: Spotlight Card -->
-              <div class="mega-spotlight-card">
-                <div>
-                  <span class="mega-spotlight-badge"><i class="fas fa-certificate"></i> ISO 27001 Certified</span>
-                  <div class="mega-spotlight-title">Enterprise-Grade Global Delivery</div>
-                  <div class="mega-spotlight-text">Over 200+ mission-critical platforms and multi-shift BPM operations delivered with 99.8% SLA compliance.</div>
-                </div>
+            <!-- Full-Width Action Spotlight Bar -->
+            <div class="mega-spotlight-bar">
+              <div class="d-flex align-items-center flex-wrap gap-2">
+                <span class="mega-spotlight-badge"><i class="fas fa-certificate"></i> ISO 27001 &bull; CMMI L3 &bull; HIPAA</span>
+                <span style="font-size:12.5px;color:#e2e8f0;font-weight:500;">75+ Enterprise IT, AI, BPO, Manpower &amp; Payroll Services &bull; 99.8% SLA Accuracy</span>
+              </div>
+              <div class="d-flex align-items-center gap-2 flex-wrap">
+                <a href="<?= $prefix ?>service.php#how-we-implement" class="mega-spotlight-btn-alt">
+                  <i class="fas fa-cogs"></i> <span>How We Implement</span>
+                </a>
+                <a href="<?= $prefix ?>service.php#all-domains-workforce" class="mega-spotlight-btn-alt">
+                  <i class="fas fa-users"></i> <span>All-Domain Staffing</span>
+                </a>
                 <a href="<?= $prefix ?>service.php" class="mega-spotlight-btn">
-                  <span>Explore All 65+ Services</span>
+                  <span>All Services Directory</span>
                   <i class="fas fa-arrow-right"></i>
                 </a>
               </div>
