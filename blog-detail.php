@@ -65,91 +65,86 @@ if (!$post && !empty($slug) && isset($staticArticles[$slug])) {
     $post = $staticArticles[$slug];
 }
 
-// Final fallback: if no slug specified or not found, pick first static article
+// Final fallback: if no slug specified, pick first static article; unknown slug returns true 404
 if (!$post) {
     if (!empty($slug)) {
-        // Redirect to blog directory if slug truly does not exist
-        header('Location: /blog.php');
+        require __DIR__ . '/404.php';
         exit;
     }
     $firstKey = array_key_first($staticArticles);
     $post = $staticArticles[$firstKey];
 }
 
-$page_title    = (!empty($post['meta_title']) ? $post['meta_title'] : $post['title']) . ' | Vortexsoft Innovations';
-$page_desc     = !empty($post['meta_desc']) ? $post['meta_desc'] : $post['excerpt'];
-$canonical_url = SITE_URL . '/blog/' . htmlspecialchars($post['slug']) . '.php';
-$reading_time  = max(1, (int)ceil(str_word_count(strip_tags($post['content'])) / 220));
-$page_keywords = (!empty($post['meta_keywords']) ? $post['meta_keywords'] : $post['category'] . ', ' . $post['title'] . ', Vortexsoft blog, IT outsourcing, BPO insights');
+$page_title         = (!empty($post['meta_title']) ? $post['meta_title'] : $post['title']) . ' | Vortexsoft Innovations';
+$page_desc          = !empty($post['meta_desc']) ? $post['meta_desc'] : $post['excerpt'];
+$canonical_url      = SITE_URL . '/blog/' . rawurlencode($post['slug']) . '.php';
+$word_count         = max(1, str_word_count(strip_tags($post['content'])));
+$reading_time       = max(1, (int)ceil($word_count / 220));
+$page_keywords      = (!empty($post['meta_keywords']) ? $post['meta_keywords'] : $post['category'] . ', ' . $post['title'] . ', Vortexsoft blog, IT outsourcing, BPO insights');
+$og_type            = 'article';
+$pub_iso            = date('c', strtotime($post['published_at'] ?? 'now'));
+$mod_iso            = date('c', strtotime($post['updated_at'] ?? $post['published_at'] ?? 'now'));
+$page_modified_time = $mod_iso;
+$page_breadcrumbs   = [
+    ['name' => 'Insights & Blog', 'url' => SITE_URL . '/blog.php'],
+    ['name' => $post['title'], 'url' => $canonical_url],
+];
+$article_meta_tags  = '<meta property="article:published_time" content="' . htmlspecialchars($pub_iso) . '">' . "\n"
+                    . '    <meta property="article:modified_time" content="' . htmlspecialchars($mod_iso) . '">' . "\n"
+                    . '    <meta property="article:section" content="' . htmlspecialchars($post['category'] ?? 'Technology') . '">';
 
 // Compute OpenGraph image
 $og_image = !empty($post['cover_image'])
     ? (str_starts_with($post['cover_image'], 'http') ? $post['cover_image'] : SITE_URL . $post['cover_image'])
-    : SITE_URL . '/logo-header.png';
+    : SITE_URL . '/assets/images/vortexsoft-share-banner.png';
+
+$blog_schema_graph = [
+    [
+        '@type' => 'BlogPosting',
+        '@id' => $canonical_url . '#article',
+        'isPartOf' => ['@id' => SITE_URL . '/#website'],
+        'headline' => $post['title'],
+        'description' => $post['excerpt'] ?? $page_desc,
+        'url' => $canonical_url,
+        'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $canonical_url . '#webpage'],
+        'datePublished' => $pub_iso,
+        'dateModified' => $mod_iso,
+        'wordCount' => $word_count,
+        'timeRequired' => 'PT' . $reading_time . 'M',
+        'inLanguage' => 'en-US',
+        'image' => $og_image,
+        'author' => [
+            '@type' => 'Organization',
+            '@id' => SITE_URL . '/#corporation',
+            'name' => 'Vortexsoft Innovations Private Limited',
+            'url' => SITE_URL . '/'
+        ],
+        'publisher' => ['@id' => SITE_URL . '/#corporation'],
+        'articleSection' => $post['category'] ?? 'Technology',
+        'keywords' => $post['tags'] ?? 'Vortexsoft Innovations, AI, BPO, IT Outsourcing'
+    ]
+];
+if (!empty($post['faqs']) && is_array($post['faqs'])) {
+    $faq_entities = [];
+    foreach ($post['faqs'] as $f) {
+        $faq_entities[] = [
+            '@type' => 'Question',
+            'name' => $f['q'],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']]
+        ];
+    }
+    $blog_schema_graph[] = [
+        '@type' => 'FAQPage',
+        '@id' => $canonical_url . '#faq',
+        'mainEntity' => $faq_entities
+    ];
+}
+$extra_head = '<script type="application/ld+json">' . json_encode(['@context' => 'https://schema.org', '@graph' => $blog_schema_graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "</script>\n";
 
 $is_subfolder = str_contains($_SERVER['REQUEST_URI'] ?? '', '/blog/');
 $prefix = $is_subfolder ? '../' : './';
 require_once __DIR__ . '/includes/header.php';
 ?>
-
-<!-- Schema.org BlogPosting & Organization JSON-LD -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "BlogPosting",
-      "@id": "<?= $canonical_url ?>#article",
-      "isPartOf": {
-        "@type": "WebSite",
-        "@id": "<?= SITE_URL ?>/#website",
-        "name": "Vortexsoft Innovations Private Limited",
-        "url": "<?= SITE_URL ?>"
-      },
-      "headline": "<?= addslashes($post['title']) ?>",
-      "description": "<?= addslashes($post['excerpt'] ?? '') ?>",
-      "url": "<?= $canonical_url ?>",
-      "mainEntityOfPage": "<?= $canonical_url ?>",
-      "datePublished": "<?= date('c', strtotime($post['published_at'] ?? 'now')) ?>",
-      "dateModified": "<?= date('c', strtotime($post['updated_at'] ?? $post['published_at'] ?? 'now')) ?>",
-      "inLanguage": "en-US",
-      "image": "<?= $og_image ?>",
-      "author": {
-        "@type": "Organization",
-        "name": "Vortexsoft Innovations Private Limited",
-        "url": "<?= SITE_URL ?>"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Vortexsoft Innovations Private Limited",
-        "url": "<?= SITE_URL ?>",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "<?= SITE_URL ?>/logo-header.png"
-        }
-      },
-      "articleSection": "<?= addslashes($post['category'] ?? 'Technology') ?>",
-      "keywords": "<?= addslashes($post['tags'] ?? 'Vortexsoft Innovations, AI, BPO, IT Outsourcing') ?>"
-    }<?php if (!empty($post['faqs'])): ?>,
-    {
-      "@type": "FAQPage",
-      "@id": "<?= $canonical_url ?>#faq",
-      "mainEntity": [
-        <?php foreach ($post['faqs'] as $idx => $f): ?>
-        {
-          "@type": "Question",
-          "name": "<?= addslashes($f['q']) ?>",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "<?= addslashes($f['a']) ?>"
-          }
-        }<?= $idx < count($post['faqs']) - 1 ? ',' : '' ?>
-        <?php endforeach; ?>
-      ]
-    }<?php endif; ?>
-  ]
-}
-</script>
 
 <style>
 .article-header{padding:48px 0 36px;background:linear-gradient(135deg,#080B1A 0%,#1C2280 100%);color:#fff;position:relative}
@@ -217,7 +212,7 @@ require_once __DIR__ . '/includes/header.php';
       <div class="col-lg-8">
         <article class="bg-white p-4 p-md-5 rounded-4 border" style="border-color:#e8ecff!important;">
           <?php if (!empty($post['cover_image'])): ?>
-            <img src="<?= htmlspecialchars($post['cover_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>" class="article-hero-banner" decoding="async" fetchpriority="high">
+            <img src="<?= htmlspecialchars($post['cover_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>" class="article-hero-banner" width="900" height="460" decoding="async" fetchpriority="high">
           <?php endif; ?>
 
           <!-- Share Bar (Top) -->
@@ -302,9 +297,9 @@ require_once __DIR__ . '/includes/header.php';
               if ($otherSlug === ($post['slug'] ?? '')) continue;
               if (++$otherCount > 4) break;
             ?>
-            <a href="blog-detail.php?slug=<?= htmlspecialchars($otherPost['slug']) ?>" class="text-decoration-none" style="display:flex;gap:12px;align-items:flex-start;">
+            <a href="/blog/<?= urlencode($otherPost['slug']) ?>.php" class="text-decoration-none" style="display:flex;gap:12px;align-items:flex-start;">
               <?php if (!empty($otherPost['cover_image'])): ?>
-                <img src="<?= htmlspecialchars($otherPost['cover_image']) ?>" alt="<?= htmlspecialchars($otherPost['title']) ?>" loading="lazy" decoding="async" style="width:68px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+                <img src="<?= htmlspecialchars($otherPost['cover_image']) ?>" alt="<?= htmlspecialchars($otherPost['title']) ?>" width="68" height="52" loading="lazy" decoding="async" style="width:68px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">
               <?php endif; ?>
               <div>
                 <span style="font-size:11px;font-weight:700;color:#CC2228;text-transform:uppercase;"><?= htmlspecialchars($otherPost['category']) ?></span>

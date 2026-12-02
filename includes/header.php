@@ -25,7 +25,31 @@ if (empty($canonical_url) || str_contains($canonical_url, 'vortexsoftinnovations
 } else {
     $canonical_url = preg_replace('/^https?:\/\/(www\.)?vortexsoftinnovations\.(in|com)/i', PRIMARY_COM_URL, $canonical_url);
 }
-$og_image = $og_image ?? (PRIMARY_COM_URL . '/assets/images/vortexsoft-share-banner.png');
+$og_image      = $og_image ?? (PRIMARY_COM_URL . '/assets/images/vortexsoft-share-banner.png');
+$og_type       = $og_type ?? 'website';
+$omit_canonical = !empty($omit_canonical);
+$robots_meta   = $robots_meta ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+$mod_ts        = !empty($page_modified_time) ? strtotime($page_modified_time) : time();
+$mod_date      = date('Y-m-d', $mod_ts);
+$mod_iso       = date('c', $mod_ts);
+
+$bc_items = [['name' => 'Home', 'url' => SITE_URL . '/']];
+if (!empty($page_breadcrumbs) && is_array($page_breadcrumbs)) {
+    foreach ($page_breadcrumbs as $bc) {
+        if (!empty($bc['name']) && !empty($bc['url'])) {
+            $bc_items[] = ['name' => $bc['name'], 'url' => $bc['url']];
+        }
+    }
+} elseif (!$omit_canonical && $current_path !== '/' && $current_path !== '') {
+    $short_name = trim(str_replace(
+        [' — Vortexsoft Innovations Private Limited', ' | Vortexsoft Innovations Private Limited', ' — Vortexsoft', ' | Vortexsoft Innovations', ' | Vortexsoft', ' - Vortexsoft Innovations Private Limited'],
+        '',
+        $page_title
+    ));
+    if ($short_name !== '') {
+        $bc_items[] = ['name' => $short_name, 'url' => $canonical_url];
+    }
+}
 
 $sys_ga4_id      = function_exists('get_system_setting') ? get_system_setting('ga4_measurement_id') : '';
 $sys_gtm_id      = function_exists('get_system_setting') ? get_system_setting('gtm_container_id') : '';
@@ -44,6 +68,7 @@ function nav_active(string $page, string $path): string {
 <head>
     <meta charset="UTF-8">
     <link rel="preload" href="<?= $prefix ?>logo-header.webp?v=20261008" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="<?= $prefix ?>assets/fonts/poppins/poppins-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= $prefix ?>assets/fonts/inter/inter-400.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="<?= $prefix ?>assets/fonts/inter/inter-600.woff2" as="font" type="font/woff2" crossorigin>
     <?php if (!empty($sys_ga4_id) || !empty($sys_gtm_id)): ?>
@@ -111,10 +136,10 @@ function nav_active(string $page, string $path): string {
     <meta name="category" content="Information Technology &amp; Business Process Outsourcing">
 
     <!-- Search Engine Crawler Directives -->
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, notranslate">
-    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-    <meta name="googlebot-news" content="index, follow">
-    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="robots" content="<?= htmlspecialchars($robots_meta) ?>">
+    <meta name="googlebot" content="<?= htmlspecialchars($robots_meta) ?>">
+    <meta name="googlebot-news" content="<?= $omit_canonical ? 'noindex, follow' : 'index, follow' ?>">
+    <meta name="bingbot" content="<?= htmlspecialchars($robots_meta) ?>">
     <meta name="slurp" content="index, follow">
     <meta name="duckduckbot" content="index, follow">
     <meta name="baiduspider" content="index, follow">
@@ -135,14 +160,16 @@ function nav_active(string $page, string $path): string {
     <meta name="keywords" content="<?= htmlspecialchars($page_keywords) ?>">
     <meta name="news_keywords" content="Vortexsoft Innovations, Vortexsoft, AI outsourcing India, Healthcare RCM, Medical Coding, Data Annotation, IT Services Pune Bengaluru, VortexEXHO, vortexsofthrms, Lease Abstraction, S1000D XML, US Title Search">
 
+    <?php if (!$omit_canonical): ?>
     <!-- Canonical & Alternate Multi-Region URLs (Consolidated to Global .com) -->
     <link rel="canonical" href="<?= htmlspecialchars($canonical_url) ?>">
-    <link rel="alternate" hreflang="en-IN" href="<?= htmlspecialchars($com_url) ?>">
-    <link rel="alternate" hreflang="en-US" href="<?= htmlspecialchars($com_url) ?>">
-    <link rel="alternate" hreflang="en-GB" href="<?= htmlspecialchars($com_url) ?>">
-    <link rel="alternate" hreflang="en-AU" href="<?= htmlspecialchars($com_url) ?>">
-    <link rel="alternate" hreflang="en-CA" href="<?= htmlspecialchars($com_url) ?>">
-    <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars($com_url) ?>">
+    <link rel="alternate" hreflang="en-IN" href="<?= htmlspecialchars($canonical_url) ?>">
+    <link rel="alternate" hreflang="en-US" href="<?= htmlspecialchars($canonical_url) ?>">
+    <link rel="alternate" hreflang="en-GB" href="<?= htmlspecialchars($canonical_url) ?>">
+    <link rel="alternate" hreflang="en-AU" href="<?= htmlspecialchars($canonical_url) ?>">
+    <link rel="alternate" hreflang="en-CA" href="<?= htmlspecialchars($canonical_url) ?>">
+    <link rel="alternate" hreflang="x-default" href="<?= htmlspecialchars($canonical_url) ?>">
+    <?php endif; ?>
 
     <!-- Dublin Core (DC) Semantic Metadata for Enterprise & Research Discovery -->
     <meta name="DC.title" content="<?= htmlspecialchars($page_title) ?>">
@@ -151,13 +178,13 @@ function nav_active(string $page, string $path): string {
     <meta name="DC.description" content="<?= htmlspecialchars($page_desc) ?>">
     <meta name="DC.publisher" content="Vortexsoft Innovations Private Limited">
     <meta name="DC.contributor" content="Vortexsoft Innovations Private Limited">
-    <meta name="DC.date" scheme="W3CDTF" content="2026-10-29">
+    <meta name="DC.date" scheme="W3CDTF" content="<?= htmlspecialchars($mod_date) ?>">
     <meta name="DC.type" scheme="DCMIType" content="InteractiveResource">
     <meta name="DC.format" scheme="IMT" content="text/html">
     <meta name="DC.identifier" scheme="URI" content="<?= htmlspecialchars($canonical_url) ?>">
     <meta name="DC.language" scheme="ISO639-1" content="en">
     <meta name="DC.coverage" content="Worldwide">
-    <meta name="DC.rights" content="Copyright © 2026 Vortexsoft Innovations Private Limited. All Rights Reserved.">
+    <meta name="DC.rights" content="Copyright © <?= date('Y') ?> Vortexsoft Innovations Private Limited. All Rights Reserved.">
 
     <!-- GEO & Local Business Coordinates (Pune Global HQ & Bengaluru Tech Hub) -->
     <meta name="geo.region" content="IN-MH">
@@ -166,7 +193,7 @@ function nav_active(string $page, string $path): string {
     <meta name="ICBM" content="18.4792, 73.8329">
 
     <!-- OpenGraph (Facebook, LinkedIn, Pinterest, WhatsApp, Slack, Teams) -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="<?= htmlspecialchars($og_type) ?>">
     <meta property="og:site_name" content="Vortexsoft Innovations Private Limited">
     <meta property="og:locale" content="en_IN">
     <meta property="og:locale:alternate" content="en_US">
@@ -181,7 +208,8 @@ function nav_active(string $page, string $path): string {
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:alt" content="Vortexsoft Innovations Private Limited — Global AI, IT &amp; BPO Partner">
-    <meta property="og:updated_time" content="2026-10-29T12:00:00+05:30">
+    <meta property="og:updated_time" content="<?= htmlspecialchars($mod_iso) ?>">
+    <?php if (!empty($article_meta_tags)) echo $article_meta_tags; ?>
     <meta property="article:publisher" content="https://www.linkedin.com/company/vortexsoft-innovations-private-limited/">
     <meta property="business:contact_data:street_address" content="502, 4th Floor, Dangat Patil Empire, Kudale Baug, Vadgaon Budruk">
     <meta property="business:contact_data:locality" content="Pune">
@@ -228,10 +256,12 @@ function nav_active(string $page, string $path): string {
 {
 "@type": "WebSite",
 "@id": "<?= SITE_URL ?>/#website",
-"url": "<?= SITE_URL ?>",
+"url": "<?= SITE_URL ?>/",
 "name": "Vortexsoft Innovations Private Limited",
 "alternateName": ["Vortexsoft", "Vortex Soft", "Vortex Innovations", "Vortex", "Vertex"],
 "description": "Global AI, IT Outsourcing & BPO Services — Healthcare RCM, Data Annotation, Software Engineering",
+"inLanguage": "en-US",
+"publisher": {"@id": "<?= SITE_URL ?>/#corporation"},
 "potentialAction": {
 "@type": "SearchAction",
 "target": {
@@ -243,19 +273,16 @@ function nav_active(string $page, string $path): string {
 },
 {
 "@type": "BreadcrumbList",
+"@id": "<?= htmlspecialchars($canonical_url) ?>#breadcrumb",
 "itemListElement": [
+<?php foreach ($bc_items as $bc_idx => $bc_row): ?>
 {
 "@type": "ListItem",
-"position": 1,
-"name": "Home",
-"item": "<?= SITE_URL ?>/"
-},
-{
-"@type": "ListItem",
-"position": 2,
-"name": "<?= htmlspecialchars(str_replace([' — Vortexsoft Innovations Private Limited', ' — Vortexsoft', ' - Vortexsoft Innovations Private Limited'], '', $page_title)) ?>",
-"item": "<?= htmlspecialchars($canonical_url) ?>"
-}
+"position": <?= $bc_idx + 1 ?>,
+"name": <?= json_encode($bc_row['name'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
+"item": <?= json_encode($bc_row['url'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>
+}<?= $bc_idx < count($bc_items) - 1 ? ',' : '' ?>
+<?php endforeach; ?>
 ]
 },
 {
@@ -342,9 +369,14 @@ function nav_active(string $page, string $path): string {
 "name": "Vortexsoft Innovations Private Limited",
 "legalName": "Vortexsoft Innovations Pvt. Ltd.",
 "alternateName": ["Vortexsoft", "Vortex Soft", "Vortex Innovations", "Vortex", "Vertex", "Vortex Group"],
-"url": "<?= SITE_URL ?>",
-"logo": "<?= SITE_URL ?>/logo-header.png",
-"image": "<?= SITE_URL ?>/logo-header.png",
+"url": "<?= SITE_URL ?>/",
+"logo": {
+"@type": "ImageObject",
+"url": "<?= SITE_URL ?>/logo-header.png",
+"width": 220,
+"height": 64
+},
+"image": "<?= SITE_URL ?>/assets/images/vortexsoft-share-banner.png",
 "foundingDate": "2020",
 "numberOfEmployees": {
 "@type": "QuantitativeValue",
@@ -596,7 +628,13 @@ function nav_active(string $page, string $path): string {
 "@type": "WebPage",
 "@id": "<?= htmlspecialchars($canonical_url) ?>#webpage",
 "url": "<?= htmlspecialchars($canonical_url) ?>",
-"name": "<?= htmlspecialchars($page_title) ?>",
+"name": <?= json_encode($page_title, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
+"description": <?= json_encode($page_desc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?>,
+"inLanguage": "en-US",
+"dateModified": "<?= htmlspecialchars($mod_iso) ?>",
+"isPartOf": {"@id": "<?= SITE_URL ?>/#website"},
+"about": {"@id": "<?= SITE_URL ?>/#corporation"},
+"breadcrumb": {"@id": "<?= htmlspecialchars($canonical_url) ?>#breadcrumb"},
 "speakable": {
 "@type": "SpeakableSpecification",
 "cssSelector": [".geo-fact-block", ".hero-title", ".section-subtitle", ".section-title"]
@@ -625,7 +663,7 @@ function nav_active(string $page, string $path): string {
 
     <!-- CSS -->
     <link rel="stylesheet" href="<?= $prefix ?>assets/vendor/bootstrap.min.css">
-    <link rel="stylesheet" href="<?= $prefix ?>assets/vortex-app.min.css?v=20261201">
+    <link rel="stylesheet" href="<?= $prefix ?>assets/vortex-app.min.css?v=20261202">
     <link rel="stylesheet" href="<?= $prefix ?>assets/vendor/fontawesome/all.min.css" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="<?= $prefix ?>assets/vendor/fontawesome/all.min.css"></noscript>
     <style>@media (prefers-reduced-motion: reduce) { .scroll-reveal, .scroll-reveal-left, .scroll-reveal-right { opacity: 1 !important; transform: none !important; transition: none !important; } }</style>

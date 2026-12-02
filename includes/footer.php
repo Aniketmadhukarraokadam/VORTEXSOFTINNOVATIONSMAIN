@@ -374,7 +374,7 @@ document.addEventListener('click', function(e) {
 
 <!-- Scripts -->
 <script defer src="<?= $prefix ?>assets/vendor/bootstrap.bundle.min.js"></script>
-<script defer src="<?= $prefix ?>assets/vortex-app.min.js?v=20261201"></script>
+<script defer src="<?= $prefix ?>assets/vortex-app.min.js?v=20261202"></script>
 <script>
 // ── Newsletter Submission ───────────────────────────────────
 function submitNewsletter(e) {

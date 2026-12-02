@@ -86,8 +86,8 @@ $services_schema = [
         ]
     ]
 ];
-$extra_head = '<script type="application/ld+json">' . "\n" .
-    json_encode($services_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n" .
+$extra_head = '<script type="application/ld+json">' .
+    json_encode($services_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) .
     '</script>' . "\n";
 
 require_once __DIR__ . '/includes/header.php';

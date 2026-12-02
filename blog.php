@@ -168,7 +168,7 @@ require_once __DIR__ . '/includes/header.php';
           <div class="col-md-6 scroll-reveal" style="transition-delay:<?= ($i%2)*0.1 ?>s">
             <div class="blog-card d-flex flex-column">
               <?php if ($post['cover_image']): ?>
-                <img src="<?= htmlspecialchars($post['cover_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>" class="card-img" loading="lazy" decoding="async">
+                <img src="<?= htmlspecialchars($post['cover_image']) ?>" alt="<?= htmlspecialchars($post['title']) ?>" class="card-img" width="640" height="360" loading="lazy" decoding="async">
               <?php else: ?>
                 <div class="card-img-placeholder" style="background:<?= $bg ?>"><i class="fas <?= $icon ?>" style="color:#1C2280;opacity:.4;"></i></div>
               <?php endif; ?>
@@ -181,7 +181,7 @@ require_once __DIR__ . '/includes/header.php';
                   <span><i class="far fa-calendar-alt"></i> <?= date('d M Y', strtotime($post['published_at'])) ?></span>
                   <span><i class="fas fa-eye"></i> <?= number_format($post['views']) ?> views</span>
                 </div>
-                <a href="blog-detail.php?slug=<?= htmlspecialchars($post['slug']) ?>" class="read-more">Read Article <i class="fas fa-arrow-right"></i></a>
+                <a href="/blog/<?= urlencode($post['slug']) ?>.php" class="read-more">Read Article <i class="fas fa-arrow-right"></i></a>
               </div>
             </div>
           </div>

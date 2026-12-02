@@ -852,26 +852,26 @@ $careers_faq_schema = [
 
 // Combine Google for Jobs and FAQPage into $extra_head JSON-LD script tag
 if ($shared_job) {
+    $page_breadcrumbs = [
+        ['name' => 'Careers & Job Openings', 'url' => SITE_URL . '/careers.php'],
+        ['name' => $shared_job['title'], 'url' => $canonical_url],
+    ];
     $matched_posting = null;
-    $other_postings = [];
     foreach ($job_postings_schema as $p) {
         if ($p['url'] === $canonical_url) {
             $matched_posting = $p;
-        } else {
-            $other_postings[] = $p;
+            break;
         }
     }
-    if ($matched_posting) {
-        $schema_graph = array_merge([$matched_posting], $other_postings, [$careers_faq_schema]);
-    } else {
-        $schema_graph = array_merge($job_postings_schema, [$careers_faq_schema]);
-    }
+    $schema_graph = $matched_posting
+        ? [$matched_posting, $careers_faq_schema]
+        : array_merge($job_postings_schema, [$careers_faq_schema]);
 } else {
     $schema_graph = array_merge($job_postings_schema, [$careers_faq_schema]);
 }
 
-$extra_head = '<script type="application/ld+json">' . "\n" .
-    json_encode(['@context' => 'https://schema.org', '@graph' => $schema_graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) . "\n" .
+$extra_head = '<script type="application/ld+json">' .
+    json_encode(['@context' => 'https://schema.org', '@graph' => $schema_graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) .
     '</script>' . "\n";
 
 $og_image = 'https://www.vortexsoftinnovations.com/assets/images/vortexsoft-careers-share.png?v=20261027';

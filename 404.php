@@ -4,10 +4,12 @@
  */
 
 http_response_code(404);
-$page_title    = '404 – Page Not Found | Vortexsoft Innovations Private Limited';
-$page_desc     = 'The page you are looking for does not exist or has been moved.';
-$canonical_url = 'https://www.vortexsoftinnovations.com/';
-$prefix        = '/';
+$page_title     = '404 – Page Not Found | Vortexsoft Innovations Private Limited';
+$page_desc      = 'The page you are looking for does not exist or has been moved.';
+$omit_canonical = true;
+$robots_meta    = 'noindex, follow';
+$canonical_url  = 'https://www.vortexsoftinnovations.com/404.php';
+$prefix         = '/';
 
 require_once __DIR__ . '/config/constants.php';
 require_once __DIR__ . '/includes/header.php';
