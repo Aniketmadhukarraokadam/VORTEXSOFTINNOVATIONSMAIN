@@ -60,7 +60,7 @@ $prefix = $prefix ?? './';
 <footer id="vsFooter" role="contentinfo" class="cs-footer">
   <div class="cs-footer-bg" aria-hidden="true">
     <div class="cs-footer-grid-l"></div>
-    <div class="cs-footer-mark">vortexsoft</div>
+    <div class="cs-footer-mark">vortexsoft Group</div>
   </div>
 
   <div class="cs-footer-inner">

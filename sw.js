@@ -1,7 +1,7 @@
-/* Vortexsoft Innovations Private Limited — Fast Service Worker v19 */
-const CACHE = 'vortexsoft-v19';
+/* Vortexsoft Innovations Private Limited — Fast Service Worker v20 */
+const CACHE = 'vortexsoft-v20';
 const SHELL = [
-  '/assets/vortex-app.min.css?v=20261205',
+  '/assets/vortex-app.min.css?v=20261206',
   '/assets/vortex-app.min.js?v=20261202',
   '/assets/vendor/bootstrap.min.css',
   '/assets/fonts/poppins/poppins-700.woff2',
