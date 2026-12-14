@@ -208,7 +208,19 @@ require_once __DIR__ . '/includes/header.php';
           </div>
         </div>
 
-        <!-- #3 USA Office -->
+        <!-- #3 Philippines Office -->
+        <div style="background:var(--bg-light,#f0f2ff);border-radius:16px;padding:20px 24px;margin-bottom:16px;border:1px solid var(--border-light,#dde2f5);display:flex;gap:18px;align-items:flex-start;">
+          <div style="font-size:28px;flex-shrink:0;margin-top:2px;">🇵🇭</div>
+          <div style="flex:1;">
+            <h6 style="font-family:'Poppins',sans-serif;font-weight:700;color:#475569;margin-bottom:4px;">Philippines Office (Quezon City)</h6>
+            <p style="font-size:13px;color:#64748b;margin-bottom:8px;">Neopolitan Business Park, Lot 11 Block 2, Novaliches, Quezon City, Metro Manila, Philippines</p>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="https://www.google.com/maps/search/?api=1&query=Neopolitan+Business+Park+Lot+11+Block+2+Novaliches+Quezon+City+Metro+Manila+Philippines" target="_blank" rel="noopener noreferrer" style="font-size:12px;font-weight:600;color:#64748b;text-decoration:none;"><i class="fas fa-directions me-1"></i>Directions</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- #4 USA Office -->
         <div style="background:var(--bg-light,#f0f2ff);border-radius:16px;padding:20px 24px;margin-bottom:16px;border:1px solid var(--border-light,#dde2f5);display:flex;gap:18px;align-items:flex-start;">
           <div style="font-size:28px;flex-shrink:0;margin-top:2px;">🇺🇸</div>
           <div style="flex:1;">

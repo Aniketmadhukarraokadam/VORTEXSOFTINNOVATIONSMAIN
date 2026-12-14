@@ -171,6 +171,15 @@ $prefix = $prefix ?? './';
           </li>
           <li>
             <div class="f-addr">
+              <i class="fas fa-globe-asia" style="color:#5BA8D4;"></i>
+              <div>
+                <b>Quezon City, Philippines</b>
+                <span>Neopolitan Business Park, Lot 11 Block 2,<br>Novaliches, Quezon City, Metro Manila</span>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="f-addr">
               <i class="fas fa-globe-americas" style="color:#5BA8D4;"></i>
               <div>
                 <b>Sheridan, WY, USA</b>

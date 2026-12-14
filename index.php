@@ -1544,7 +1544,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <!-- Hub Cards -->
     <div class="row g-4 mb-5">
       <!-- Pune HQ -->
-      <div class="col-lg-4 col-md-6 scroll-reveal delay-1">
+      <div class="col-lg-3 col-md-6 scroll-reveal delay-1">
         <div class="card h-100 border-0 p-4" style="background:var(--bg-light);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,0.03);transition:var(--transition);" class="hover-lift">
           <div class="d-flex align-items-center mb-3">
             <div style="width:48px;height:48px;border-radius:12px;background:rgba(28,34,128,0.1);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:22px;" class="me-3">
@@ -1559,15 +1559,15 @@ document.addEventListener('DOMContentLoaded', function() {
             Our primary executive governance, enterprise architecture, full-scale RCM operations, and publishing lifecycle production center.
           </p>
           <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--text-dark);">
-            <li class="py-1"><i class="fas fa-map-marker-alt text-primary me-2"></i> Dhankawadi / Katraj Core Operations Corridor, Pune, MH 411043</li>
+            <li class="py-1"><i class="fas fa-map-marker-alt text-primary me-2"></i> 502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune 411041</li>
             <li class="py-1"><i class="fas fa-user-shield text-success me-2"></i> Clean-room facility, biometric access control &amp; 24/7 CCTV</li>
-            <li class="py-1"><i class="fas fa-users-cog text-info me-2"></i> 100+ production pods for RCM, XML, GIS &amp; back-office delivery</li>
+            <li class="py-1"><i class="fas fa-users-cog text-info me-2"></i> 100+ production pods for RCM, XML, Title &amp; back-office delivery</li>
           </ul>
         </div>
       </div>
 
       <!-- Bengaluru Hub -->
-      <div class="col-lg-4 col-md-6 scroll-reveal delay-2">
+      <div class="col-lg-3 col-md-6 scroll-reveal delay-2">
         <div class="card h-100 border-0 p-4" style="background:var(--bg-light);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,0.03);transition:var(--transition);" class="hover-lift">
           <div class="d-flex align-items-center mb-3">
             <div style="width:48px;height:48px;border-radius:12px;background:rgba(91,168,212,0.15);color:#0284c7;display:flex;align-items:center;justify-content:center;font-size:22px;" class="me-3">
@@ -1582,15 +1582,38 @@ document.addEventListener('DOMContentLoaded', function() {
             The technological engine powering proprietary AI platforms (Vortexreach, vortexKonnect), 3D LiDAR annotation, and autonomous agents.
           </p>
           <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--text-dark);">
-            <li class="py-1"><i class="fas fa-map-marker-alt text-primary me-2"></i> Outer Ring Road Tech Corridor, Bengaluru, KA 560103</li>
+            <li class="py-1"><i class="fas fa-map-marker-alt text-primary me-2"></i> No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068</li>
             <li class="py-1"><i class="fas fa-brain text-purple me-2" style="color:#8b5cf6;"></i> Specialized computer vision &amp; RLHF data engineering pods</li>
             <li class="py-1"><i class="fas fa-bolt text-warning me-2"></i> Redundant gigabit fiber backbones &amp; hybrid cloud infrastructure</li>
           </ul>
         </div>
       </div>
 
+      <!-- Philippines Delivery Hub -->
+      <div class="col-lg-3 col-md-6 scroll-reveal delay-2">
+        <div class="card h-100 border-0 p-4" style="background:var(--bg-light);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,0.03);transition:var(--transition);" class="hover-lift">
+          <div class="d-flex align-items-center mb-3">
+            <div style="width:48px;height:48px;border-radius:12px;background:rgba(16,185,129,0.12);color:#059669;display:flex;align-items:center;justify-content:center;font-size:22px;" class="me-3">
+              <i class="fas fa-globe-asia"></i>
+            </div>
+            <div>
+              <span class="badge bg-success px-2 py-1" style="font-size:10px;text-transform:uppercase;">APAC Operations Hub</span>
+              <h4 style="font-size:18px;font-weight:800;color:var(--text-dark);margin:2px 0 0;">Philippines Delivery Hub</h4>
+            </div>
+          </div>
+          <p style="font-size:13.5px;color:var(--text-muted);line-height:1.7;margin-bottom:15px;">
+            Southeast Asia delivery node supporting multilingual customer operations, healthcare/finance back-office teams, and APAC workforce scaling.
+          </p>
+          <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--text-dark);">
+            <li class="py-1"><i class="fas fa-map-marker-alt text-success me-2"></i> Neopolitan Business Park, Lot 11 Block 2, Novaliches, Quezon City, Metro Manila, Philippines</li>
+            <li class="py-1"><i class="fas fa-headset text-primary me-2"></i> 24/7 voice, non-voice &amp; bilingual support pods</li>
+            <li class="py-1"><i class="fas fa-users text-info me-2"></i> Seamless time-zone coverage across APAC &amp; North America</li>
+          </ul>
+        </div>
+      </div>
+
       <!-- USA Office -->
-      <div class="col-lg-4 col-md-6 scroll-reveal delay-3">
+      <div class="col-lg-3 col-md-6 scroll-reveal delay-3">
         <div class="card h-100 border-0 p-4" style="background:var(--bg-light);border-radius:20px;box-shadow:0 8px 24px rgba(0,0,0,0.03);transition:var(--transition);" class="hover-lift">
           <div class="d-flex align-items-center mb-3">
             <div style="width:48px;height:48px;border-radius:12px;background:rgba(204,34,40,0.1);color:#CC2228;display:flex;align-items:center;justify-content:center;font-size:22px;" class="me-3">
@@ -1605,7 +1628,7 @@ document.addEventListener('DOMContentLoaded', function() {
             Direct corporate presence facilitating seamless US commercial contracts, NDA enforcement, vendor billing, and client relationship management.
           </p>
           <ul style="list-style:none;padding:0;margin:0;font-size:12.5px;color:var(--text-dark);">
-            <li class="py-1"><i class="fas fa-map-marker-alt text-primary me-2"></i> 30 N Gould St Ste R, Sheridan, WY 82801, United States</li>
+            <li class="py-1"><i class="fas fa-map-marker-alt text-primary me-2"></i> 30 N Gould St Ste 100, Sheridan, WY 82801, United States</li>
             <li class="py-1"><i class="fas fa-file-contract text-danger me-2"></i> US-domiciled MSA/SLA contracts &amp; ACH/Wire payment settlement</li>
             <li class="py-1"><i class="fas fa-clock text-primary me-2"></i> Real-time overlap with Eastern, Central, and Pacific time zones</li>
           </ul>

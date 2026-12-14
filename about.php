@@ -164,7 +164,7 @@ require_once __DIR__ . '/includes/header.php';
 
     <div class="row g-4">
       <!-- Pune HQ -->
-      <div class="col-lg-4 scroll-reveal" style="transition-delay:.1s">
+      <div class="col-md-6 col-lg-3 scroll-reveal" style="transition-delay:.1s">
         <div class="hub-card primary-hub">
           <div class="d-flex align-items-center justify-content-between mb-3">
             <span class="badge" style="background:#CC2228;color:#fff;font-size:11px;padding:6px 12px;font-weight:700;">PRIMARY HEADQUARTERS</span>
@@ -184,7 +184,7 @@ require_once __DIR__ . '/includes/header.php';
       </div>
 
       <!-- Bengaluru Office -->
-      <div class="col-lg-4 scroll-reveal" style="transition-delay:.2s">
+      <div class="col-md-6 col-lg-3 scroll-reveal" style="transition-delay:.2s">
         <div class="hub-card">
           <div class="d-flex align-items-center justify-content-between mb-3">
             <span class="badge" style="background:#1C2280;color:#fff;font-size:11px;padding:6px 12px;font-weight:600;">BRANCH OFFICE</span>
@@ -203,8 +203,28 @@ require_once __DIR__ . '/includes/header.php';
         </div>
       </div>
 
+      <!-- Philippines Office -->
+      <div class="col-md-6 col-lg-3 scroll-reveal" style="transition-delay:.25s">
+        <div class="hub-card">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <span class="badge" style="background:#0f766e;color:#fff;font-size:11px;padding:6px 12px;font-weight:600;">APAC DELIVERY HUB</span>
+            <span style="font-size:28px;">🇵🇭</span>
+          </div>
+          <h4 style="font-family:'Poppins',sans-serif;font-weight:800;color:#1e293b;margin-bottom:8px;">Philippines Office (Quezon City)</h4>
+          <p style="font-size:13.5px;color:#475569;margin-bottom:16px;line-height:1.6;">
+            <strong>Address:</strong> Neopolitan Business Park, Lot 11 Block 2, Novaliches, Quezon City, Metro Manila, Philippines
+          </p>
+          <p style="font-size:13px;color:#64748b;margin-bottom:20px;line-height:1.6;">
+            APAC operational delivery center supporting multilingual customer care, BPO workflows, and global workforce augmentation.
+          </p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Neopolitan+Business+Park+Lot+11+Block+2+Novaliches+Quezon+City+Metro+Manila+Philippines" target="_blank" class="btn btn-sm btn-outline-secondary" style="font-weight:600;padding:8px 18px;border-radius:8px;">
+            <i class="fas fa-directions me-1"></i> Get Directions
+          </a>
+        </div>
+      </div>
+
       <!-- USA Office -->
-      <div class="col-lg-4 scroll-reveal" style="transition-delay:.3s">
+      <div class="col-md-6 col-lg-3 scroll-reveal" style="transition-delay:.3s">
         <div class="hub-card">
           <div class="d-flex align-items-center justify-content-between mb-3">
             <span class="badge" style="background:#0284c7;color:#fff;font-size:11px;padding:6px 12px;font-weight:600;">INTERNATIONAL ENTITY</span>

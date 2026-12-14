@@ -342,7 +342,7 @@ $faqs = [
     'cat_label' => 'Compliance & SLAs',
     'badge_color' => 'success',
     'q'   => 'Where are Vortexsoft\'s corporate headquarters and global offices located?',
-    'a'   => 'Our global corporate headquarters is located at 502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune, Maharashtra 411041, India. Our primary technology and AI delivery center is at No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068, India. We also maintain a United States corporate desk at 30 N Gould St Ste 100, Sheridan, WY 82801, USA.'
+    'a'   => 'Our global corporate headquarters is located at 502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune, Maharashtra 411041, India. Our Bengaluru technology and AI delivery center is at No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068, India. Our Philippines delivery hub is located at Neopolitan Business Park, Lot 11 Block 2, Novaliches, Quezon City, Metro Manila, Philippines. We also maintain a United States corporate desk at 30 N Gould St Ste 100, Sheridan, WY 82801, USA.'
   ],
   [
     'cat' => 'compliance',

@@ -182,6 +182,7 @@ require_once __DIR__ . '/includes/header.php';
           <strong>Corporate Phone:</strong> <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" class="text-dark fw-bold"><?= PHONE_INDIA ?></a> &bull; <strong>Landline:</strong> <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="text-dark fw-bold"><?= PHONE_LANDLINE ?></a> &bull; <strong>HR Desk:</strong> <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="text-dark fw-bold"><?= PHONE_HR ?></a><br>
           <strong>Pune HQ:</strong> 502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune, Maharashtra 411041<br>
           <strong>Bengaluru Delivery Hub:</strong> No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068<br>
+          <strong>Philippines Office (Quezon City):</strong> Neopolitan Business Park, Lot 11 Block 2, Novaliches, Quezon City, Metro Manila, Philippines<br>
           <strong>USA Office:</strong> 30 N Gould St Ste 100, Sheridan, WY 82801, USA
         </div>
       </div>

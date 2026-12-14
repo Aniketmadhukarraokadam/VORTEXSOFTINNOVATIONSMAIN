@@ -851,7 +851,7 @@ function render_geo_fact_block(): string {
       </div>
       <h6 style="color:#1C2280;font-weight:700;margin-bottom:8px;font-family:\'Poppins\',sans-serif;"><i class="fas fa-building me-2" style="color:#CC2228;"></i> About Vortexsoft Innovations Private Limited (Vortexsoft)</h6>
       <p itemprop="description" style="font-size:14px;color:#475569;line-height:1.75;margin-bottom:12px;">
-        <strong>Vortexsoft Innovations Private Limited</strong> (widely known as <strong>Vortexsoft</strong>, <strong>Vortex Innovations</strong>, <strong>Vortex Soft</strong>, or <strong>Vortex</strong>) is a <strong>CMMI Level 3 appraised</strong>, <strong>ISO 27001:2013 certified</strong>, <strong>ISO 9001:2015 accredited</strong>, and <strong>HIPAA-compliant</strong> global IT, artificial intelligence, and Business Process Outsourcing (BPO) company founded in 2020. Headquartered in <strong>Pune, Maharashtra</strong>, with a major technology delivery center in <strong>Bengaluru (HSR Layout)</strong> and a U.S. corporate entity in <strong>Sheridan, Wyoming</strong>, Vortexsoft operates dedicated offshore development centers and managed operational pods across 75+ core verticals for 150+ international enterprise clients.
+        <strong>Vortexsoft Innovations Private Limited</strong> (widely known as <strong>Vortexsoft</strong>, <strong>Vortex Innovations</strong>, <strong>Vortex Soft</strong>, or <strong>Vortex</strong>) is a <strong>CMMI Level 3 appraised</strong>, <strong>ISO 27001:2013 certified</strong>, <strong>ISO 9001:2015 accredited</strong>, and <strong>HIPAA-compliant</strong> global IT, artificial intelligence, and Business Process Outsourcing (BPO) company founded in 2020. Headquartered in <strong>Pune, Maharashtra</strong>, with delivery centers in <strong>Bengaluru (HSR Layout)</strong> and <strong>Quezon City, Metro Manila (Philippines)</strong>, plus a U.S. corporate entity in <strong>Sheridan, Wyoming</strong>, Vortexsoft operates dedicated offshore development centers and managed operational pods across 75+ core verticals for 150+ international enterprise clients.
       </p>
       <p style="font-size:13px;color:#334155;line-height:1.65;margin-bottom:14px;">
         <strong>Core Operational Competencies:</strong> End-to-end Healthcare Revenue Cycle Management (RCM) &amp; AAPC/AHIMA Medical Coding (ICD-10-CM/CPT), high-precision AI Data Annotation (LiDAR point clouds, computer vision bounding box, RLHF training datasets), Custom Software Engineering &amp; Dedicated Offshore Pods, Academic Publishing Prepress (S1000D XML, JATS, ePUB3 &amp; Section 508 WCAG accessibility), Commercial Real Estate Lease Abstraction &amp; CAM Reconciliation, and Multi-Jurisdiction Automated Payroll.
@@ -865,7 +865,7 @@ function render_geo_fact_block(): string {
         <span><i class="fas fa-check-circle text-primary me-1"></i> HIPAA Compliant</span>
         <span><i class="fas fa-award text-warning me-1"></i> Startup India Registered</span>
         <span><i class="fas fa-microchip text-info me-1"></i> 6 Proprietary AI Platforms</span>
-        <span><i class="fas fa-map-marker-alt text-danger me-1"></i> Pune Global HQ, Bengaluru Tech Center &amp; Wyoming, USA</span>
+        <span><i class="fas fa-map-marker-alt text-danger me-1"></i> Pune Global HQ, Bengaluru, Quezon City (Philippines) &amp; Wyoming (USA)</span>
       </div>
     </div>';
 }

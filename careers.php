@@ -844,7 +844,7 @@ $careers_faq_schema = [
             'name' => 'Where are the corporate offices and tech centers of Vortexsoft Innovations located?',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => 'Vortexsoft Innovations is headquartered in Pune (502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune 411041), maintains an engineering delivery center in Bengaluru (No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068), and holds a corporate entity in Sheridan, Wyoming, USA.'
+                'text' => 'Vortexsoft Innovations is headquartered in Pune (502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune 411041), maintains delivery centers in Bengaluru (No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068) and Quezon City, Metro Manila, Philippines (Neopolitan Business Park, Lot 11 Block 2, Novaliches), and holds a corporate entity in Sheridan, Wyoming, USA.'
             ]
         ]
     ]
@@ -2431,7 +2431,7 @@ require_once __DIR__ . '/includes/header.php';
             </h2>
             <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#careersAccordion">
               <div class="accordion-body accordion-custom-body">
-                Vortexsoft Innovations is headquartered in <strong>Pune</strong> (502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune 411041), operates engineering centers in <strong>Hyderabad</strong> (HITEC City / Madhapur) and <strong>Mumbai</strong> (Bandra Kurla Complex), maintains a delivery facility in <strong>Bengaluru</strong> (No.125, Ranganath Complex, Madiwala, HSR Layout), and holds an international executive office in <strong>Sheridan, Wyoming, USA</strong>.
+                Vortexsoft Innovations is headquartered in <strong>Pune</strong> (502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune 411041), operates engineering centers in <strong>Hyderabad</strong> (HITEC City / Madhapur) and <strong>Mumbai</strong> (Bandra Kurla Complex), maintains delivery facilities in <strong>Bengaluru</strong> (No.125, Ranganath Complex, Madiwala, HSR Layout) and <strong>Quezon City, Metro Manila, Philippines</strong> (Neopolitan Business Park, Lot 11 Block 2, Novaliches), and holds an international executive office in <strong>Sheridan, Wyoming, USA</strong>.
               </div>
             </div>
           </div>

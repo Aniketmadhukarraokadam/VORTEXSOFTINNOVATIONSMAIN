@@ -467,6 +467,13 @@ function nav_active(string $page, string $path): string {
 },
 {
 "@type": "PostalAddress",
+"streetAddress": "Neopolitan Business Park, Lot 11 Block 2, Novaliches",
+"addressLocality": "Quezon City",
+"addressRegion": "Metro Manila",
+"addressCountry": "PH"
+},
+{
+"@type": "PostalAddress",
 "streetAddress": "30 N Gould St Ste 100",
 "addressLocality": "Sheridan",
 "addressRegion": "WY",
@@ -539,6 +546,27 @@ function nav_active(string $page, string $path): string {
 "@type": "GeoCoordinates",
 "latitude": 12.9226,
 "longitude": 77.6258
+}
+},
+{
+"@type": ["LocalBusiness", "ProfessionalService"],
+"@id": "<?= SITE_URL ?>/#delivery-center-philippines",
+"name": "Vortexsoft Innovations Private Limited - Philippines Delivery Hub",
+"alternateName": ["Vortexsoft Quezon City", "Vortexsoft Metro Manila Philippines"],
+"url": "<?= SITE_URL ?>",
+"email": "support@vortexsoftinnovations.com",
+"currenciesAccepted": "USD, EUR, GBP, INR, PHP",
+"address": {
+"@type": "PostalAddress",
+"streetAddress": "Neopolitan Business Park, Lot 11 Block 2, Novaliches",
+"addressLocality": "Quezon City",
+"addressRegion": "Metro Manila",
+"addressCountry": "PH"
+},
+"geo": {
+"@type": "GeoCoordinates",
+"latitude": 14.7031,
+"longitude": 121.0628
 }
 },
 {
