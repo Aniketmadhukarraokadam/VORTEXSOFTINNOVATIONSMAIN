@@ -85,8 +85,8 @@ require_once __DIR__ . '/includes/header.php';
           <div class="contact-icon-box mx-auto" style="background:rgba(204,34,40,.12);color:#CC2228;"><i class="fas fa-building"></i></div>
           <span class="badge mb-2" style="background:#CC2228;color:#fff;font-size:10px;padding:4px 10px;">HEAD OFFICE</span>
           <h5 style="font-family:'Poppins',sans-serif;font-weight:800;margin-bottom:6px;color:#1e293b;">Pune Headquarters</h5>
-          <p style="font-size:12px;color:#475569;margin-bottom:10px;line-height:1.5;">502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune 411041</p>
-          <a href="https://share.google/XKt2SVYsKfiNqrVGx" target="_blank" class="btn btn-sm" style="background:#CC2228;color:#fff;font-size:12px;font-weight:600;"><i class="fas fa-map-marked-alt me-1"></i>View Pune Map</a>
+          <p style="font-size:12px;color:#475569;margin-bottom:10px;line-height:1.5;">6th Floor, Excella Plaza, Ambegaon Budruk, Pune, Maharashtra 411046</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=6th+Floor+Excella+Plaza+Ambegaon+Budruk+Pune+Maharashtra+411046" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:#CC2228;color:#fff;font-size:12px;font-weight:600;"><i class="fas fa-map-marked-alt me-1"></i>View Pune Map</a>
         </div>
       </div>
     </div>
@@ -184,10 +184,10 @@ require_once __DIR__ . '/includes/header.php';
               <h5 style="font-family:'Poppins',sans-serif;font-weight:800;color:#1C2280;margin:0;">Pune Headquarters</h5>
             </div>
             <p style="font-size:13.5px;color:#334155;margin-bottom:10px;line-height:1.6;font-weight:500;">
-              502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune, Maharashtra 411041, India
+              6th Floor, Excella Plaza, Ambegaon Budruk, Pune, Maharashtra 411046, India
             </p>
             <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-              <a href="https://share.google/XKt2SVYsKfiNqrVGx" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#CC2228;text-decoration:none;"><i class="fas fa-map-marked-alt me-1"></i>Open Google Map Link</a>
+              <a href="https://www.google.com/maps/search/?api=1&query=6th+Floor+Excella+Plaza+Ambegaon+Budruk+Pune+Maharashtra+411046" target="_blank" rel="noopener noreferrer" style="font-size:13px;font-weight:700;color:#CC2228;text-decoration:none;"><i class="fas fa-map-marked-alt me-1"></i>Open Google Map Link</a>
               <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" style="font-size:12.5px;font-weight:600;color:#1C2280;text-decoration:none;"><i class="fas fa-phone-alt me-1"></i><?= PHONE_INDIA ?></a>
               <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" style="font-size:12.5px;font-weight:600;color:#1C2280;text-decoration:none;"><i class="fas fa-phone-square-alt me-1"></i><?= PHONE_LANDLINE ?></a>
               <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" style="font-size:12.5px;font-weight:600;color:#059669;text-decoration:none;"><i class="fas fa-user-tie me-1"></i>HR: <?= PHONE_HR ?></a>
@@ -245,7 +245,7 @@ require_once __DIR__ . '/includes/header.php';
         <!-- Pune Head Office Map Embed -->
         <div class="map-container">
           <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.923832104593!2d73.8329!3d18.4792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bfaf7a26f8d1%3A0x6b093256037e42d7!2sDangat%20Patil%20Empire%2C%20Vadgaon%20Budruk%2C%20Pune%2C%20Maharashtra%20411041!5e0!3m2!1sen!2sin!4v1700000000000"
+            src="https://maps.google.com/maps?q=Excella%20Plaza%2C%20Ambegaon%20Budruk%2C%20Pune%2C%20Maharashtra%20411046&t=&z=15&ie=UTF8&iwloc=&output=embed"
             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
             referrerpolicy="no-referrer-when-downgrade" title="Vortexsoft Innovations Private Limited Pune Headquarters Map">
           </iframe>

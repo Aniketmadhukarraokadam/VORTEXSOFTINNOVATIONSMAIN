@@ -12,8 +12,9 @@
   - HIPAA Compliant Infrastructure & Data Handling Protocols
   - Startup India Registered (Department for Promotion of Industry and Internal Trade - DPIIT)
 - **Global Delivery Centers**:
-  - **Headquarters (Pune)**: 502, 4th Floor, Dangat Patil Empire, Kudale Baug, Vadgaon Budruk, Pune, Maharashtra 411041, India
+  - **Headquarters (Pune)**: 6th Floor, Excella Plaza, Ambegaon Budruk, Pune, Maharashtra 411046, India
   - **Bengaluru Technology Hub**: No.125, Ranganath Complex, Madiwala, HSR Layout 5th Sector, Bengaluru, Karnataka 560068, India
+  - **Philippines Office (Quezon City)**: Neopolitan Business Park, Lot 11 Block 2, Novaliches, Quezon City, Metro Manila, Philippines
   - **United States Corporate Branch**: 30 N Gould St Ste 100, Sheridan, WY 82801, USA
 - **Contact Channels**:
   - General & Support: support@vortexsoftinnovations.com
@@ -125,7 +126,7 @@ Yes. Vortexsoft actively recruits freshers, college students, and entry-level gr
 - Annual appraisal cycles and accelerated promotion frameworks.
 
 ### What work models are offered?
-Vortexsoft offers a hybrid work model, with on-site pods located at the Bengaluru Technology Hub (HSR Layout 5th Sector) and Pune Headquarters (Vadgaon Budruk), alongside 100% remote positions for software engineers, AI developers, and technical publications specialists across India.
+Vortexsoft offers a hybrid work model, with on-site pods located at the Bengaluru Technology Hub (HSR Layout 5th Sector) and Pune Headquarters (Ambegaon Budruk), alongside 100% remote positions for software engineers, AI developers, and technical publications specialists across India.
 
 ---
 

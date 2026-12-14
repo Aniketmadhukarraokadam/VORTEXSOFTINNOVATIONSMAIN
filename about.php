@@ -172,12 +172,12 @@ require_once __DIR__ . '/includes/header.php';
           </div>
           <h4 style="font-family:'Poppins',sans-serif;font-weight:800;color:#1C2280;margin-bottom:8px;">Pune Corporate HQ</h4>
           <p style="font-size:13.5px;color:#475569;margin-bottom:16px;line-height:1.6;">
-            <strong>Address:</strong> 502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune, Maharashtra 411041, India
+            <strong>Address:</strong> 6th Floor, Excella Plaza, Ambegaon Budruk, Pune, Maharashtra 411046, India
           </p>
           <p style="font-size:13px;color:#64748b;margin-bottom:20px;line-height:1.6;">
             Primary executive headquarters housing core software R&amp;D, AI engineering, enterprise solution architecture, and strategic management operations.
           </p>
-          <a href="https://share.google/XKt2SVYsKfiNqrVGx" target="_blank" class="btn btn-sm" style="background:#CC2228;color:#fff;font-weight:700;padding:8px 18px;border-radius:8px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=6th+Floor+Excella+Plaza+Ambegaon+Budruk+Pune+Maharashtra+411046" target="_blank" rel="noopener noreferrer" class="btn btn-sm" style="background:#CC2228;color:#fff;font-weight:700;padding:8px 18px;border-radius:8px;">
             <i class="fas fa-map-marked-alt me-1"></i> Open Google Map
           </a>
         </div>

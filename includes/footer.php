@@ -149,10 +149,10 @@ $prefix = $prefix ?? './';
             <div class="f-addr">
               <i class="fas fa-map-marker-alt"></i>
               <div>
-                <a href="https://share.google/XKt2SVYsKfiNqrVGx" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+                <a href="https://www.google.com/maps/search/?api=1&query=6th+Floor+Excella+Plaza+Ambegaon+Budruk+Pune+Maharashtra+411046" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
                   <b>Pune, India <i class="fas fa-external-link-alt" style="font-size:9px;opacity:.7;color:#5BA8D4;"></i></b>
                 </a>
-                <span>502, 4th Floor, Dangat Patil Empire,<br>Vadgaon Budruk, Pune 411041</span>
+                <span>6th Floor, Excella Plaza, Ambegaon Budruk,<br>Pune, Maharashtra 411046</span>
               </div>
             </div>
           </li>

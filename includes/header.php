@@ -211,10 +211,10 @@ function nav_active(string $page, string $path): string {
     <meta property="og:updated_time" content="<?= htmlspecialchars($mod_iso) ?>">
     <?php if (!empty($article_meta_tags)) echo $article_meta_tags; ?>
     <meta property="article:publisher" content="https://www.linkedin.com/company/vortexsoft-innovations-private-limited/">
-    <meta property="business:contact_data:street_address" content="502, 4th Floor, Dangat Patil Empire, Kudale Baug, Vadgaon Budruk">
+    <meta property="business:contact_data:street_address" content="6th Floor, Excella Plaza, Ambegaon Budruk">
     <meta property="business:contact_data:locality" content="Pune">
     <meta property="business:contact_data:region" content="Maharashtra">
-    <meta property="business:contact_data:postal_code" content="411041">
+    <meta property="business:contact_data:postal_code" content="411046">
     <meta property="business:contact_data:country_name" content="India">
     <meta property="business:contact_data:email" content="support@vortexsoftinnovations.com">
     <meta property="business:contact_data:phone_number" content="+91-8308906690">
@@ -451,10 +451,10 @@ function nav_active(string $page, string $path): string {
 "address": [
 {
 "@type": "PostalAddress",
-"streetAddress": "502, 4th Floor, Dangat Patil Empire, Kudale Baug, Vadgaon Budruk",
+"streetAddress": "6th Floor, Excella Plaza, Ambegaon Budruk",
 "addressLocality": "Pune",
 "addressRegion": "Maharashtra",
-"postalCode": "411041",
+"postalCode": "411046",
 "addressCountry": "IN"
 },
 {
@@ -507,21 +507,21 @@ function nav_active(string $page, string $path): string {
 "telephone": "+91-8308906690",
 "email": "support@vortexsoftinnovations.com",
 "image": "<?= SITE_URL ?>/logo-header.png",
-"hasMap": "https://share.google/XKt2SVYsKfiNqrVGx",
+"hasMap": "https://www.google.com/maps/search/?api=1&query=6th+Floor+Excella+Plaza+Ambegaon+Budruk+Pune+Maharashtra+411046",
 "currenciesAccepted": "USD, EUR, GBP, INR",
 "openingHours": "Mo-Sa 09:00-18:00",
 "address": {
 "@type": "PostalAddress",
-"streetAddress": "502, 4th Floor, Dangat Patil Empire, Kudale Baug, Vadgaon Budruk",
+"streetAddress": "6th Floor, Excella Plaza, Ambegaon Budruk",
 "addressLocality": "Pune",
 "addressRegion": "Maharashtra",
-"postalCode": "411041",
+"postalCode": "411046",
 "addressCountry": "IN"
 },
 "geo": {
 "@type": "GeoCoordinates",
-"latitude": 18.4792,
-"longitude": 73.8329
+"latitude": 18.4488,
+"longitude": 73.8414
 }
 },
 {

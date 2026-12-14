@@ -846,8 +846,8 @@ function render_geo_fact_block(): string {
       <meta itemprop="email" content="support@vortexsoftinnovations.com">
       <meta itemprop="telephone" content="+91-8308906690">
       <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" style="display:none;">
-        <span itemprop="streetAddress">502, 4th Floor, Dangat Patil Empire, Kudale Baug, Vadgaon Budruk</span>
-        <span itemprop="addressLocality">Pune</span>, <span itemprop="addressRegion">Maharashtra</span> <span itemprop="postalCode">411041</span>, <span itemprop="addressCountry">IN</span>
+        <span itemprop="streetAddress">6th Floor, Excella Plaza, Ambegaon Budruk</span>
+        <span itemprop="addressLocality">Pune</span>, <span itemprop="addressRegion">Maharashtra</span> <span itemprop="postalCode">411046</span>, <span itemprop="addressCountry">IN</span>
       </div>
       <h6 style="color:#1C2280;font-weight:700;margin-bottom:8px;font-family:\'Poppins\',sans-serif;"><i class="fas fa-building me-2" style="color:#CC2228;"></i> About Vortexsoft Innovations Private Limited (Vortexsoft)</h6>
       <p itemprop="description" style="font-size:14px;color:#475569;line-height:1.75;margin-bottom:12px;">

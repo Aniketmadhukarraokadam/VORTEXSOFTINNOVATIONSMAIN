@@ -183,7 +183,7 @@ require_once __DIR__ . '/includes/header.php';
           <strong>Corporate Legal Desk:</strong> Vortexsoft Innovations Legal &amp; Compliance Division<br>
           <strong>Email:</strong> <a href="mailto:support@vortexsoftinnovations.com" class="text-primary fw-bold">support@vortexsoftinnovations.com</a><br>
           <strong>Phone:</strong> <a href="tel:<?= str_replace(['-',' '], '', PHONE_INDIA) ?>" class="text-dark fw-bold"><?= PHONE_INDIA ?></a> &bull; <strong>Landline:</strong> <a href="tel:<?= str_replace(['-',' '], '', PHONE_LANDLINE) ?>" class="text-dark fw-bold"><?= PHONE_LANDLINE ?></a> &bull; <strong>HR Desk:</strong> <a href="tel:<?= str_replace(['-',' '], '', PHONE_HR) ?>" class="text-dark fw-bold"><?= PHONE_HR ?></a><br>
-          <strong>Registered Office:</strong> 502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune, Maharashtra 411041, India
+          <strong>Registered Office:</strong> 6th Floor, Excella Plaza, Ambegaon Budruk, Pune, Maharashtra 411046, India
         </div>
       </div>
 

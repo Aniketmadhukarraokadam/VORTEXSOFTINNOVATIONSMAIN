@@ -560,16 +560,16 @@ foreach ($jobs as $jb) {
             'name' => 'Vortexsoft Innovations - Pune Corporate HQ',
             'address' => [
                 '@type' => 'PostalAddress',
-                'streetAddress' => '502, 4th Floor, Dangat Patil Empire, Kudale Baug, Vadgaon Budruk',
+                'streetAddress' => '6th Floor, Excella Plaza, Ambegaon Budruk',
                 'addressLocality' => 'Pune',
                 'addressRegion' => 'Maharashtra',
-                'postalCode' => '411041',
+                'postalCode' => '411046',
                 'addressCountry' => 'IN'
             ],
             'geo' => [
                 '@type' => 'GeoCoordinates',
-                'latitude' => 18.4682,
-                'longitude' => 73.8184
+                'latitude' => 18.4488,
+                'longitude' => 73.8414
             ]
         ];
     }
@@ -844,7 +844,7 @@ $careers_faq_schema = [
             'name' => 'Where are the corporate offices and tech centers of Vortexsoft Innovations located?',
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => 'Vortexsoft Innovations is headquartered in Pune (502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune 411041), maintains delivery centers in Bengaluru (No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068) and Quezon City, Metro Manila, Philippines (Neopolitan Business Park, Lot 11 Block 2, Novaliches), and holds a corporate entity in Sheridan, Wyoming, USA.'
+                'text' => 'Vortexsoft Innovations is headquartered in Pune (6th Floor, Excella Plaza, Ambegaon Budruk, Pune, Maharashtra 411046), maintains delivery centers in Bengaluru (No.125, Ranganath Complex, Madiwala, HSR Layout, Bengaluru 560068) and Quezon City, Metro Manila, Philippines (Neopolitan Business Park, Lot 11 Block 2, Novaliches), and holds a corporate entity in Sheridan, Wyoming, USA.'
             ]
         ]
     ]
@@ -2403,7 +2403,7 @@ require_once __DIR__ . '/includes/header.php';
             </h2>
             <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#careersAccordion">
               <div class="accordion-body accordion-custom-body">
-                Vortexsoft operates India's premier Title Abstracting center at our Pune Corporate Headquarters (Vadgaon Budruk). We actively hire US Title Search &amp; Settlement Executives to examine county property records, deeds, open mortgages, and prepare commitment packages for 40+ US title settlement clients across all 50 US States.
+                Vortexsoft operates India's premier Title Abstracting center at our Pune Corporate Headquarters (Ambegaon Budruk). We actively hire US Title Search &amp; Settlement Executives to examine county property records, deeds, open mortgages, and prepare commitment packages for 40+ US title settlement clients across all 50 US States.
               </div>
             </div>
           </div>
@@ -2431,7 +2431,7 @@ require_once __DIR__ . '/includes/header.php';
             </h2>
             <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#careersAccordion">
               <div class="accordion-body accordion-custom-body">
-                Vortexsoft Innovations is headquartered in <strong>Pune</strong> (502, 4th Floor, Dangat Patil Empire, Vadgaon Budruk, Pune 411041), operates engineering centers in <strong>Hyderabad</strong> (HITEC City / Madhapur) and <strong>Mumbai</strong> (Bandra Kurla Complex), maintains delivery facilities in <strong>Bengaluru</strong> (No.125, Ranganath Complex, Madiwala, HSR Layout) and <strong>Quezon City, Metro Manila, Philippines</strong> (Neopolitan Business Park, Lot 11 Block 2, Novaliches), and holds an international executive office in <strong>Sheridan, Wyoming, USA</strong>.
+                Vortexsoft Innovations is headquartered in <strong>Pune</strong> (6th Floor, Excella Plaza, Ambegaon Budruk, Pune, Maharashtra 411046), operates engineering centers in <strong>Hyderabad</strong> (HITEC City / Madhapur) and <strong>Mumbai</strong> (Bandra Kurla Complex), maintains delivery facilities in <strong>Bengaluru</strong> (No.125, Ranganath Complex, Madiwala, HSR Layout) and <strong>Quezon City, Metro Manila, Philippines</strong> (Neopolitan Business Park, Lot 11 Block 2, Novaliches), and holds an international executive office in <strong>Sheridan, Wyoming, USA</strong>.
               </div>
             </div>
           </div>
